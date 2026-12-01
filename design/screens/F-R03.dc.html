@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rider 03 — Rider dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div style="width:360px;height:840px;display:flex;flex-direction:column;gap:14px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+<div class="ph">
+        <div style="background:#12201A;color:#fff;padding:20px;display:flex;flex-direction:column;gap:12px">
+          <div class="btw"><div class="col4"><span style="font-size:14px;color:#D6D1C4">Habari, Kevin</span><b style="font-size:20px">You’re offline</b></div><span class="av" style="background:#F5B700;color:#12201A">KO</span></div>
+          <div class="col4"><span style="font-size:14px;color:#D6D1C4">Earned today</span><span class="money" style="font-size:36px">KSh 1,140</span><span style="font-size:14px;color:#D6D1C4">6 deliveries · 4 h 20 min online</span></div>
+        </div>
+        <div class="bd" style="padding-top:16px;gap:12px">
+          <a class="btn xl" href="F-R04.dc.html" style="height:72px;font-size:20px">Go online</a>
+          <div class="card" style="gap:10px;padding:16px">
+            <b style="font-size:16px">Before you go</b>
+            <div class="row"><span class="okc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="t" style="font-size:16px">Battery 78%</span></div>
+            <div class="row"><span class="okc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="t" style="font-size:16px">GPS on</span></div>
+            <div class="row"><span style="color:#8A5A00"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span><span class="t" style="font-size:16px">Slow data — map will update less often</span></div>
+          </div>
+          <div class="card" style="flex-direction:row;align-items:center;padding:16px"><span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div class="sp col4"><b style="font-size:16px">Busy now: Kileleshwa, Lavington</b><span class="xs">More jobs expected 6–8 pm</span></div></div>
+        </div>
+        <div class="nav" style="height:72px">
+          <a class="ni on" href="F-R03.dc.html" style="font-size:12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8"/></svg>Jobs</a>
+          <a class="ni" href="F-R17.dc.html" style="font-size:12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v10H3z"/><path d="M3 7l12-4v4"/></svg>Earnings</a>
+          <a class="ni" href="F-R19.dc.html" style="font-size:12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</a>
+        </div>
+      </div>
+<div style="height:66px;display:flex;align-items:center;gap:10px;background:#12201A;border-radius:18px;padding:0 11px;color:#fff;flex:none">
+<a href="F-R02.dc.html" aria-label="Previous screen" style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#F5B700">RIDER · 03 / 22</span><b style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Rider dashboard</b></div>
+<a href="F-R04.dc.html" aria-label="Next screen" style="width:44px;height:44px;border-radius:12px;background:#F5B700;color:#12201A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":840}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

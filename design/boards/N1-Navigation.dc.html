@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mtaani — Navigation structures</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}
+.tc{background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.tab1{background:#0A6B4B;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;font-size:15px;display:flex;justify-content:space-between}
+.lf{display:flex;flex-direction:column;gap:4px;padding-left:16px;border-left:2px solid #E3DFD4;margin-left:10px}
+.lf span{font-size:14px;line-height:20px}
+.lf span i{font-style:normal;font-size:11px;font-weight:800;color:#0A6B4B;margin-right:6px}
+.mod{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EFECE4;font-size:14px}
+</style>
+</helmet>
+<div class="board" style="width:2960px;min-height:1250px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+  <div class="bh"><span class="k">Phase 7 · Navigation</span><h1>Navigation structures for all four apps</h1><p>Mobile apps use 3–4 bottom tabs and never go deeper than three levels. Full-screen task flows (paying, collecting, delivering) hide the tabs so there is one way forward and one way back. The admin web uses a grouped sidebar; every module has its own designed page.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+
+    <div class="tc">
+      <div class="btw"><b style="font-size:20px">Customer</b><span class="bdg ok">37 screens</span></div>
+      <span class="s">Entry: Splash → Onboarding → Phone → OTP → Location (C1–5) → Area not served (C31)</span>
+      <div class="tab1"><span>Home</span><span>C6</span></div>
+      <div class="lf"><span><i>C7</i>My list (type / voice)</span><span><i>C8–9</i>Categories → common items</span><span><i>C10</i>Send to shops</span><span><i>C11–15</i>Replies → items → quotes → swaps → basket</span><span><i>C16–19</i>Address → M-Pesa → processing → paid <span class="bdg nu">task flow</span></span><span><i>C20–23</i>Tracking → pickups → rider map → confirm</span><span><i>C27</i>Ratings</span><span><i>C33–34</i>Payment check · item not supplied</span><span><i>C35</i>Notifications (bell)</span></div>
+      <div class="tab1"><span>Orders</span><span>C24</span></div>
+      <div class="lf"><span><i>C32</i>Order states &amp; cancellation</span><span><i>C25</i>Order details</span><span><i>C26</i>Reorder sheet</span><span><i>C29</i>Refund request</span></div>
+      <div class="tab1"><span>Help</span><span>C28</span></div>
+      <div class="lf"><span><i>C29</i>Refund request</span><span><i>C36</i>Case status (reference + owner)</span><span><i>C37</i>Account check — explain</span></div>
+      <div class="tab1"><span>Me</span><span>C30</span></div>
+      <div class="lf"><span>Saved places · M-Pesa numbers · Language · Data saver · Privacy</span></div>
+    </div>
+
+    <div class="tc">
+      <div class="btw"><b style="font-size:20px">Shop · Mtaani Duka</b><span class="bdg wn">24 screens</span></div>
+      <span class="s">Entry: Onboarding → Registration → Documents (S1–3)</span>
+      <div class="tab1" style="background:#F5B700;color:#12201A"><span>Requests</span><span>S4 · S6</span></div>
+      <div class="lf"><span><i>S5</i>Online / offline / pause</span><span><i>S7</i>Request details</span><span><i>S8–10</i>Have it → prices → swap <span class="bdg nu">task flow</span></span></div>
+      <div class="tab1" style="background:#F5B700;color:#12201A"><span>Orders</span><span>S21</span></div>
+      <div class="lf"><span><i>S22</i>Reply to refund request</span><span><i>S11</i>Paid → confirm</span><span><i>S12</i>Packing</span><span><i>S13</i>Hand over to rider</span></div>
+      <div class="tab1" style="background:#F5B700;color:#12201A"><span>Money</span><span>S14</span></div>
+      <div class="lf"><span><i>S15</i>Commission</span><span><i>S16</i>Earnings</span><span><i>S17</i>Payout history</span><span><i>S23–24</i>Change payout number → paused</span></div>
+      <div class="tab1" style="background:#F5B700;color:#12201A"><span>Shop</span><span>S19</span></div>
+      <div class="lf"><span><i>S18</i>Employees</span><span><i>S20</i>Notifications (bell, all tabs)</span></div>
+    </div>
+
+    <div class="tc">
+      <div class="btw"><b style="font-size:20px">Rider</b><span class="bdg nu" style="background:#12201A;color:#fff">20 screens</span></div>
+      <span class="s">Entry: Onboarding → Verification (R1–2)</span>
+      <div class="tab1" style="background:#12201A"><span>Jobs</span><span>R3 · R4</span></div>
+      <div class="lf"><span><i>R5–6</i>Offer → accept</span><span><i>R7–11</i>Route → stops → navigate → verify ×n → summary <span class="bdg nu">task flow</span></span><span><i>R12–15</i>Customer → live → code → proof</span><span><i>R16</i>Failed delivery</span></div>
+      <div class="tab1" style="background:#12201A"><span>Earnings</span><span>R17</span></div>
+      <div class="lf"><span><i>R18</i>Delivery history</span><span>Cash-out</span></div>
+      <div class="tab1" style="background:#12201A"><span>Me</span><span>R19</span></div>
+      <div class="lf"><span><i>R20</i>Help &amp; incidents</span><span>Emergency button on every job screen</span></div>
+    </div>
+
+    <div class="tc">
+      <div class="btw"><b style="font-size:20px">Admin · Mtaani Ops</b><span class="bdg nu" style="background:#06382A;color:#fff">26 modules</span></div>
+      <span class="s">All 26 modules have a designed page.</span>
+      <div class="mod"><span>1 Login</span><span class="bdg ok">A1</span></div>
+      <div class="mod"><span>2 Dashboard overview</span><span class="bdg ok">A2</span></div>
+      <div class="mod"><span>3 Customer management</span><span class="bdg ok">A9</span></div>
+      <div class="mod"><span>4 Shop management</span><span class="bdg ok">A8</span></div>
+      <div class="mod"><span>5, 7 Shop &amp; rider verification</span><span class="bdg ok">A4</span></div>
+      <div class="mod"><span>6 Rider management</span><span class="bdg ok">A10</span></div>
+      <div class="mod"><span>8–9 Orders · live monitoring</span><span class="bdg ok">A3</span></div>
+      <div class="mod"><span>10–15 Payments · M-Pesa · refunds · commission · settlements</span><span class="bdg ok">A5</span></div>
+      <div class="mod"><span>16–17 Fraud &amp; risk · cases</span><span class="bdg ok">F1–F3</span></div>
+      <div class="mod"><span>18 Dispute management</span><span class="bdg ok">A7</span></div>
+      <div class="mod"><span>19 Customer support console</span><span class="bdg ok">A7</span></div>
+      <div class="mod"><span>20–21 Neighbourhoods · categories</span><span class="bdg ok">A11</span></div>
+      <div class="mod"><span>22 Analytics &amp; reports</span><span class="bdg ok">A12</span></div>
+      <div class="mod"><span>23–26 Staff · roles · audit · settings</span><span class="bdg ok">A6</span></div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

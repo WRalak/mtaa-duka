@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mtaani — PRD audit</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}.gp{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #EFECE4}.gp:last-child{border-bottom:0}.gp .bdg{flex:none;min-width:64px;justify-content:center}</style>
+</helmet>
+<div class="board" style="width:1400px;min-height:1700px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+  <div class="bh"><span class="k">Audit · Mtaani PRD v1.0</span><h1>Designs checked against the PRD</h1><p>Every requirement in PRD §3–9 now has a screen. Fifteen differences were found and fixed, every admin module now has its own page, and nine business decisions from PRD §10 are shown on screens as pilot placeholders.</p></div>
+
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+    <div class="card" style="padding:20px;gap:4px"><span class="s">Customer app · §3</span><b style="font-size:28px">6 / 6</b><span class="xs">37 screens</span></div>
+    <div class="card" style="padding:20px;gap:4px"><span class="s">Shop app · §3</span><b style="font-size:28px">6 / 6</b><span class="xs">24 screens</span></div>
+    <div class="card" style="padding:20px;gap:4px"><span class="s">Rider app · §3</span><b style="font-size:28px">6 / 6</b><span class="xs">20 screens</span></div>
+    <div class="card" style="padding:20px;gap:4px"><span class="s">Admin website · §3</span><b style="font-size:28px">6 / 6</b><span class="xs">26 modules · 12 pages</span></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+    <div class="card" style="padding:24px;gap:4px">
+      <b class="h2">Fixed to match the PRD</b>
+      <div class="gp"><span class="bdg ee">§4</span><div class="col4"><b>First shop to claim an item</b><span class="s">Was: shops compete, Mtaani picks cheapest. Now one shop per item, locked claims, expired claims re-offered. C11–15, S6–8, journeys, prototype.</span></div></div>
+      <div class="gp"><span class="bdg ee">§4</span><div class="col4"><b>Accept, remove or cancel</b><span class="s">Remove per line (C13) and cancel before paying (C15).</span></div></div>
+      <div class="gp"><span class="bdg ee">§4</span><div class="col4"><b>The nine order states</b><span class="s">One shared set with reasons and next steps. C32.</span></div></div>
+      <div class="gp"><span class="bdg ee">§3</span><div class="col4"><b>Is my area served?</b><span class="s">C31 with SMS alert when it opens.</span></div></div>
+      <div class="gp"><span class="bdg ee">§3</span><div class="col4"><b>Pharmacy category added</b><span class="s">C8, S2. Over-the-counter only until rules are agreed.</span></div></div>
+      <div class="gp"><span class="bdg ee">§11</span><div class="col4"><b>Voice ordering removed</b><span class="s">Listed as “later”. Mic button taken off Home.</span></div></div>
+      <div class="gp"><span class="bdg ee">§5</span><div class="col4"><b>Payment amount mismatch</b><span class="s">Not paid until resolved. C33, A5, F1.</span></div></div>
+      <div class="gp"><span class="bdg ee">§5</span><div class="col4"><b>Payout change before settlement</b><span class="s">Owner verification and paused payout. S23–24, A8, F1.</span></div></div>
+      <div class="gp"><span class="bdg ee">§5</span><div class="col4"><b>Staff activity monitored</b><span class="s">Staff alerts (F1), hold permission + approvals (A6).</span></div></div>
+      <div class="gp"><span class="bdg ee">§5</span><div class="col4"><b>Fair way to explain</b><span class="s">C37 for customers; S22 for shops answering refunds.</span></div></div>
+      <div class="gp"><span class="bdg ee">§6</span><div class="col4"><b>Money record per order</b><span class="s">Asked vs received, goods per shop, fees, commission, owed to each party. Corrections are new entries. A5, A6.</span></div></div>
+      <div class="gp"><span class="bdg ee">§6</span><div class="col4"><b>Checks before any payout</b><span class="s">Eligible, amount, verified details, no open review. A5.</span></div></div>
+      <div class="gp"><span class="bdg ee">§7</span><div class="col4"><b>Support cases &amp; PRD categories</b><span class="s">Reference, owner, status, evidence, outcome. C28, C36, A7.</span></div></div>
+      <div class="gp"><span class="bdg ee">§7</span><div class="col4"><b>Staff roles renamed to the PRD’s six</b><span class="s">A6 permissions and staff list.</span></div></div>
+      <div class="gp"><span class="bdg ee">§9</span><div class="col4"><b>Success measures on the dashboard</b><span class="s">Pilot scorecard on A2. Rider “tips” (not in PRD) replaced with waiting-time pay.</span></div></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div class="card" style="padding:24px;gap:4px">
+        <b class="h2">Completed since the first audit</b>
+        <div class="gp"><span class="bdg ok">Admin</span><div class="col4"><b>Neighbourhood coverage &amp; categories</b><span class="s">Map editor, zone rules, category rules, common items. A11.</span></div></div>
+        <div class="gp"><span class="bdg ok">Admin</span><div class="col4"><b>Customer &amp; rider management</b><span class="s">A9 and A10, including account help and document expiry.</span></div></div>
+        <div class="gp"><span class="bdg ok">Admin</span><div class="col4"><b>Analytics &amp; reports</b><span class="s">Business health, scheduled reports for each PRD role. A12.</span></div></div>
+        <div class="gp"><span class="bdg ok">Data</span><div class="col4"><b>Admin data at pilot scale</b><span class="s">Kileleshwa only: 38 shops, 14 riders, ~186 orders a day.</span></div></div>
+        <div class="gp"><span class="bdg ok">States</span><div class="col4"><b>Loading, empty and error states per app</b><span class="s">X1 on the Brand &amp; System page.</span></div></div>
+      </div>
+      <div class="card" style="padding:24px;gap:4px">
+        <b class="h2">PRD §10 decisions shown as placeholders</b>
+        <span class="s">Values are marked “pilot · not final” in settings and payments.</span>
+        <div class="gp"><span class="bdg nf">Area</span><div class="col4"><b>Pilot neighbourhood: Kileleshwa (assumed)</b></div></div>
+        <div class="gp"><span class="bdg nf">Fees</span><div class="col4"><b>Delivery KSh 130 + 30/extra shop + 20/km over 2 km; service fee KSh 30; commission 8%</b><span class="s">C15, S15, A5, A6</span></div></div>
+        <div class="gp"><span class="bdg nf">Time</span><div class="col4"><b>Shops: 10 min to respond, 3 min to price a claim</b><span class="s">S6, S8, A6</span></div></div>
+        <div class="gp"><span class="bdg nf">Policy</span><div class="col4"><b>Cancel free before payment; item refunds to M-Pesa</b><span class="s">C15, C29, C32, C34</span></div></div>
+        <div class="gp"><span class="bdg nf">Riders</span><div class="col4"><b>Pay per delivery, daily payout; selection by job offer</b><span class="s">R5, R17</span></div></div>
+        <div class="gp"><span class="bdg nf">Proof</span><div class="col4"><b>Pickup code + bag label; 4-digit delivery code; photo for gate drops</b><span class="s">S13, R10, R14–15</span></div></div>
+        <div class="gp"><span class="bdg nf">Approvals</span><div class="col4"><b>Who approves refunds, holds, restrictions</b><span class="s">A6 permission matrix</span></div></div>
+        <div class="gp"><span class="bdg nf">Checks</span><div class="col4"><b>Shop: ID + selfie (permit optional). Rider: ID, licence, insurance, bike</b><span class="s">S3, R2, A4</span></div></div>
+        <div class="gp"><span class="bdg nf">Scope</span><div class="col4"><b>Launch categories: 8 including pharmacy</b><span class="s">C8</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

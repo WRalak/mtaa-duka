@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mtaani Duka — Shop app</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/f99793a510558384ca3d6fad5ce50cbf">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}
+.fl{display:flex;gap:10px;align-items:center;width:100%;padding:7px 10px;border-radius:10px;border:0;background:transparent;text-align:left;font:inherit;font-size:14px;cursor:pointer;color:#34433C}
+.fl:hover{background:#F1F8F4}.fl.on{background:#0A6B4B;color:#fff}
+.fl .n{font-size:11px;font-weight:800;min-width:22px;opacity:.7}
+</style>
+</helmet>
+<div onClick="{{ rootClick }}" style="width:1240px;height:920px;display:flex;background:#EAE6DC;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+<nav aria-label="Screens" style="width:300px;flex:none;background:#fff;border-right:1px solid #E3DFD4;display:flex;flex-direction:column">
+<div style="padding:22px 20px 14px;display:flex;flex-direction:column;gap:4px;border-bottom:1px solid #EFECE4"><span class="ov" style="color:#0A6B4B">Mtaani prototype</span><b style="font-size:22px;font-weight:800">Shop app</b><span class="xs">26 screens · tap any to jump</span></div>
+<div style="flex:1;overflow-y:auto;padding:8px 10px 16px;display:flex;flex-direction:column;gap:1px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="8">
+<sc-if value="{{ it.head }}" hint-placeholder-val="{{ false }}"><div class="ov" style="padding:14px 10px 6px">{{ it.label }}</div></sc-if>
+<sc-if value="{{ it.item }}" hint-placeholder-val="{{ true }}"><button class="{{ it.cls }}" onClick="{{ it.go }}"><span class="n">{{ it.num }}</span><span>{{ it.title }}</span></button></sc-if>
+</sc-for>
+</div>
+</nav>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
+<div class="scr" style="position:relative;width:360px;height:760px">
+<sc-if value="{{ v.s1 }}" hint-placeholder-val="{{ true }}">
+<div class="ph w">
+        <div class="bd" style="gap:18px;padding-top:28px">
+          <div style="width:64px;height:64px;border-radius:18px;background:#F5B700;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18l3-7h20l3 7" fill="none" stroke="#12201A" stroke-width="3"></path><path d="M11 18a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0" fill="none" stroke="#12201A" stroke-width="3"></path><path d="M14 25v12M24 25v12M34 25v12" stroke="#12201A" stroke-width="3" stroke-linecap="round"></path></svg></div>
+          <h1 class="h0">Sell to your neighbours on your phone</h1>
+          <div class="col12">
+            <div class="rowt"><span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg></span><div class="col4"><b>Customers send what they need</b><span class="s">You get a request: “2 bunches sukuma, 1kg tomatoes”.</span></div></div>
+            <div class="rowt"><span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><div class="col4"><b>Tick what you have, add a price</b><span class="s">No stock list to keep. Ever.</span></div></div>
+            <div class="rowt"><span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v10H3z"></path><path d="M3 7l12-4v4"></path></svg></span><div class="col4"><b>A rider collects, you get paid</b><span class="s">Daily to M-Pesa. Mtaani keeps 8% of item sales.</span></div></div>
+          </div>
+        </div>
+        <div class="ft" style="border-top:0"><a class="btn" href="#" data-go="2">Register my shop</a><a class="btn gh" href="#" style="height:44px">I work at a shop already</a></div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s2 }}" hint-placeholder-val="{{ false }}">
+<div class="ph w">
+        <div class="top"><a class="ib" aria-label="Back" href="#" data-go="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><div class="sp col4"><span class="xs">Step 1 of 3</span><div class="prog"><i style="width:33%"></i></div></div></div>
+        <div class="bd" style="gap:12px">
+          <h1 class="h1">About your shop</h1>
+          <div class="fld"><label>Shop name</label><div class="in f"><span>Mama Wanjiku Greens</span></div></div>
+          <div class="fld"><span class="lbl">What do you sell? <span class="mut">(pick all)</span></span><div class="row wrap" style="gap:6px"><span class="chip sm on">Mboga &amp; fruit</span><span class="chip sm">Butchery</span><span class="chip sm on">Eggs &amp; milk</span><span class="chip sm">Dry goods</span><span class="chip sm">Gas</span><span class="chip sm">Water</span><span class="chip sm">Hardware</span><span class="chip sm">Pharmacy</span><span class="chip sm">Electronics</span></div></div>
+          <div class="fld"><label>Where is the shop?</label><div class="in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B4B" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg><span>Kileleshwa Market, stall 12</span></div><span class="hint">Pin set from your location. Riders come here.</span></div>
+          <div class="fld"><span class="lbl">Get paid to</span><div class="row" style="gap:6px"><span class="chip sm on">M-Pesa number</span><span class="chip sm">Till</span><span class="chip sm">Paybill</span></div><div class="in"><b>+254</b><span>722 018 334</span></div></div>
+        </div>
+        <div class="ft"><a class="btn" href="#" data-go="3">Next: your documents</a></div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s3 }}" hint-placeholder-val="{{ false }}">
+<div class="ph w">
+        <div class="top"><a class="ib" aria-label="Back" href="#" data-go="2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><div class="sp col4"><span class="xs">Step 2 of 3</span><div class="prog"><i style="width:66%"></i></div></div></div>
+        <div class="bd" style="gap:10px">
+          <h1 class="h1">Verify it’s you</h1>
+          <p class="s">Photos are only seen by Mtaani’s verification team.</p>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="12" r="2.5"></circle><path d="M14 10h4M14 14h4"></path></svg></span><div class="sp col4"><b>National ID · front &amp; back</b><span class="xs">Uploaded 2 photos</span></div><span class="bdg ok">Done</span></div>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></span><div class="sp col4"><b>Selfie holding your ID</b><span class="xs">Face must be clear</span></div><span class="bdg ee">Retake</span></div>
+          <div class="toast" style="background:#FDE8E6;color:#B42318"><b>!</b><span>Your selfie was too dark. Stand facing the light and try again.</span></div>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"></path><path d="M14 2v6h6"></path></svg></span><div class="sp col4"><b>Business permit</b><span class="xs">Optional · county single business permit</span></div><a class="btn sm sec" href="#" style="height:34px">Add</a></div>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"></path><path d="M14 2v6h6"></path></svg></span><div class="sp col4"><b>KRA PIN</b><span class="xs">Optional · lifts payout limit</span></div><a class="btn sm sec" href="#" style="height:34px">Add</a></div>
+        </div>
+        <div class="ft"><button class="btn dis" disabled="">Submit for review</button><span class="xs" style="text-align:center">Reviews take under 24 hours</span></div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s4 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div style="background:#0A6B4B;color:#fff;padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px">
+          <div class="btw"><div class="col4"><span style="font-size:13px;color:#BFE0CF">Mama Wanjiku Greens</span><b style="font-size:20px">You’re online</b></div><span class="tog on" style="background:#F5B700;width:64px;height:36px"></span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+            <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:10px"><span style="font-size:12px;color:#BFE0CF">Sales today</span><div class="money" style="font-size:18px">KSh 4,380</div></div>
+            <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:10px"><span style="font-size:12px;color:#BFE0CF">Orders</span><div class="money" style="font-size:18px">14</div></div>
+            <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:10px"><span style="font-size:12px;color:#BFE0CF">Reply rate</span><div class="money" style="font-size:18px">92%</div></div>
+          </div>
+        </div>
+        <div class="bd" style="padding-top:16px;gap:10px">
+          <div class="btw"><h3 class="h3">New requests</h3><span class="bdg wn">2 waiting</span></div>
+          <div class="card" style="border:2px solid #F5B700;padding:13px;gap:6px"><div class="btw"><b>Sukuma ×2, tomatoes 1kg</b><span class="bdg wn">4:12</span></div><span class="xs">Kileleshwa · 0.3 km · 2 items</span><a class="btn sm" href="#" style="width:100%">Claim &amp; price</a></div>
+          <div class="card" style="gap:6px"><div class="btw"><b>Onions 2kg, dhania, +3</b><span class="bdg wn">7:50</span></div><span class="xs">Lavington · 1.1 km · 5 items</span></div>
+          <div class="btw"><h3 class="h3">To pack</h3><span class="s">1</span></div>
+          <div class="card" style="flex-direction:row;align-items:center"><div class="sp col4"><b>MT-48213</b><span class="xs">Rider Kevin arrives in 6 min</span></div><span class="bdg nf">Packing</span></div>
+        </div>
+        <div class="nav">
+          <a class="ni on" href="#" data-go="4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg>Requests</a>
+          <a class="ni" href="#" data-go="14"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 13H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>Orders</a>
+          <a class="ni" href="#" data-go="16"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v10H3z"></path><path d="M3 7l12-4v4"></path></svg>Money</a>
+          <a class="ni" href="#" data-go="21"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"></path><path d="M5 13v8h14v-8"></path></svg>Shop</a>
+        </div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s5 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div style="background:#34433C;color:#fff;padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px">
+          <div class="btw"><div class="col4"><span style="font-size:13px;color:#D6D1C4">Mama Wanjiku Greens</span><b style="font-size:20px">You’re offline</b></div><span class="tog" style="width:64px;height:36px"></span></div>
+          <span style="font-size:13px;color:#D6D1C4">Customers can’t send you requests.</span>
+        </div>
+        <div class="bd" style="padding-top:16px;gap:12px">
+          <a class="btn xl am" href="#" data-go="6">Go online</a>
+          <div class="card" style="gap:10px">
+            <b>Busy right now?</b>
+            <div class="row" style="gap:8px"><span class="chip">Pause 30 min</span><span class="chip">1 hour</span><span class="chip">Rest of day</span></div>
+          </div>
+          <div class="card" style="gap:8px">
+            <div class="btw"><b>Opening hours</b><a href="#" class="s" style="color:#0A6B4B;font-weight:700">Edit</a></div>
+            <div class="btw"><span class="t">Mon – Sat</span><span class="t">6:30 am – 9:00 pm</span></div>
+            <div class="btw"><span class="t">Sunday</span><span class="t">8:00 am – 6:00 pm</span></div>
+            <div class="btw"><span class="s">Go online automatically</span><span class="tog on"></span></div>
+          </div>
+          <div class="toast" style="background:#FFF1C9;color:#8A5A00"><b>!</b><span>3 customers asked for your items while you were offline today.</span></div>
+        </div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s6 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><span class="t1" style="font-size:22px;font-weight:800">Requests</span><span class="row" style="gap:6px"><span class="dot" style="background:#1E7A46"></span><span class="s" style="color:#1E7A46;font-weight:700">Online</span></span></div>
+        <div class="bd" style="gap:10px">
+          <div class="row" style="gap:8px"><span class="chip on sm">New · 2</span><span class="chip sm">Claimed · 3</span><span class="chip sm">Missed</span></div>
+          <div class="card" style="border:2px solid #F5B700;padding:13px;gap:8px">
+            <div class="btw"><span class="bdg wn">NEW · answer in 4:12</span><span class="xs">0.3 km</span></div>
+            <b style="font-size:17px">2 bunches sukuma wiki<br>1 kg tomatoes</b>
+            <span class="xs">2 of 2 items still free · customer accepts similar items</span>
+            <a class="btn" href="#" data-go="7">Claim &amp; price</a>
+          </div>
+          <div class="card" style="gap:8px">
+            <div class="btw"><span class="bdg wn">NEW · 7:50</span><span class="xs">1.1 km</span></div>
+            <b style="font-size:17px">Onions 2kg · dhania · garlic · ginger · lemons</b>
+            <span class="xs">3 of 5 items still free</span>
+            <a class="btn sec" href="#">Claim &amp; price</a>
+          </div>
+          <div class="card dim" style="gap:4px"><div class="btw"><b>Bananas 1 dozen</b><span class="bdg nu">Missed</span></div><span class="xs">Time ran out at 5:02 pm</span></div>
+        </div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s7 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><a class="ib" aria-label="Back" href="#" data-go="6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><span class="t1">Request</span><span class="bdg wn">7:50 left</span></div>
+        <div class="bd">
+          <div class="card" style="gap:6px"><span class="xs">Customer in Lavington · 1.1 km</span><b style="font-size:17px">“onions 2kg, dhania, garlic, ginger, 4 lemons”</b></div>
+          <p class="ov">5 items</p>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="sp t">Red onions</span><b>2 kg</b></div>
+            <div class="li"><span class="sp t">Dhania</span><b>1 bunch</b></div>
+            <div class="li"><span class="sp t">Garlic</span><b>250 g</b></div>
+            <div class="li"><span class="sp t">Ginger</span><b>250 g</b></div>
+            <div class="li"><span class="sp t">Lemons</span><b>4</b></div>
+          </div>
+          <div class="row" style="gap:8px"><span class="bdg ok">Accepts similar items</span><span class="bdg nu">Quote valid 15 min</span></div>
+        </div>
+        <div class="ft"><div class="row"><a class="btn sec" href="#" style="flex:1">Reject</a><a class="btn" href="#" data-go="8" style="flex:2">Claim items</a></div></div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s8 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><a class="ib" aria-label="Back" href="#" data-go="7"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><span class="t1">Claim what you have</span><span class="xs">1 of 3</span></div>
+        <div class="bd" style="gap:10px">
+          <a class="btn sec sm" href="#" style="width:100%">I have everything still free</a>
+          <div class="card" style="gap:8px"><b>Red onions · 2 kg</b><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><span class="btn sm">✓ Have it</span><span class="btn sm sec" style="color:#34433C;border-color:#E3DFD4">✕ No</span></div></div>
+          <div class="card" style="gap:8px"><b>Dhania · 1 bunch</b><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><span class="btn sm">✓ Have it</span><span class="btn sm sec" style="color:#34433C;border-color:#E3DFD4">✕ No</span></div></div>
+          <div class="card" style="gap:8px"><b>Garlic · 250 g</b><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><span class="btn sm">✓ Have it</span><span class="btn sm sec" style="color:#34433C;border-color:#E3DFD4">✕ No</span></div></div>
+          <div class="card dim" style="flex-direction:row;align-items:center"><span class="sp col4"><b>Ginger · 250 g</b><span class="xs">Claimed by another shop</span></span><span class="bdg nu">Taken</span></div>
+          <div class="card" style="gap:8px"><b>Lemons · 4</b><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><span class="btn sm sec" style="color:#34433C;border-color:#E3DFD4">✓ Have it</span><span class="btn sm dk">✕ No</span></div><a href="#" class="s" style="color:#0A6B4B;font-weight:700">+ Suggest something similar</a></div>
+        </div>
+        <div class="ft"><a class="btn" href="#" data-go="9">Claim 3 items · add prices</a><span class="xs" style="text-align:center">Held for you for 3:00</span></div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s9 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><a class="ib" aria-label="Back" href="#" data-go="8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><span class="t1">Your prices</span><span class="xs">2 of 3</span></div>
+        <div class="bd" style="gap:8px">
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><div class="sp col4"><b>Red onions 2 kg</b><span class="xs">Last time KSh 200</span></div><div class="in f" style="width:112px;height:44px;padding:0 10px"><span class="xs">KSh</span><b>200</b></div></div>
+            <div class="li"><div class="sp col4"><b>Dhania 1 bunch</b><span class="xs">Last time KSh 20</span></div><div class="in" style="width:112px;height:44px;padding:0 10px"><span class="xs">KSh</span><b>20</b></div></div>
+            <div class="li"><div class="sp col4"><b>Garlic 250 g</b><span class="xs">No past price</span></div><div class="in e" style="width:112px;height:44px;padding:0 10px"><span class="xs">KSh</span><b></b></div></div>
+            <div class="li"><div class="sp col4"><b>Limes ×6 <span class="bdg wn">Similar</span></b><span class="xs">Instead of lemons ×4</span></div><div class="in" style="width:112px;height:44px;padding:0 10px"><span class="xs">KSh</span><b>60</b></div></div>
+          </div>
+          <span class="hint e">Add a price for garlic</span>
+          <div class="card g" style="gap:4px"><div class="btw"><span class="t">Customer pays</span><b class="money">KSh 280 + garlic</b></div><div class="btw"><span class="s" style="color:#08503C">You receive after 8%</span><b class="money" style="color:#06382A">KSh 258 + …</b></div></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+            <span class="btn sec sm" style="width:100%;color:#12201A;border-color:#E3DFD4;font-size:18px">1</span><span class="btn sec sm" style="width:100%;color:#12201A;border-color:#E3DFD4;font-size:18px">2</span><span class="btn sec sm" style="width:100%;color:#12201A;border-color:#E3DFD4;font-size:18px">3</span>
+            <span class="btn sec sm" style="width:100%;color:#12201A;border-color:#E3DFD4;font-size:18px">4</span><span class="btn sec sm" style="width:100%;color:#12201A;border-color:#E3DFD4;font-size:18px">5</span><span class="btn sec sm" style="width:100%;color:#12201A;border-color:#E3DFD4;font-size:18px">6</span>
+          </div>
+        </div>
+        <div class="ft"><button class="btn dis" disabled="">Send quote</button></div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s10 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="map" style="flex:1;opacity:.3"></div>
+        <div style="position:absolute;inset:0;background:rgba(18,32,26,.45)"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <h2 class="h2">Suggest instead of lemons ×4</h2>
+          <div class="row wrap" style="gap:6px"><span class="chip on">Limes</span><span class="chip">Oranges</span><span class="chip">Type my own</span></div>
+          <div class="fld"><label>Quantity</label><div class="row"><button class="ib" aria-label="Less"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12h14"></path></svg></button><b style="font-size:22px;width:40px;text-align:center">6</b><button class="ib" aria-label="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><span class="s">pieces</span></div></div>
+          <div class="fld"><label>Price</label><div class="in f"><span class="xs">KSh</span><b style="font-size:18px">60</b></div></div>
+          <div class="fld"><label>Note to customer <span class="mut">(optional)</span></label><div class="in"><span class="s">Small limes, very juicy</span></div></div>
+          <a class="btn" href="#" data-go="11">Add suggestion</a>
+        </div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s11 }}" hint-placeholder-val="{{ false }}">
+<div class="ph w">
+        <div class="bd" style="align-items:center;text-align:center;gap:14px;padding-top:40px">
+          <span style="width:88px;height:88px;border-radius:50%;background:#F5B700;display:flex;align-items:center;justify-content:center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#12201A" stroke-width="2.2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg></span>
+          <h1 class="h1">Customer paid! Pack this order</h1>
+          <div class="card" style="width:100%;text-align:left;gap:8px">
+            <div class="btw"><b>MT-48213</b><span class="bdg ok">Paid</span></div>
+            <div class="btw"><span class="t">Sukuma wiki ×2</span><span class="money">60</span></div>
+            <div class="btw"><span class="t">Tomatoes 1 kg</span><span class="money">120</span></div>
+            <div class="btw" style="border-top:1px solid #EFECE4;padding-top:8px"><span class="s">You receive</span><b class="money">KSh 166</b></div>
+          </div>
+          <span class="bdg wn" style="height:28px;font-size:13px">Confirm within 2:00</span>
+          <span class="xs">Rider Kevin arrives in about 10 minutes</span>
+        </div>
+        <div class="ft" style="border-top:0"><a class="btn" href="#" data-go="12">Yes, I’ll pack it</a><a class="btn gh" href="#" style="height:44px;color:#B42318">Something sold out</a></div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s12 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><a class="ib" aria-label="Back" href="#" data-go="11"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><span class="t1">Packing MT-48213</span></div>
+        <div class="bd">
+          <div class="card" style="background:#12201A;color:#fff;border:0;align-items:center;text-align:center;gap:4px"><span style="font-size:13px;color:#D6D1C4">Write on the bag</span><b style="font-size:40px;letter-spacing:.12em;color:#F5B700">K-213</b></div>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="chk on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><span class="sp t">Sukuma wiki ×2</span></div>
+            <div class="li"><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><span class="sp t">Tomatoes 1 kg</span></div>
+          </div>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="17" r="3.5"></circle><circle cx="18" cy="17" r="3.5"></circle><path d="M6 17l4-8h5l3 8M10 9H7"></path></svg></span><div class="sp col4"><b>Kevin O. · KMFX 482B</b><span class="xs">Arriving in 6 min</span></div><a class="btn sm sec" href="#" style="height:34px">Call</a></div>
+        </div>
+        <div class="ft"><button class="btn dis" disabled="">Ready for pickup (1 left)</button></div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s13 }}" hint-placeholder-val="{{ false }}">
+<div class="ph w">
+        <div class="top"><span class="t1">Hand over to rider</span></div>
+        <div class="bd" style="gap:14px">
+          <div class="card" style="flex-direction:row;align-items:center"><span class="av" style="width:52px;height:52px">KO</span><div class="sp col4"><b style="font-size:17px">Kevin Otieno</b><span class="xs">KMFX 482B · photo matches?</span></div><span class="bdg ok">✓ Verified rider</span></div>
+          <div class="fld"><label>Pickup code from rider’s phone</label><div class="otp"><span>3</span><span>9</span><span class="f">1</span></div></div>
+          <div class="card g" style="gap:6px"><div class="btw"><b style="color:#06382A">Bag K-213</b><span class="bdg ok">2 of 2 items</span></div><span class="s" style="color:#08503C">Sukuma ×2 · Tomatoes 1 kg</span></div>
+          <div class="toast" style="background:#E6EFFA;color:#1D5FA8"><b>i</b><span>Never hand over without the code. If the rider can’t show it, tap “Report a problem”.</span></div>
+        </div>
+        <div class="ft"><a class="btn" href="#" data-go="14">Confirm handover</a><a class="btn gh" href="#" style="height:44px">Scan rider QR instead</a></div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s14 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><span class="t1" style="font-size:22px;font-weight:800">Orders</span></div>
+        <div class="bd" style="gap:10px">
+          <div class="row" style="gap:8px"><span class="chip sm on">Active · 2</span><span class="chip sm">Done</span><span class="chip sm">Problems · 1</span></div>
+          <div class="card sel" style="gap:6px"><div class="btw"><b>MT-48213 · Bag K-213</b><span class="bdg nf">Being prepared</span></div><span class="xs">Sukuma ×2, tomatoes 1kg · rider in 6 min</span><a class="btn sm" href="#" style="width:100%">Mark ready</a></div>
+          <div class="card" style="gap:6px"><div class="btw"><b>MT-48219 · Bag K-219</b><span class="bdg ok">Ready</span></div><span class="xs">Onions 2kg, dhania · waiting for rider</span></div>
+          <p class="ov">Today</p>
+          <div class="card" style="gap:4px"><div class="btw"><b>MT-48190</b><span class="bdg ok">Delivered</span></div><div class="btw"><span class="xs">3 items · collected 4:08 pm</span><b class="money">KSh 377</b></div></div>
+          <div class="card" style="gap:4px"><div class="btw"><b>MT-48022</b><span class="bdg wn">Refund request</span></div><div class="btw"><span class="xs">Reply needed by Tue 9 am</span><a href="#" class="xs" style="color:#0A6B4B;font-weight:700">Reply</a></div></div>
+        </div>
+        <div class="nav">
+          <a class="ni" href="#" data-go="4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg>Requests</a>
+          <a class="ni on" href="#" data-go="14"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 13H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>Orders</a>
+          <a class="ni" href="#" data-go="16"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v10H3z"></path><path d="M3 7l12-4v4"></path></svg>Money</a>
+          <a class="ni" href="#" data-go="21"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"></path><path d="M5 13v8h14v-8"></path></svg>Shop</a>
+        </div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s15 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><a class="ib" aria-label="Back" href="#" data-go="14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><span class="t1">Refund request</span><span class="bdg wn">14 h left</span></div>
+        <div class="bd" style="gap:12px">
+          <div class="card" style="gap:6px"><div class="btw"><b>MT-48022 · Tomatoes 1kg</b><b class="money">KSh 120</b></div><span class="s">Customer says: “Tomatoes were soft.”</span><div style="height:110px;border-radius:12px;background:#EEEBE3;display:flex;align-items:center;justify-content:center"><span class="xs">Customer’s photo</span></div></div>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="rad"></span><div class="sp col4"><b>Agree to refund</b><span class="xs">KSh 110 comes from your next payout</span></div></div>
+            <div class="li"><span class="rad on"></span><div class="sp col4"><b>Explain</b><span class="xs">Mtaani will review both sides</span></div></div>
+          </div>
+          <div class="in" style="height:72px;align-items:flex-start;padding-top:12px"><span class="s">They were firm when packed. Rider photo shows…</span></div>
+        </div>
+        <div class="ft"><a class="btn" href="#" data-go="16">Send reply</a></div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s16 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><span class="t1" style="font-size:22px;font-weight:800">Money</span></div>
+        <div class="bd" style="gap:12px">
+          <div class="row" style="gap:8px"><span class="chip sm">Today</span><span class="chip sm on">This week</span><span class="chip sm">Month</span></div>
+          <div class="card" style="gap:10px">
+            <div class="col4"><span class="s">Sales this week</span><span class="money" style="font-size:30px">KSh 28,640</span><span class="bdg ok" style="align-self:flex-start">▲ 18% vs last week</span></div>
+            <div class="bar" style="height:110px"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:90%"></i><i style="height:100%"></i><i class="l" style="height:30%"></i></div>
+            <div class="btw xs"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+            <div class="card" style="gap:2px"><span class="xs">Orders</span><b style="font-size:20px">86</b></div>
+            <div class="card" style="gap:2px"><span class="xs">Quotes won</span><b style="font-size:20px">61%</b></div>
+          </div>
+          <div class="card" style="gap:6px"><b>Top items</b><div class="btw"><span class="t">Sukuma wiki</span><span class="s">142 bunches</span></div><div class="btw"><span class="t">Tomatoes</span><span class="s">58 kg</span></div><div class="btw"><span class="t">Onions</span><span class="s">41 kg</span></div></div>
+        </div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s17 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><a class="ib" aria-label="Back" href="#" data-go="16"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><span class="t1">How you’re paid</span></div>
+        <div class="bd" style="gap:12px">
+          <div class="card" style="gap:8px">
+            <div class="btw"><span class="t">Customers paid for items</span><b class="money">KSh 28,640</b></div>
+            <div class="btw"><span class="t">Mtaani commission (8%)</span><b class="money er">− KSh 2,291</b></div>
+            <div class="btw"><span class="t">M-Pesa payout charges</span><b class="money">KSh 0</b></div>
+            <div class="btw" style="border-top:1px solid #EFECE4;padding-top:8px"><b>You earn</b><b class="money" style="font-size:20px">KSh 26,349</b></div>
+          </div>
+          <div class="card g" style="gap:4px"><b style="color:#06382A">What the 8% pays for</b><span class="s" style="color:#08503C">Customers finding you, M-Pesa collection, rider matching, refunds handling and support.</span></div>
+          <p class="ov">Per order</p>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><div class="sp col4"><b>MT-48213</b><span class="xs">Today 6:20 pm</span></div><div class="col4" style="align-items:flex-end"><b class="money">180 → 166</b><span class="xs">−14</span></div></div>
+            <div class="li"><div class="sp col4"><b>MT-48190</b><span class="xs">Today 4:02 pm</span></div><div class="col4" style="align-items:flex-end"><b class="money">410 → 377</b><span class="xs">−33</span></div></div>
+            <div class="li"><div class="sp col4"><b>MT-48144</b><span class="xs">Today 11:15 am</span></div><div class="col4" style="align-items:flex-end"><b class="money">250 → 230</b><span class="xs">−20</span></div></div>
+          </div>
+        </div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s18 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><a class="ib" aria-label="Back" href="#" data-go="17"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><span class="t1">Earnings</span></div>
+        <div class="bd" style="gap:12px">
+          <div style="background:#0A6B4B;color:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:13px;color:#BFE0CF">Ready to pay out</span>
+            <span class="money" style="font-size:34px">KSh 3,864</span>
+            <span style="font-size:13px;color:#BFE0CF">Auto-payout tonight at 9:00 pm to 0722 018 334</span>
+          </div>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><div class="sp col4"><b>Pending KSh 166</b><span class="xs">1 order out for delivery. Ready when the customer confirms.</span></div></div>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="ic er"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18h.01"></path></svg></span><div class="sp col4"><b>On hold KSh 110</b><span class="xs">Customer refund request on MT-48022. <a href="#">See details</a></span></div></div>
+          <div class="card" style="gap:8px"><div class="btw"><b>Auto-payout</b><span class="tog on"></span></div><span class="xs">Free, every day at 9 pm. Minimum KSh 100.</span></div>
+        </div>
+        <div class="ft"><a class="btn sec" href="#">Withdraw now · KSh 15 fee</a></div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s19 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><a class="ib" aria-label="Back" href="#" data-go="18"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><span class="t1">Payouts</span><a href="#" class="s" style="color:#0A6B4B;font-weight:700">Statement</a></div>
+        <div class="bd" style="gap:10px">
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><div class="sp col4"><b>Sat 29 Nov</b><span class="xs" style="font-family:ui-monospace,monospace">TKT8R2LQ9A · 14 orders</span></div><div class="col4" style="align-items:flex-end"><b class="money">KSh 5,214</b><span class="bdg ok">Sent</span></div></div>
+            <div class="li"><div class="sp col4"><b>Fri 28 Nov</b><span class="xs" style="font-family:ui-monospace,monospace">TKS4M7PZ1D · 12 orders</span></div><div class="col4" style="align-items:flex-end"><b class="money">KSh 4,602</b><span class="bdg ok">Sent</span></div></div>
+            <div class="li"><div class="sp col4"><b>Thu 27 Nov</b><span class="xs">Retried 9:40 pm</span></div><div class="col4" style="align-items:flex-end"><b class="money">KSh 3,915</b><span class="bdg wn">Retried · sent</span></div></div>
+            <div class="li"><div class="sp col4"><b>Wed 26 Nov</b><span class="xs" style="font-family:ui-monospace,monospace">TKQ1C6WX3N · 9 orders</span></div><div class="col4" style="align-items:flex-end"><b class="money">KSh 3,180</b><span class="bdg ok">Sent</span></div></div>
+            <div class="li"><div class="sp col4"><b>Tue 25 Nov</b><span class="xs" style="font-family:ui-monospace,monospace">TKP0B5VU8K · 11 orders</span></div><div class="col4" style="align-items:flex-end"><b class="money">KSh 4,011</b><span class="bdg ok">Sent</span></div></div>
+          </div>
+          <div class="toast" style="background:#FFF1C9;color:#8A5A00"><b>!</b><span>Thu 27: M-Pesa was busy, so we tried again 30 min later. You don’t need to do anything.</span></div>
+        </div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s20 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><a class="ib" aria-label="Back" href="#" data-go="19"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><span class="t1">People at my shop</span></div>
+        <div class="bd" style="gap:10px">
+          <div class="card" style="flex-direction:row;align-items:center"><span class="av">WN</span><div class="sp col4"><b>Wanjiku Njeri</b><span class="xs">Owner · 0722 018 334</span></div><span class="bdg ok">Owner</span></div>
+          <div class="card" style="gap:10px"><div class="row"><span class="av" style="background:#FFF2C7;color:#8A5A00">PK</span><div class="sp col4"><b>Peter Kiprono</b><span class="xs">0711 400 912 · added 2 Oct</span></div></div><div class="btw"><span class="t">Answer requests &amp; pack</span><span class="tog on"></span></div><div class="btw"><span class="t">See money &amp; payouts</span><span class="tog"></span></div></div>
+          <div class="card" style="gap:10px"><div class="row"><span class="av" style="background:#E6EFFA;color:#1D5FA8">FA</span><div class="sp col4"><b>Faith Achieng</b><span class="xs">Invite sent · waiting to join</span></div><span class="bdg wn">Invited</span></div></div>
+        </div>
+        <div class="ft"><a class="btn" href="#" data-go="21">+ Add a person</a></div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s21 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><span class="t1" style="font-size:22px;font-weight:800">Shop</span></div>
+        <div class="bd" style="gap:10px">
+          <div class="card" style="flex-direction:row;align-items:center"><span class="av" style="width:52px;height:52px">MW</span><div class="sp col4"><b>Mama Wanjiku Greens</b><span class="xs">Kileleshwa Market, stall 12</span></div><span class="bdg ok">✓ Verified</span></div>
+          <div class="card" style="padding:2px 14px;gap:0">
+            <div class="li"><span class="sp t">What I sell</span><span class="xs">Mboga, eggs &amp; milk</span></div>
+            <div class="li"><span class="sp t">Opening hours</span><span class="xs">6:30 am – 9 pm</span></div>
+            <div class="li"><div class="sp col4"><span class="t">Receive requests within</span><span class="xs">More distance = more requests</span></div><span class="chip sm">2 km ▾</span></div>
+            <div class="li"><span class="sp t">Payout number</span><span class="xs">0722 018 334</span></div>
+            <div class="li"><span class="sp t">Request sound</span><span class="xs">Loud bell</span></div>
+            <div class="li"><span class="sp t">Language</span><span class="xs">Kiswahili</span></div>
+            <div class="li"><span class="sp t">Documents</span><span class="bdg ok">2 approved</span></div>
+          </div>
+          <div class="card" style="padding:2px 14px;gap:0"><div class="li"><span class="sp t">Help &amp; training videos</span></div><div class="li"><span class="sp t" style="color:#B42318">Close my shop account</span></div></div>
+        </div>
+        <div class="nav">
+          <a class="ni" href="#" data-go="4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg>Requests</a>
+          <a class="ni" href="#" data-go="14"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 13H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>Orders</a>
+          <a class="ni" href="#" data-go="16"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v10H3z"></path><path d="M3 7l12-4v4"></path></svg>Money</a>
+          <a class="ni on" href="#" data-go="21"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"></path><path d="M5 13v8h14v-8"></path></svg>Shop</a>
+        </div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s22 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><a class="ib" aria-label="Back" href="#" data-go="21"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><span class="t1">Notifications</span><a href="#" class="s" style="color:#0A6B4B;font-weight:700">Mark read</a></div>
+        <div class="bd" style="gap:8px">
+          <p class="ov">Now</p>
+          <div class="card" style="flex-direction:row;align-items:flex-start;border-color:#F5B700"><span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path></svg></span><div class="sp col4"><b>New request · 5 items</b><span class="xs">Lavington · answer in 7 min</span></div></div>
+          <div class="card" style="flex-direction:row;align-items:flex-start"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><div class="sp col4"><b>Quote accepted</b><span class="xs">MT-48213 · customer paid KSh 180</span></div></div>
+          <p class="ov">Earlier</p>
+          <div class="card" style="flex-direction:row;align-items:flex-start"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v10H3z"></path></svg></span><div class="sp col4"><b>Payout sent · KSh 5,214</b><span class="xs">Yesterday 9:02 pm · TKT8R2LQ9A</span></div></div>
+          <div class="card" style="flex-direction:row;align-items:flex-start"><span class="ic er"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18h.01"></path></svg></span><div class="sp col4"><b>Refund request on MT-48022</b><span class="xs">“Tomatoes were soft.” Reply by Tue 9 am.</span></div></div>
+          <div class="card" style="flex-direction:row;align-items:flex-start"><span class="ic nf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg></span><div class="sp col4"><b>Business permit approved</b><span class="xs">Your payout limit is now KSh 50,000/day</span></div></div>
+        </div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s23 }}" hint-placeholder-val="{{ false }}">
+<div class="ph w">
+        <div class="top"><a class="ib" aria-label="Back" href="#" data-go="22"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><span class="t1">Change payout number</span></div>
+        <div class="bd" style="gap:14px">
+          <div class="fld"><span class="lbl">Current</span><div class="in" style="background:#FAF9F5"><b>+254</b><span>722 018 334</span></div></div>
+          <div class="fld"><label>New M-Pesa number</label><div class="in f"><b>+254</b><span>733 410 552</span></div><span class="hint">Must be registered in the owner’s name (Wanjiku Njeri).</span></div>
+          <div class="fld"><label>Code sent to the owner’s phone (…8334)</label><div class="otp"><span>5</span><span>1</span><span>9</span><span class="f"></span><span></span><span></span></div></div>
+          <div class="toast" style="background:#FFF1C9;color:#8A5A00"><b>!</b><span><b>Tonight’s payout will wait</b> until Mtaani confirms the new number — usually within 2 hours. This protects your money if someone else has your phone.</span></div>
+        </div>
+        <div class="ft"><button class="btn dis" disabled="">Confirm change</button></div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s24 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><span class="t1" style="font-size:22px;font-weight:800">Money</span></div>
+        <div class="bd" style="gap:12px">
+          <div class="card" style="gap:8px;border-color:#F5B700;background:#FFFBEB">
+            <div class="btw"><b>Payout paused</b><span class="bdg wn">Checking</span></div>
+            <span class="s" style="color:#34433C">You changed your payout number at 8:41 pm. We’re confirming it with you before sending money to it.</span>
+            <div class="steps" style="margin-top:4px">
+              <div class="st d"><span class="o"></span><span class="t" style="font-size:14px">Code confirmed by owner</span></div>
+              <div class="st c"><span class="o"></span><span class="t" style="font-size:14px">Mtaani calls the owner</span></div>
+              <div class="st"><span class="o"></span><span class="t" style="font-size:14px;color:#5B6A63">Payout sent to 0733 410 552</span></div>
+            </div>
+          </div>
+          <div style="background:#0A6B4B;color:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#BFE0CF">Waiting to pay out (safe)</span><span class="money" style="font-size:32px">KSh 3,864</span></div>
+          <a class="btn gh" href="#" style="height:44px">I didn’t make this change</a>
+        </div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s25 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div style="background:#0A6B4B;color:#fff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between"><div class="col4"><span style="font-size:13px;color:#BFE0CF">Mama Wanjiku Greens</span><b style="font-size:20px">You’re online</b></div><span class="tog on" style="background:#F5B700;width:64px;height:36px"></span></div>
+        <div class="bd" style="align-items:center;text-align:center;gap:14px;padding-top:60px">
+          <span class="ic am" style="width:80px;height:80px;border-radius:24px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg></span>
+          <h2 class="h2">Waiting for requests</h2>
+          <p class="t" style="color:#34433C">Keep the app open or in the background. You’ll hear a loud bell when a customer needs something you sell.</p>
+          <span class="xs">Busiest times here: 7–9 am and 5–8 pm</span>
+          <a class="btn sec sm" href="#">Test the bell</a>
+        </div>
+      </div>
+</sc-if>
+<sc-if value="{{ v.s26 }}" hint-placeholder-val="{{ false }}">
+<div class="ph">
+        <div class="top"><span class="t1">Your prices</span><span class="bdg ee">Offline</span></div>
+        <div class="bd" style="gap:10px">
+          <div class="toast" style="background:#FDE8E6;color:#B42318"><b>×</b><span><b>Connection lost.</b> Your prices are saved. We’re trying again — your claim is held for 1 more minute.</span></div>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="sp t">Red onions 2 kg</span><b>KSh 200</b></div>
+            <div class="li"><span class="sp t">Dhania 1 bunch</span><b>KSh 20</b></div>
+            <div class="li"><span class="sp t">Garlic 250 g</span><b>KSh 120</b></div>
+          </div>
+          <span class="xs">If it can’t reconnect, the items go back to other shops and nothing is charged to you.</span>
+        </div>
+        <div class="ft"><a class="btn" href="#">Try again now</a></div>
+      </div>
+</sc-if>
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+<div class="mz-layer" style="position:absolute;left:0;top:0;width:360px;height:760px;border-radius:32px;overflow:hidden;background:rgba(18,32,26,.5);display:flex;align-items:flex-end;z-index:50">
+<div role="dialog" aria-modal="true" style="background:#fff;width:100%;border-radius:24px 24px 0 0;padding:12px 20px 24px;display:flex;flex-direction:column;gap:12px">
+<div class="grab"></div>
+<b class="h3">{{ modalTitle }}</b>
+<span class="s">{{ modalBody }}</span>
+<div class="row"><button class="btn sec" style="flex:1;height:50px" onClick="{{ closeModal }}">Go back</button><button class="{{ modalCls }}" style="flex:1;height:50px;width:auto" onClick="{{ confirmModal }}">{{ modalCta }}</button></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+<div class="mz-layer" role="status" style="position:absolute;left:16px;width:328px;top:600px;z-index:60;background:#12201A;color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)">{{ toastText }}</div>
+</sc-if>
+</div>
+<div style="width:360px;height:60px;display:flex;align-items:center;gap:10px;background:#12201A;border-radius:18px;padding:0 8px;color:#fff">
+<button onClick="{{ prev }}" aria-label="Previous screen" style="width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center"><span style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#F5B700">SHOP APP · {{ pos }}</span><b style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px">{{ curTitle }}</b></div>
+<button onClick="{{ next }}" aria-label="Next screen" style="width:44px;height:44px;border-radius:12px;border:0;background:#F5B700;color:#12201A;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+<aside style="width:320px;flex:none;padding:40px 28px;display:flex;flex-direction:column;gap:16px">
+<span class="ov">{{ curGroup }}</span>
+<h2 style="margin:0;font-size:26px;line-height:32px;font-weight:800">{{ curTitle }}</h2>
+<p class="t" style="color:#34433C;margin:0">{{ curNote }}</p>
+<div class="card" style="gap:8px"><b style="font-size:14px">Try it</b><span class="s">Tap the main button to move on. Back arrows return. Toggles, checkboxes, chips, tabs, steppers, keypads and stars all work. Risky actions (Cancel, Remove, Reject) open a confirm sheet; other buttons show a short message.</span></div>
+<span class="xs">Screen {{ pos }} · Mtaani design v1 · PRD-aligned</span>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":920}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { s: 1, m: null, t: null }; }
+  go(n) { clearTimeout(this.tt); this.setState({ s: n, m: null, t: null }); }
+  componentWillUnmount() { clearTimeout(this.tt); }
+  toast(x) { clearTimeout(this.tt); this.setState({ t: x }); this.tt = setTimeout(() => this.setState({ t: null }), 2200); }
+  lab(el) { return ((el.getAttribute && el.getAttribute('aria-label')) || el.textContent || '').replace(/\s+/g, ' ').trim(); }
+  group(el, sel) { let p = el.parentElement, n = 0; while (p && n < 7) { if (p.querySelectorAll(sel).length > 1) return p; p = p.parentElement; n++; } return el.parentElement; }
+  click(e) {
+    const t = e.target; if (!t || !t.closest) return;
+    if (t.closest('.mz-layer')) return;
+    if (!t.closest('.scr')) return;
+    const gl = t.closest('[data-go]'); if (gl) { e.preventDefault(); this.go(parseInt(gl.getAttribute('data-go'), 10)); return; }
+    const link = t.closest('a,button');
+    const href = link && link.getAttribute('href');
+    if (link && href && href !== '#') return;
+    if (link && link.tagName === 'A') e.preventDefault();
+    if (link && link.getAttribute('aria-label') === 'Back') { this.toast('This is the first screen of this flow'); return; }
+    const svg = t.closest('svg');
+    if (svg && svg.parentElement && svg.parentElement.querySelectorAll(':scope > svg').length === 5) {
+      const stars = Array.from(svg.parentElement.querySelectorAll(':scope > svg')); const k = stars.indexOf(svg);
+      stars.forEach((s, i) => { s.style.color = i <= k ? '#F5B700' : '#D6D1C4'; }); this.toast((k + 1) + ' star' + (k ? 's' : '') + ' selected'); return;
+    }
+    const sbtn = t.closest('button[aria-label]'); const sl = sbtn && sbtn.parentElement && sbtn.parentElement.querySelectorAll(':scope > button[aria-label]').length === 5;
+    if (sl) { const bs = Array.from(sbtn.parentElement.querySelectorAll(':scope > button')); const k = bs.indexOf(sbtn); bs.forEach((b, i) => { b.style.color = i <= k ? '#F5B700' : '#D6D1C4'; }); return; }
+    let tg = t.closest('.tog'); if (!tg) { const r = t.closest('.li,.btw'); if (r && !t.closest('a,button,.chip')) tg = r.querySelector(':scope > .tog'); }
+    if (tg) { tg.classList.toggle('on'); this.toast(tg.classList.contains('on') ? 'Turned on' : 'Turned off'); return; }
+    let ck = t.closest('.chk'); if (!ck) { const r = t.closest('.li,.row'); if (r && !link) ck = r.querySelector(':scope > .chk'); }
+    if (ck) { ck.classList.toggle('on'); return; }
+    let rd = t.closest('.rad'); if (!rd) { const r = t.closest('.li,.row,.card'); if (r && !link && r.querySelectorAll('.rad').length === 1) rd = r.querySelector('.rad'); }
+    if (rd) { this.group(rd, '.rad').querySelectorAll('.rad').forEach((x) => x.classList.remove('on')); rd.classList.add('on'); return; }
+    const tab = t.closest('.tab'); if (tab) { tab.parentElement.querySelectorAll('.tab').forEach((x) => x.classList.remove('on')); tab.classList.add('on'); return; }
+    const ch = t.closest('.chip');
+    if (ch) {
+      const tx = ch.textContent.trim();
+      if (/▾$/.test(tx)) { this.setState({ m: { title: tx.replace('▾', '').trim(), body: 'Pick an option. In the app this opens a short list right here.', cta: 'Done', cls: 'btn sm', pick: true } }); return; }
+      if (/^[+✓]/.test(tx)) { ch.classList.toggle('on'); ch.textContent = (ch.classList.contains('on') ? '✓ ' : '+ ') + tx.replace(/^[+✓]\s*/, ''); return; }
+      const sibs = ch.parentElement.querySelectorAll(':scope > .chip');
+      if (ch.parentElement.querySelectorAll(':scope > .chip.on').length > 1) { ch.classList.toggle('on'); return; }
+      sibs.forEach((x) => x.classList.remove('on')); ch.classList.add('on'); return;
+    }
+    const b = t.closest('.btn,.ib');
+    const L = b ? this.lab(b) : '';
+    if (b && /^(\d|⌫)$/.test(L)) {
+      const root = e.currentTarget; const otp = root.querySelector('.otp');
+      if (otp) { const cells = Array.from(otp.children); if (L === '⌫') { const f = cells.filter((c) => c.textContent.trim()).pop(); if (f) f.textContent = ''; } else { const em = cells.find((c) => !c.textContent.trim()); if (em) em.textContent = L; if (!cells.find((c) => !c.textContent.trim())) this.toast('Code complete — checking…'); } return; }
+      const f = root.querySelector('.in.f b'); if (f) { f.textContent = L === '⌫' ? f.textContent.slice(0, -1) : f.textContent + L; } return;
+    }
+    if (b && (L === 'More' || L === 'Less')) { const n = b.parentElement.querySelector('b'); if (n) { const v = Math.max(0, (parseInt(n.textContent, 10) || 0) + (L === 'More' ? 1 : -1)); n.textContent = String(v); } return; }
+    if (b && b.tagName === 'SPAN' && b.parentElement && b.parentElement.querySelectorAll(':scope > .btn').length === 2) {
+      b.parentElement.querySelectorAll(':scope > .btn').forEach((x) => { x.className = 'btn sm sec'; x.style.color = '#34433C'; x.style.borderColor = '#E3DFD4'; });
+      b.className = /✕/.test(L) ? 'btn sm dk' : 'btn sm'; b.style.color = ''; b.style.borderColor = ''; return;
+    }
+    const inp = t.closest('.in');
+    if (inp && !link) { e.currentTarget.querySelectorAll('.in.f').forEach((x) => x.classList.remove('f')); inp.classList.add('f'); const spans = inp.querySelectorAll(':scope > span:not(.bdg):not(.ic), :scope > b'); const tgt = spans[spans.length - 1]; if (tgt) { tgt.contentEditable = 'true'; tgt.focus(); } return; }
+    if (!link) { const row = t.closest('.li'); if (row && row.tagName === 'A') return; return; }
+    if (link.disabled || link.classList.contains('dis')) { this.toast('Finish the steps above first'); return; }
+    if (/^(cancel|remove|reject|decline|delete|log out|suspend|restrict|close my|report|something|item missing|i didn|ban|pause shop|block|can.t help|sign out)/i.test(L) || /cancel/i.test(L)) {
+      this.setState({ m: { title: L.replace(/…$/, '') + '?', body: /report|something|missing/i.test(L) ? 'We’ll ask a few quick questions and keep a record. You can add photos next.' : 'Are you sure? This is recorded and the other people involved will be told.', cta: L.replace(/…$/, ''), cls: 'btn sm dg' } }); return;
+    }
+    if (L === 'Add') { link.textContent = 'Added ✓'; link.className = link.className.replace(' sec', ''); return; }
+    if (link.classList.contains('li')) { this.toast('Opening: ' + L); return; }
+    let msg = L + ' — done';
+    if (/call/i.test(L)) msg = 'Calling… (masked number)';
+    else if (/message|chat|whatsapp|reply/i.test(L)) msg = 'Opening chat…';
+    else if (/export|download|receipt|statement|pdf|csv|open/i.test(L)) msg = L + ' — opening';
+    else if (/resend|send|invite/i.test(L)) msg = 'Sent ✓';
+    else if (/approve|accept|confirm|save|publish|mark/i.test(L)) msg = L + ' ✓';
+    this.toast(msg);
+  }
+  renderVals() {
+    const m = this.state.m; const s = this.state.s; const META = [{"t": "Shop onboarding", "n": "Promise up front: no stock lists, paid to M-Pesa, commission shown before signing.", "g": "Join Mtaani"}, {"t": "Business registration", "n": "Step 1 of 3. Shop type sets which requests you receive. Payout to M-Pesa phone, Till or Paybill.", "g": "Join Mtaani"}, {"t": "Document verification", "n": "Only National ID + selfie are required to start. Permit and KRA PIN raise limits. Each item shows its own status.", "g": "Join Mtaani"}, {"t": "Shop dashboard", "n": "The giant switch is the main control. Today’s numbers in shillings. New requests with countdowns.", "g": "Dashboard & requests"}, {"t": "Online / offline", "n": "Offline state is unmistakable. “Pause 30 min” for rush hour. Opening hours auto-switch.", "g": "Dashboard & requests"}, {"t": "Incoming requests", "n": "Loud sound + vibration + full-screen card. Shows only what matters: items, distance, time left to answer.", "g": "Dashboard & requests"}, {"t": "Request details", "n": "Exactly what the customer typed, plus the parsed lines. Customer identity is hidden; area and distance only.", "g": "Claim, price & hand over"}, {"t": "Item availability (claim)", "n": "One big Yes / No per line. Items another shop already claimed are locked. “No” offers a similar item.", "g": "Claim, price & hand over"}, {"t": "Price quotation", "n": "Last price pre-filled. Big numeric keypad. Net payout after commission always visible.", "g": "Claim, price & hand over"}, {"t": "Alternative suggestion", "n": "Pick from common swaps or type one. Customer always decides; shop sees “accepted” or “declined” later.", "g": "Claim, price & hand over"}, {"t": "Order acceptance", "n": "Customer approved and paid. The shop confirms it can still fulfil — protects customers from stale quotes.", "g": "Claim, price & hand over"}, {"t": "Order preparation", "n": "Tick-as-you-pack. A bag label code is shown to write on the paper bag, so riders grab the right one.", "g": "Claim, price & hand over"}, {"t": "Rider collection confirmation", "n": "Rider shows a 3-digit pickup code (or the shop scans the rider’s QR). Item count must match before handover.", "g": "Claim, price & hand over"}, {"t": "Orders", "n": "The Orders tab: what to pack now, what’s waiting for a rider, and what’s done — with each order’s status in PRD words.", "g": "Orders & refunds"}, {"t": "Reply to a refund request", "n": "The shop sees the claim and evidence, then agrees or explains. Mtaani staff make the final decision.", "g": "Orders & refunds"}, {"t": "Sales dashboard", "n": "This week vs last. Best-selling items learnt from quotes — useful without any catalogue.", "g": "Money"}, {"t": "Commission breakdown", "n": "Rate stated once, applied visibly to every order. No hidden fees. Delivery fees never touch the shop.", "g": "Money"}, {"t": "Earnings", "n": "Ready vs pending, with the reason. Instant withdraw (small fee) or free daily auto-payout.", "g": "Money"}, {"t": "Payout history", "n": "Every payout has its M-Pesa code so shops can match it to their SMS. Failed payouts explained and retried.", "g": "Money"}, {"t": "Shop employees", "n": "Owner adds staff by phone number. Two simple permissions. Every quote shows who sent it.", "g": "Team & settings"}, {"t": "Shop settings", "n": "Grouped, short, plain. Delivery radius changes how many requests the shop receives.", "g": "Team & settings"}, {"t": "Notifications", "n": "Grouped by urgency. Requests are push + sound; money and admin notes are quiet. Mirrors to SMS if the app is closed for 2 min.", "g": "Team & settings"}, {"t": "Change payout number", "n": "Owner only. Code goes to the owner’s registered phone. The shop is told up front that the next payout waits for the check.", "g": "Payout safety"}, {"t": "Payout paused", "n": "Shown on Money while the check runs. Says why, what’s safe, and when it ends. Never says “fraud”.", "g": "Payout safety"}, {"t": "Shop · Online, no requests yet", "n": "Reassures the shop it’s working and tells them what to expect.", "g": "System states"}, {"t": "Shop · Lost connection while pricing", "n": "Prices typed so far are kept. Claim timer pauses for 60 s of reconnecting.", "g": "System states"}]; const N = 26;
+    const pad = (x) => (x < 10 ? '0' : '') + x;
+    const v = {}; for (let i = 1; i <= N; i++) v['s' + i] = i === s;
+    const items = []; let g = null;
+    META.forEach((x, i) => { if (x.g !== g) { g = x.g; items.push({ head: true, item: false, label: g }); } items.push({ head: false, item: true, num: pad(i + 1), title: x.t, cls: i + 1 === s ? 'fl on' : 'fl', go: () => this.go(i + 1) }); });
+    const cur = META[s - 1];
+    return {
+      v: v, items: items, curTitle: cur.t, curNote: cur.n, curGroup: cur.g, pos: pad(s) + ' / ' + N, prev: () => this.go(Math.max(1, s - 1)), next: () => this.go(Math.min(N, s + 1)), hasPrev: s > 1, noPrev: s === 1, hasNext: s < N, noNext: s === N,
+
+      rootClick: (e) => this.click(e),
+      modalOpen: !!m, modalTitle: m ? m.title : '', modalBody: m ? m.body : '', modalCta: m ? m.cta : '', modalCls: m ? m.cls : 'btn sm',
+      closeModal: () => this.setState({ m: null }),
+      confirmModal: () => { const c = m && m.cta; this.setState({ m: null }); this.toast(m && m.pick ? 'Option saved' : c + ' — done'); },
+      toastOn: !!this.state.t, toastText: this.state.t || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

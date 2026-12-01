@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mtaani Ops — Customer management</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div class="adm" style="font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+<nav class="side" aria-label="Main">
+<div class="row" style="gap:10px;padding:4px 10px 10px"><svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0A6B4B"/><path d="M11 18l3-7h20l3 7" fill="none" stroke="#fff" stroke-width="3"/><path d="M11 18a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0" fill="none" stroke="#fff" stroke-width="3"/><path d="M14 25v12M24 25v12M34 25v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="25" r="3.2" fill="#F5B700"/></svg><b style="font-size:18px;color:#fff">mtaani <span style="font-weight:500;color:#8FB3A2">ops</span></b></div>
+<div class="grp">Overview</div>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg>Dashboard</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Live deliveries<span class="cnt">9</span></a>
+<div class="grp">Operations</div>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg>Orders</a>
+<a class="sl on" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Customers</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M5 13v8h14v-8"/></svg>Shops</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8"/></svg>Riders</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Verification<span class="cnt">5</span></a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Neighbourhoods</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Categories</a>
+<div class="grp">Money</div>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Payments</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>M-Pesa transactions</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Refunds<span class="cnt">2</span></a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>Commission</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v10H3z"/><path d="M3 7l12-4v4"/></svg>Settlements</a>
+<div class="grp">Trust &amp; safety</div>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Fraud &amp; risk<span class="cnt">4</span></a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/></svg>Investigation cases</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/></svg>Disputes<span class="cnt">1</span></a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>Customer support<span class="cnt">9</span></a>
+<div class="grp">Insights</div>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics &amp; reports</a>
+<div class="grp">Admin</div>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/></svg>Staff</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Roles &amp; permissions</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M9 13h6M9 17h6"/></svg>Audit logs</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Platform settings</a>
+</nav>
+<main class="main">
+<div class="abar"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search orders, phones, M-Pesa codes, shops…</div><span class="sp"></span><span class="chip sm">Kileleshwa pilot ▾</span><button class="ib" aria-label="Alerts" style="width:40px;height:40px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></button><div class="row" style="gap:8px"><span class="av" style="width:36px;height:36px;font-size:12px">NM</span><div class="col4"><b style="font-size:13px">Njeri Mwangi</b><span class="xs">Operations manager</span></div></div></div>
+<div class="pg">
+  <div class="btw wrap"><div class="col4"><h1 style="margin:0;font-size:26px;font-weight:800">Customers</h1><span class="s">1,284 registered · 612 ordered in the last 30 days · Kileleshwa pilot · <span class="bdg nu">Sample data</span></span></div><div class="row wrap" style="gap:8px"><span class="chip sm on">All</span><span class="chip sm">Active</span><span class="chip sm">New this week</span><span class="chip sm">Restricted · 3</span><span class="chip sm">Waitlist · 412</span></div></div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+    <div class="pan" style="flex:1 1 420px;max-width:560px">
+      <div class="ph2"><div class="search" style="max-width:none;height:36px">Name, phone or order…</div></div>
+      <div class="tw"><table class="tb" style="min-width:480px">
+        <thead><tr><th>Customer</th><th style="text-align:right">Orders</th><th>Last order</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>Wanjiru Kamau</b><div class="xs">+254 712 *** 678</div></td><td style="text-align:right">34</td><td>Today</td><td><span class="bdg ok">Active</span></td></tr>
+          <tr><td><b>Brian Odhiambo</b><div class="xs">+254 701 *** 220</div></td><td style="text-align:right">11</td><td>Today</td><td><span class="bdg wn">Refunds paused</span></td></tr>
+          <tr><td><b>Esther Njoki</b><div class="xs">+254 720 *** 115</div></td><td style="text-align:right">22</td><td>Yesterday</td><td><span class="bdg ok">Active</span></td></tr>
+          <tr><td><b>Halima Said</b><div class="xs">+254 733 *** 902</div></td><td style="text-align:right">3</td><td>Sat</td><td><span class="bdg ok">Active</span></td></tr>
+          <tr><td><b>Daniel Mutiso</b><div class="xs">+254 711 *** 448</div></td><td style="text-align:right">0</td><td>—</td><td><span class="bdg nu">Verifying phone</span></td></tr>
+          <tr><td><b>C-31120</b><div class="xs">+254 745 *** 031</div></td><td style="text-align:right">1</td><td>Fri</td><td><span class="bdg ee">Restricted</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="btw" style="padding:12px 18px"><span class="xs">1–6 of 1,284</span><div class="row" style="gap:6px"><a class="btn sm sec" href="#">Previous</a><a class="btn sm sec" href="#">Next</a></div></div>
+    </div>
+
+    <div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <div class="pan">
+        <div class="ph2"><span class="av">WK</span><div class="col4 sp"><h3 style="font-size:18px">Wanjiru Kamau</h3><span class="xs">+254 712 345 678 <a href="#">(reveal · logged)</a> · joined 2 Mar 2026 · Mandera Court, Gate B</span></div><span class="bdg rl">● Low risk</span></div>
+        <div class="pb" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+          <div class="col4"><span class="xs">Orders · 30 d</span><b style="font-size:22px">9</b></div>
+          <div class="col4"><span class="xs">Spent · 30 d</span><b style="font-size:22px">KSh 14,620</b></div>
+          <div class="col4"><span class="xs">Refunds · 90 d</span><b style="font-size:22px">2 · KSh 240</b></div>
+          <div class="col4"><span class="xs">Complaints</span><b style="font-size:22px">1 open</b></div>
+        </div>
+        <div class="tabs"><span class="tab on">Orders</span><span class="tab">Payments</span><span class="tab">Support · 3</span><span class="tab">Addresses</span><span class="tab">Devices</span><span class="tab">Activity</span></div>
+        <div class="tw"><table class="tb" style="min-width:560px">
+          <thead><tr><th>Order</th><th>Date</th><th>Shops</th><th>Status</th><th style="text-align:right">Paid</th></tr></thead>
+          <tbody>
+            <tr><td><b>MT-48213</b></td><td>Today 6:12 pm</td><td>4</td><td><span class="bdg nf">On the way</span></td><td style="text-align:right" class="money">KSh 3,150</td></tr>
+            <tr><td><b>MT-47951</b></td><td>Sun 23 Nov</td><td>2</td><td><span class="bdg ok">Delivered</span></td><td style="text-align:right" class="money">KSh 1,240</td></tr>
+            <tr><td><b>MT-48022</b></td><td>Sat 15 Nov</td><td>1</td><td><span class="bdg wn">Under review · SUP-77105</span></td><td style="text-align:right" class="money">KSh 860</td></tr>
+            <tr><td><b>MT-47718</b></td><td>Wed 19 Nov</td><td>1</td><td><span class="bdg ok">Delivered</span></td><td style="text-align:right" class="money">KSh 300</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="g2">
+        <div class="pan">
+          <div class="ph2"><h3>Account help</h3><span class="xs">For “can’t log in” and verification problems</span></div>
+          <div class="pb" style="padding:4px 18px">
+            <div class="li"><span class="sp t" style="font-size:14px">Resend login code by SMS</span><a class="btn sm sec" href="#" style="height:32px">Send</a></div>
+            <div class="li"><div class="sp col4"><span class="t" style="font-size:14px">Move account to a new number</span><span class="xs">Needs ID check + Ops manager approval</span></div><a class="btn sm sec" href="#" style="height:32px">Start</a></div>
+            <div class="li"><div class="sp col4"><span class="t" style="font-size:14px">Sign out all devices</span><span class="xs">2 devices active</span></div><a class="btn sm sec" href="#" style="height:32px">Sign out</a></div>
+          </div>
+        </div>
+        <div class="pan">
+          <div class="ph2"><h3>Restrictions</h3><span class="bdg ok">None</span></div>
+          <div class="pb col">
+            <div class="btw"><span class="t" style="font-size:14px">Refunds need manual review</span><span class="tog"></span></div>
+            <div class="btw"><span class="t" style="font-size:14px">Block new orders</span><span class="tog"></span></div>
+            <span class="xs">Any restriction needs a reason, an approver and is shown to the customer with a way to explain (C37). PRD §5.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

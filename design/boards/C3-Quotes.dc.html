@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customer — Shop responses</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div class="board" style="width:2104px;min-height:1120px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+  <div class="bh"><span class="k">Customer app · Screens 11–15 · PRD §4</span><h1>Each item goes to the first shop that claims it — you approve, remove or cancel</h1><p>Per the PRD, shops don’t compete on the same item: the first eligible shop to claim an item gets it, and no two shops can hold the same item. If a claim expires or a shop can’t supply, the item is offered again. The customer sees one price per item, can drop anything, and must approve every substitute.</p></div>
+  <div class="scr">
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">11</span>Shop responses (claiming)</b><span>Live, item by item. A claimed item shows its shop and price; others show “looking” or “offered again”.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Waiting for shops</span><span class="bdg wn">7:42 left</span></div>
+        <div class="bd" style="gap:10px">
+          <div class="card g" style="gap:10px">
+            <div class="btw"><b style="font-size:18px">5 of 7 items claimed</b><span class="xs">MT-48213</span></div>
+            <div class="prog"><i style="width:71%"></i></div>
+            <span class="s" style="color:#08503C">Shops near you are confirming what they have.</span>
+          </div>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="okc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div class="sp col4"><b style="font-size:14px">Sukuma ×2 · Tomatoes 1kg</b><span class="xs">Mama Wanjiku Greens</span></div><b class="money">180</b></div>
+            <div class="li"><span class="okc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div class="sp col4"><b style="font-size:14px">Rice 2kg · Oil 1L</b><span class="xs">Kileleshwa Mini Mart</span></div><b class="money">750</b></div>
+            <div class="li"><span class="okc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div class="sp col4"><b style="font-size:14px">Beef steak 1kg</b><span class="xs">Juma Butchery</span></div><b class="money">750</b></div>
+            <div class="li"><span style="width:18px;height:18px;border-radius:50%;border:3px solid #0A6B4B;border-right-color:transparent;display:inline-block"></span><div class="sp col4"><b style="font-size:14px">Bread ×1</b><span class="xs">Claim expired at Duka la Amani · offered again</span></div><span class="bdg wn">Looking</span></div>
+            <div class="li"><span style="color:#8A5A00"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></span><div class="sp col4"><b style="font-size:14px">Gas refill 6kg · Total</b><span class="xs">Pro Gas suggests K-Gas instead</span></div><span class="bdg wn">Swap?</span></div>
+          </div>
+          <span class="xs">Items go to the first shop that confirms them, so you get one price per item.</span>
+        </div>
+        <div class="ft"><a class="btn" href="#">Review what’s ready</a><span class="xs" style="text-align:center">You can continue without the missing items</span></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">12</span>Available &amp; unavailable items</b><span>Nothing hidden. Unavailable items give a clear next step: wait, remove, or accept a suggestion.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Your items</span><span class="bdg ok">6 of 7</span></div>
+        <div class="bd">
+          <p class="ov">Available · 6</p>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><div class="sp col4"><b style="font-size:14px">Sukuma wiki ×2</b><span class="xs">Mama Wanjiku Greens</span></div><span class="money">60</span></div>
+            <div class="li"><div class="sp col4"><b style="font-size:14px">Tomatoes 1kg</b><span class="xs">Mama Wanjiku Greens</span></div><span class="money">120</span></div>
+            <div class="li"><div class="sp col4"><b style="font-size:14px">Pishori rice 2kg</b><span class="xs">Kileleshwa Mini Mart</span></div><span class="money">420</span></div>
+            <div class="li"><div class="sp col4"><b style="font-size:14px">Cooking oil 1L</b><span class="xs">Kileleshwa Mini Mart</span></div><span class="money">330</span></div>
+            <div class="li"><div class="sp col4"><b style="font-size:14px">Bread ×1</b><span class="xs">Kileleshwa Mini Mart · claimed on 2nd offer</span></div><span class="money">70</span></div>
+            <div class="li"><div class="sp col4"><b style="font-size:14px">Beef steak 1kg</b><span class="xs">Juma Butchery</span></div><span class="money">750</span></div>
+          </div>
+          <p class="ov">Needs your decision · 1</p>
+          <div class="card" style="gap:8px;border-color:#F5B700">
+            <div class="col4"><b>Gas refill 6kg · Total</b><span class="xs">No shop has Total. Pro Gas offers K-Gas 6kg for KSh 1,150.</span></div>
+            <div class="row" style="gap:8px"><a class="btn sm" href="#">See suggestion</a><a class="btn sm gh" href="#">Remove item</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">13</span>Shop quotations</b><span>Each shop quotes a total for the items it claimed. No comparison shopping. Customer can remove any line.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Shop quotes</span><span class="bdg nu">4 shops</span></div>
+        <div class="bd" style="gap:10px">
+          <div class="card" style="gap:8px">
+            <div class="btw"><div class="row" style="gap:10px"><span class="av" style="background:#FFF2C7;color:#8A5A00">KM</span><div class="col4"><b>Kileleshwa Mini Mart</b><span class="xs">0.5 km · ✓ Verified shop</span></div></div><b class="money">KSh 820</b></div>
+            <div class="hr"></div>
+            <div class="btw"><span class="t">Pishori rice 2kg</span><span class="row" style="gap:10px"><span class="money">420</span><a href="#" class="xs" style="color:#B42318;font-weight:700">Remove</a></span></div>
+            <div class="btw"><span class="t">Cooking oil 1L <span class="xs">(Fresh Fri)</span></span><span class="row" style="gap:10px"><span class="money">330</span><a href="#" class="xs" style="color:#B42318;font-weight:700">Remove</a></span></div>
+            <div class="btw"><span class="t">Bread ×1 <span class="xs">(Supaloaf)</span></span><span class="row" style="gap:10px"><span class="money">70</span><a href="#" class="xs" style="color:#B42318;font-weight:700">Remove</a></span></div>
+            <span class="xs">Quote valid until 6:27 pm</span>
+          </div>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="av">MW</span><div class="sp col4"><b>Mama Wanjiku Greens</b><span class="xs">2 items</span></div><b class="money">KSh 180</b></div>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="av" style="background:#FBE9E0;color:#B4532A">JB</span><div class="sp col4"><b>Juma Butchery</b><span class="xs">1 item</span></div><b class="money">KSh 750</b></div>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="av" style="background:#E6EFFA;color:#1D5FA8">PG</span><div class="sp col4"><b>Pro Gas Kileleshwa</b><span class="xs">1 suggestion to approve</span></div><span class="bdg wn">Swap?</span></div>
+        </div>
+        <div class="ft"><a class="btn" href="#">Continue</a></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">14</span>Alternative suggestion</b><span>The customer approves the swap and any price change before it enters the total (PRD §4). Decline = item dropped.</span></div>
+      <div class="ph">
+        <div class="map" style="flex:1;opacity:.35"></div>
+        <div style="position:absolute;inset:0;background:rgba(18,32,26,.45)"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="row"><span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></span><div class="col4 sp"><b class="h3">Pro Gas suggests a swap</b><span class="xs">They don’t have Total today</span></div></div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+            <div class="card dim" style="gap:4px"><span class="ov">You asked</span><b style="text-decoration:line-through">Total 6kg refill</b><span class="xs">Not available</span></div>
+            <div class="card sel" style="gap:4px"><span class="ov" style="color:#0A6B4B">They offer</span><b>K-Gas 6kg refill</b><b class="money">KSh 1,150</b></div>
+          </div>
+          <div class="toast" style="background:#FFF1C9;color:#8A5A00"><span><b>Check your cylinder.</b> K-Gas refills only fit K-Gas cylinders. If yours is Total, choose “Exchange cylinder” or decline.</span></div>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="rad on"></span><span class="sp t">Refill — I have a K-Gas cylinder</span><b class="money">1,150</b></div>
+            <div class="li"><span class="rad"></span><span class="sp t">Exchange cylinder</span><b class="money">4,350</b></div>
+          </div>
+          <div class="row"><a class="btn sec" href="#" style="flex:1">Decline</a><a class="btn" href="#" style="flex:1">Accept swap</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">15</span>Combined order summary</b><span>One order, four shops. Shows items, each shop’s amount and the delivery charge. Pay, remove items, or cancel at no cost.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Approve your order</span><span class="bdg ok">7 of 7</span></div>
+        <div class="bd" style="gap:10px">
+          <div class="card" style="padding:6px 14px;gap:0">
+            <div class="li"><span class="av" style="width:32px;height:32px;font-size:12px">MW</span><div class="sp col4"><b style="font-size:14px">Mama Wanjiku Greens</b><span class="xs">Sukuma ×2, tomatoes 1kg</span></div><span class="money">180</span></div>
+            <div class="li"><span class="av" style="width:32px;height:32px;font-size:12px;background:#FFF2C7;color:#8A5A00">KM</span><div class="sp col4"><b style="font-size:14px">Kileleshwa Mini Mart</b><span class="xs">Rice 2kg, oil 1L, bread</span></div><span class="money">820</span></div>
+            <div class="li"><span class="av" style="width:32px;height:32px;font-size:12px;background:#FBE9E0;color:#B4532A">JB</span><div class="sp col4"><b style="font-size:14px">Juma Butchery</b><span class="xs">Beef steak 1kg</span></div><span class="money">750</span></div>
+            <div class="li"><span class="av" style="width:32px;height:32px;font-size:12px;background:#E6EFFA;color:#1D5FA8">PG</span><div class="sp col4"><b style="font-size:14px">Pro Gas Kileleshwa</b><span class="xs">K-Gas 6kg refill (swap approved)</span></div><span class="money">1,150</span></div>
+          </div>
+          <div class="card" style="gap:6px">
+            <div class="btw"><span class="t">Items</span><span class="money">KSh 2,900</span></div>
+            <div class="btw"><span class="t">Delivery · 4 pickups, 2.0 km</span><span class="money">KSh 220</span></div>
+            <div class="btw"><span class="t">Service fee</span><span class="money">KSh 30</span></div>
+            <div class="btw" style="border-top:1px solid #EFECE4;padding-top:8px"><b style="font-size:17px">Total</b><b class="money" style="font-size:20px">KSh 3,150</b></div>
+          </div>
+          <div class="row" style="gap:8px"><a class="btn sm sec" href="#" style="flex:1">Remove items</a><a class="btn sm gh" href="#" style="flex:1;color:#B42318">Cancel request</a></div>
+        </div>
+        <div class="ft"><a class="btn" href="#">Approve &amp; pay KSh 3,150</a><span class="xs" style="text-align:center">Not paid until M-Pesa confirms</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2104,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

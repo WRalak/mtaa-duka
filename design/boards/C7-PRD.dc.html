@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customer — PRD additions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div class="board" style="width:2912px;min-height:1120px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+  <div class="bh"><span class="k">Customer app · Screens 31–37 · added from the PRD</span><h1>Coverage, order states, payment checks and fair reviews</h1><p>These screens come from PRD §3–7: show whether Mtaani serves an area, use one clear set of order states, never treat an order as paid until M-Pesa confirms the right amount, give every problem a reference and a next step, and give customers a fair way to explain when something is flagged.</p></div>
+  <div class="scr">
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">31</span>Area not served yet</b><span>PRD §3: “see whether Mtaani serves that area”. Shown right after location. Pilot is one neighbourhood, so this will be common.</span></div>
+      <div class="ph">
+        <div class="map" style="height:250px;flex:none">
+          <div style="position:absolute;left:30px;top:30px;width:170px;height:150px;border-radius:40% 60% 50% 50%;border:2px dashed #0A6B4B;background:rgba(10,107,75,.10)"></div>
+          <small style="position:absolute;left:62px;top:96px;background:#fff;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700">Kileleshwa · served</small>
+          <div class="pin" style="left:262px;top:160px"><i style="background:#B4532A"><b></b></i><small>You · Kawangware</small></div>
+        </div>
+        <div class="bd" style="padding-top:18px;gap:14px">
+          <h1 class="h1">We’re not in Kawangware yet</h1>
+          <p class="t" style="color:#34433C">Mtaani is starting in Kileleshwa. We’ll tell you by SMS when shops near you join.</p>
+          <div class="card" style="flex-direction:row;align-items:center"><div class="sp col4"><b>Tell me when it opens</b><span class="xs">SMS to +254 712 345 678</span></div><span class="tog on"></span></div>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M5 13v8h14v-8"/></svg></span><div class="sp col4"><b>Own a shop here?</b><span class="xs">Shops help us open new areas</span></div><a class="btn sm sec" href="#" style="height:34px">Join</a></div>
+        </div>
+        <div class="ft"><a class="btn" href="#">Deliver somewhere else</a></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">32</span>Order states &amp; cancellation</b><span>PRD §4 states, in order. A cancelled order always has a reason and a next step.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">MT-48230</span><span class="bdg ee">Cancelled</span></div>
+        <div class="bd" style="gap:12px">
+          <div class="card" style="gap:8px;border-color:#B42318">
+            <b>Rider couldn’t be found in time</b>
+            <span class="s">No rider accepted within 20 minutes. Your <b>KSh 1,240</b> is being returned to M-Pesa 0712 345 678 — usually within 1 hour.</span>
+            <div class="row" style="gap:8px"><a class="btn sm" href="#">Order again</a><a class="btn sm gh" href="#">Get help</a></div>
+          </div>
+          <p class="ov">All order states</p>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li" style="padding:8px 0"><span class="bdg wn">Waiting for shops</span><span class="sp xs" style="text-align:right">Shops are claiming items</span></div>
+            <div class="li" style="padding:8px 0"><span class="bdg wn">Awaiting your approval</span><span class="sp xs" style="text-align:right">Check prices &amp; swaps</span></div>
+            <div class="li" style="padding:8px 0"><span class="bdg wn">Awaiting payment</span><span class="sp xs" style="text-align:right">M-Pesa not confirmed</span></div>
+            <div class="li" style="padding:8px 0"><span class="bdg nf">Being prepared</span><span class="sp xs" style="text-align:right">Shops packing</span></div>
+            <div class="li" style="padding:8px 0"><span class="bdg nf">Being collected</span><span class="sp xs" style="text-align:right">Rider at shops</span></div>
+            <div class="li" style="padding:8px 0"><span class="bdg nf">On the way</span><span class="sp xs" style="text-align:right">Rider heading to you</span></div>
+            <div class="li" style="padding:8px 0"><span class="bdg ok">Delivered</span><span class="sp xs" style="text-align:right">Code confirmed</span></div>
+            <div class="li" style="padding:8px 0"><span class="bdg ee">Cancelled</span><span class="sp xs" style="text-align:right">Always with a reason</span></div>
+            <div class="li" style="padding:8px 0"><span class="bdg nu">Under review</span><span class="sp xs" style="text-align:right">Mtaani is checking</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">33</span>Payment being checked</b><span>PRD §5 example 1: amount received doesn’t match. The order is not paid and not started until it’s resolved.</span></div>
+      <div class="ph w">
+        <div class="bd" style="align-items:center;text-align:center;gap:14px;padding-top:44px">
+          <span class="ic am" style="width:88px;height:88px;border-radius:50%"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h1 class="h1">We’re checking your payment</h1>
+          <p class="t" style="color:#34433C">Your order is <b>KSh 1,500</b>, but M-Pesa shows we received <b>KSh 1,050</b>. Your order hasn’t started yet.</p>
+          <div class="card" style="width:100%;text-align:left;gap:8px">
+            <div class="btw"><span class="s">Asked to pay</span><b class="money">KSh 1,500</b></div>
+            <div class="btw"><span class="s">Received</span><b class="money">KSh 1,050</b></div>
+            <div class="btw"><span class="s">M-Pesa code</span><b style="font-family:ui-monospace,monospace">TKV2D8NQ4E</b></div>
+            <div class="btw"><span class="s">Case</span><b>PAY-20931</b></div>
+          </div>
+          <span class="xs">A Mtaani team member will contact you within 30 minutes.</span>
+        </div>
+        <div class="ft" style="border-top:0"><a class="btn" href="#">Pay the KSh 450 difference</a><a class="btn sec" href="#">Cancel and get KSh 1,050 back</a></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">34</span>Item can’t be supplied after payment</b><span>Shop sold out after the customer paid. Customer chooses refund or a re-offer; nothing else in the order is held up.</span></div>
+      <div class="ph">
+        <div class="map" style="flex:1;opacity:.3"></div>
+        <div style="position:absolute;inset:0;background:rgba(18,32,26,.45)"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="row"><span class="ic er"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span><div class="col4 sp"><b class="h3">Juma Butchery ran out of steak</b><span class="xs">Your other 6 items are still coming</span></div></div>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="rad on"></span><div class="sp col4"><b>Refund KSh 750 to M-Pesa</b><span class="xs">Automatic, usually within 1 hour</span></div></div>
+            <div class="li"><span class="rad"></span><div class="sp col4"><b>Offer to other shops</b><span class="xs">You’ll approve any new price first</span></div></div>
+          </div>
+          <span class="xs">If you don’t choose in 5 minutes, we refund it.</span>
+          <a class="btn" href="#">Confirm</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">35</span>Notifications</b><span>Where the Home bell goes. Order steps, money back, support replies. Mirrors to SMS when the app is closed.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Notifications</span></div>
+        <div class="bd" style="gap:8px">
+          <p class="ov">Today</p>
+          <div class="card" style="flex-direction:row;align-items:flex-start"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/></svg></span><div class="sp col4"><b>Kevin is on the way</b><span class="xs">MT-48213 · arriving in 12 min</span></div></div>
+          <div class="card" style="flex-direction:row;align-items:flex-start"><span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14"/></svg></span><div class="sp col4"><b>Pro Gas suggested a swap</b><span class="xs">Approve before your quote expires</span></div></div>
+          <div class="card" style="flex-direction:row;align-items:flex-start"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v10H3z"/></svg></span><div class="sp col4"><b>Refund sent · KSh 120</b><span class="xs">M-Pesa TKW7F1RZ0H · tomatoes, MT-48022</span></div></div>
+          <p class="ov">Earlier</p>
+          <div class="card" style="flex-direction:row;align-items:flex-start"><span class="ic nf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></span><div class="sp col4"><b>Support replied · SUP-77105</b><span class="xs">“We’ve credited the refund.”</span></div></div>
+          <div class="card dim" style="gap:4px"><b style="color:#34433C">No offers or promotions</b><span class="s">Referrals and loyalty come later (PRD §11).</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">36</span>Support case created</b><span>PRD §7: every case has a reference, a responsible person, a status, evidence and an outcome.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">SUP-77105</span><span class="bdg nf">In progress</span></div>
+        <div class="bd" style="gap:12px">
+          <div class="card" style="gap:6px"><b>Missing item · MT-48022</b><span class="s">Tomatoes 1kg were soft</span><div class="row" style="gap:8px"><span class="av" style="width:32px;height:32px;font-size:11px">GW</span><span class="t" style="font-size:14px">Grace W. is handling this</span></div></div>
+          <div class="card" style="gap:6px"><b style="font-size:14px">Evidence</b><div class="row" style="gap:8px"><span class="bdg ok">Your photo</span><span class="bdg ok">Rider collection record</span><span class="bdg wn">Shop reply · waiting</span></div></div>
+          <div class="card"><div class="steps">
+            <div class="st d"><span class="o"></span><div class="col4"><b style="font-size:14px">Received</b><span class="xs">Sat 7:12 pm</span></div></div>
+            <div class="st d"><span class="o"></span><div class="col4"><b style="font-size:14px">Assigned to Grace W.</b><span class="xs">Sat 7:20 pm</span></div></div>
+            <div class="st c"><span class="o"></span><div class="col4"><b style="font-size:14px">Asking the shop</b><span class="xs">Reply due Mon 9 am</span></div></div>
+            <div class="st"><span class="o"></span><b style="font-size:14px;color:#5B6A63">Outcome</b></div>
+          </div></div>
+        </div>
+        <div class="ft"><a class="btn sec" href="#">Add a message or photo</a></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">37</span>Account check — explain</b><span>PRD §5: a warning is not proof; people get a fair way to explain or correct. Neutral wording, no accusation.</span></div>
+      <div class="ph">
+        <div class="top"><span class="t1">We need to check something</span></div>
+        <div class="bd" style="gap:12px">
+          <div class="card" style="gap:6px;border-color:#F5B700"><b>Refunds on your account are paused</b><span class="s">We noticed several “not received” reports where the delivery code was entered. This can happen for innocent reasons, like a shared phone. You can still order and pay as normal.</span></div>
+          <div class="fld"><label>Tell us what happened</label><div class="in" style="height:96px;align-items:flex-start;padding-top:12px"><span class="s">My cousin uses my phone sometimes…</span></div></div>
+          <div class="row"><span class="ic" style="width:56px;height:56px;border:1.5px dashed #0A6B4B;background:#fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div class="col4 sp"><b>Add anything that helps</b><span class="xs">Photos, M-Pesa SMS, notes</span></div></div>
+          <span class="xs">A person — not the computer — reviews this and decides. Reference REV-1182 · reply by Wed 2 Dec.</span>
+        </div>
+        <div class="ft"><a class="btn" href="#">Send explanation</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2912,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

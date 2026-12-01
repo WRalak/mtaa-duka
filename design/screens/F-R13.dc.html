@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rider 13 — Live delivery tracking</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div style="width:360px;height:840px;display:flex;flex-direction:column;gap:14px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+<div class="ph">
+        <div class="map" style="flex:1">
+          <svg style="position:absolute;left:0;top:0" width="360" height="500" aria-hidden="true"><path d="M90 440 L90 260 L260 260 L260 110" fill="none" stroke="#1D5FA8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="pin" style="left:72px;top:400px"><i style="background:#12201A"><b>▲</b></i></div>
+          <div class="pin" style="left:242px;top:60px"><i style="background:#0A6B4B"><b></b></i><small>Gate B</small></div>
+          <div style="position:absolute;left:16px;right:16px;top:16px;background:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.12)"><span class="dot" style="background:#1E7A46"></span><span class="t" style="font-size:15px">Customer can see you · location shared</span></div>
+        </div>
+        <div style="background:#fff;padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px">
+          <div class="btw"><div class="col4"><b style="font-size:26px">6 min</b><span class="xs">1.1 km · arrive 6:52 pm</span></div><span class="bdg nf">On the way</span></div>
+          <button class="btn xl dis" disabled>Arrived (when within 150 m)</button>
+          <a class="btn gh" href="#" style="height:40px;color:#B42318">Problem on the road</a>
+        </div>
+      </div>
+<div style="height:66px;display:flex;align-items:center;gap:10px;background:#12201A;border-radius:18px;padding:0 11px;color:#fff;flex:none">
+<a href="F-R12.dc.html" aria-label="Previous screen" style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#F5B700">RIDER · 13 / 22</span><b style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Live delivery tracking</b></div>
+<a href="F-R14.dc.html" aria-label="Next screen" style="width:44px;height:44px;border-radius:12px;background:#F5B700;color:#12201A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":840}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

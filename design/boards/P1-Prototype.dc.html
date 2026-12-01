@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prototype — Customer multi-shop order</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}button{cursor:pointer}</style>
+</helmet>
+<div style="width:440px;height:860px;background:#EAE6DC;display:flex;align-items:center;justify-content:center;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+<div class="ph">
+
+  <sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;height:758px">
+    <div class="top" style="padding-bottom:4px"><div class="col4 sp"><span class="xs">Deliver to</span><b style="font-size:16px">Kileleshwa · Laikipia Rd</b></div></div>
+    <div class="bd" style="gap:16px">
+      <div style="background:#0A6B4B;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;color:#fff">
+        <p style="margin:0;font-size:14px;color:#BFE0CF">Habari, Wanjiru</p>
+        <h1 class="h1" style="color:#fff">What do you need today?</h1>
+        <div class="in" style="min-height:56px;height:auto;border:0;padding:10px 14px;flex-wrap:wrap;gap:6px">
+          <sc-if value="{{ empty }}" hint-placeholder-val="{{ true }}"><span style="color:#5B6A63">Tap the examples below to build a list</span></sc-if>
+          <sc-for list="{{ chosen }}" as="c" hint-placeholder-count="0"><span class="bdg ok" style="height:26px;font-size:12px">{{ c.label }}</span></sc-for>
+        </div>
+        <div class="row wrap" style="gap:6px">
+          <sc-for list="{{ chips }}" as="ch" hint-placeholder-count="5"><button class="{{ ch.cls }}" onClick="{{ ch.toggle }}" style="font-family:inherit">{{ ch.txt }}</button></sc-for>
+        </div>
+      </div>
+      <div class="card dim" style="gap:4px"><b style="color:#34433C">How it works</b><span class="s">Nearby shops reply with prices. You approve, pay with M-Pesa, and one rider brings everything.</span></div>
+    </div>
+    <div class="ft">
+      <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ toWaiting }}">Ask nearby shops · {{ count }} items</button></sc-if>
+      <sc-if value="{{ empty }}" hint-placeholder-val="{{ true }}"><button class="btn dis" disabled>Add something first</button></sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;height:758px">
+    <div class="top"><span class="t1">Shops claiming items…</span><span class="bdg wn">Live</span></div>
+    <div class="bd">
+      <div class="card g" style="gap:12px">
+        <b style="font-size:18px">{{ replies }} shop replies so far</b>
+        <div class="prog"><i style="{{ progStyle }}"></i></div>
+        <span class="s" style="color:#08503C">Each item goes to the first shop that claims it. You pay nothing yet.</span>
+      </div>
+      <sc-for list="{{ shopRows }}" as="r" hint-placeholder-count="2">
+        <div class="card" style="flex-direction:row;align-items:center"><span class="av">{{ r.ini }}</span><div class="sp col4"><b>{{ r.shop }}</b><span class="xs">{{ r.items }}</span></div><b class="money">{{ r.subTxt }}</b></div>
+      </sc-for>
+    </div>
+    <div class="ft">
+      <sc-if value="{{ allIn }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ toBasket }}">Review my order</button></sc-if>
+      <sc-if value="{{ notAllIn }}" hint-placeholder-val="{{ true }}"><button class="btn dis" disabled>Waiting for replies…</button></sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;height:758px">
+    <div class="top"><button class="ib" aria-label="Back" onClick="{{ toHome }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Your basket</span><span class="bdg ok">{{ count }} of {{ count }}</span></div>
+    <div class="bd" style="gap:10px">
+      <div class="card" style="padding:6px 14px;gap:0">
+        <sc-for list="{{ shopRows }}" as="r" hint-placeholder-count="2">
+          <div class="li"><span class="av" style="width:32px;height:32px;font-size:12px">{{ r.ini }}</span><div class="sp col4"><b style="font-size:14px">{{ r.shop }}</b><span class="xs">{{ r.items }}</span></div><span class="money">{{ r.sub }}</span></div>
+        </sc-for>
+      </div>
+      <div class="card" style="gap:6px">
+        <div class="btw"><span class="t">Items</span><span class="money">{{ itemsTxt }}</span></div>
+        <div class="btw"><span class="t">Delivery · {{ nShops }} pickups</span><span class="money">{{ delTxt }}</span></div>
+        <div class="btw"><span class="t">Service fee</span><span class="money">KSh 30</span></div>
+        <div class="btw" style="border-top:1px solid #EFECE4;padding-top:8px"><b style="font-size:17px">Total</b><b class="money" style="font-size:20px">{{ totalTxt }}</b></div>
+      </div>
+      <span class="xs">Money is held until you confirm delivery.</span>
+    </div>
+    <div class="ft"><button class="btn" onClick="{{ toPay }}">Approve &amp; pay {{ totalTxt }}</button></div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;height:758px">
+    <div class="top"><button class="ib" aria-label="Back" onClick="{{ toBasket }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Pay</span></div>
+    <div class="bd" style="gap:16px">
+      <div class="col4" style="align-items:center;padding:12px 0"><span class="s">Total to pay</span><span class="money" style="font-size:40px">{{ totalTxt }}</span></div>
+      <div class="card sel" style="flex-direction:row;align-items:center"><span class="mp">M-PESA</span><div class="sp col4"><b>Pay with M-Pesa</b><span class="xs">STK push to +254 712 345 678</span></div><span class="rad on"></span></div>
+      <div class="card dim" style="gap:6px"><b style="color:#34433C;font-size:14px">On your phone you’ll see</b><span class="s" style="font-family:ui-monospace,monospace">Pay {{ totalTxt }} to MTAANI LTD? Enter M-PESA PIN</span></div>
+    </div>
+    <div class="ft"><button class="btn" onClick="{{ toProcessing }}">Send M-Pesa prompt</button></div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;height:758px">
+    <div class="bd" style="align-items:center;text-align:center;gap:18px;padding-top:70px">
+      <div style="width:140px;height:140px;border-radius:50%;border:8px solid #E2F1E9;border-top-color:#0A6B4B;display:flex;align-items:center;justify-content:center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0A6B4B" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+      <h1 class="h1">Check your phone</h1>
+      <p class="t" style="color:#34433C">Enter your M-Pesa PIN to pay <b>{{ totalTxt }}</b>.</p>
+      <span class="bdg wn" style="height:28px;font-size:13px">Waiting for PIN…</span>
+    </div>
+    <div class="ft" style="border-top:0"><button class="btn gh" onClick="{{ toFailed }}">Simulate: payment fails</button></div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;height:758px">
+    <div class="bd" style="align-items:center;text-align:center;gap:16px;padding-top:70px">
+      <span style="width:96px;height:96px;border-radius:50%;background:#0A6B4B;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+      <h1 class="h1">Paid. Shops are packing.</h1>
+      <div class="card" style="width:100%;text-align:left;gap:8px">
+        <div class="btw"><span class="s">Amount</span><b class="money">{{ totalTxt }}</b></div>
+        <div class="btw"><span class="s">M-Pesa code</span><b style="font-family:ui-monospace,monospace">TKU4H8XQ2P</b></div>
+        <div class="btw"><span class="s">Shops told</span><b>{{ nShops }}</b></div>
+      </div>
+    </div>
+    <div class="ft" style="border-top:0"><button class="btn" onClick="{{ toTracking }}">Track my order</button></div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;height:758px">
+    <div class="bd" style="align-items:center;text-align:center;gap:16px;padding-top:70px">
+      <span class="ic er" style="width:96px;height:96px;border-radius:50%"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      <h1 class="h1">Payment didn’t go through</h1>
+      <p class="t" style="color:#34433C">You cancelled the M-Pesa prompt. <b>No money was taken.</b> Shops will hold your basket for 10 minutes.</p>
+    </div>
+    <div class="ft" style="border-top:0"><button class="btn" onClick="{{ toProcessing }}">Try again</button><button class="btn sec" onClick="{{ toBasket }}">Back to basket</button></div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ s7 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;height:758px">
+    <div class="top"><span class="t1">MT-48213</span><span class="bdg nf">{{ trackBadge }}</span></div>
+    <div class="bd">
+      <div class="card g" style="gap:4px"><span class="s" style="color:#08503C">Now</span><span style="font-size:22px;font-weight:800;color:#06382A">{{ trackHead }}</span></div>
+      <div class="card"><div class="steps">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="5"><div class="{{ st.cls }}"><span class="o"></span><div class="col4"><b>{{ st.label }}</b><span class="xs">{{ st.note }}</span></div></div></sc-for>
+      </div></div>
+    </div>
+    <div class="ft">
+      <sc-if value="{{ notArrived }}" hint-placeholder-val="{{ true }}"><button class="btn sec" onClick="{{ advance }}">Simulate next update</button></sc-if>
+      <sc-if value="{{ arrived }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ toConfirm }}">Kevin is at the gate</button></sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ s8 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;height:758px">
+    <div class="top"><span class="t1">Kevin is at your gate</span></div>
+    <div class="bd">
+      <div class="card g" style="align-items:center;text-align:center;gap:6px"><span class="s" style="color:#08503C">Tell Kevin this code when you have everything</span><b style="font-size:44px;letter-spacing:.24em;color:#06382A">4827</b></div>
+      <div class="card" style="padding:4px 14px;gap:0">
+        <sc-for list="{{ shopRows }}" as="r" hint-placeholder-count="2"><div class="li"><span class="chk on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="sp t">{{ r.items }}</span></div></sc-for>
+      </div>
+    </div>
+    <div class="ft"><button class="btn" onClick="{{ toDone }}">I’ve got everything</button></div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ s9 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;height:758px">
+    <div class="bd" style="align-items:center;text-align:center;gap:16px;padding-top:70px">
+      <h1 class="h1">Delivered. Asante!</h1>
+      <p class="t" style="color:#34433C">How was Kevin?</p>
+      <div class="row" style="gap:6px">
+        <sc-for list="{{ stars }}" as="sr" hint-placeholder-count="5"><button aria-label="{{ sr.aria }}" onClick="{{ sr.pick }}" style="{{ sr.style }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg></button></sc-for>
+      </div>
+      <span class="s">Shop money is released now. Thanks for shopping mtaani.</span>
+    </div>
+    <div class="ft" style="border-top:0"><button class="btn" onClick="{{ reset }}">Start a new order</button></div>
+  </div>
+  </sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":440,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 0, sel: { sukuma: true, beef: true }, replies: 0, track: 0, rating: 0 };
+  }
+  componentWillUnmount() { this.clear(); }
+  clear() { if (this.iv) clearInterval(this.iv); if (this.to) clearTimeout(this.to); this.iv = null; this.to = null; }
+  go(n) { this.clear(); this.setState({ screen: n }); }
+  renderVals() {
+    const ITEMS = [
+      { id: 'sukuma', label: 'Sukuma wiki ×2', price: 60, shop: 'Mama Wanjiku Greens', ini: 'MW' },
+      { id: 'rice', label: '2kg rice', price: 420, shop: 'Kileleshwa Mini Mart', ini: 'KM' },
+      { id: 'beef', label: '1kg beef', price: 750, shop: 'Juma Butchery', ini: 'JB' },
+      { id: 'oil', label: 'Cooking oil 1L', price: 330, shop: 'Kileleshwa Mini Mart', ini: 'KM' },
+      { id: 'gas', label: 'Gas refill 6kg', price: 1150, shop: 'Pro Gas Kileleshwa', ini: 'PG' }
+    ];
+    const st = this.state;
+    const sel = st.sel || {};
+    const ksh = (n) => 'KSh ' + n.toLocaleString('en-KE');
+    const chosen = ITEMS.filter((i) => sel[i.id]);
+    const chips = ITEMS.map((it) => ({
+      cls: sel[it.id] ? 'chip sm on' : 'chip sm',
+      txt: (sel[it.id] ? '✓ ' : '+ ') + it.label,
+      toggle: () => this.setState({ sel: Object.assign({}, sel, { [it.id]: !sel[it.id] }) })
+    }));
+    const groups = {};
+    chosen.forEach((i) => {
+      if (!groups[i.shop]) groups[i.shop] = { shop: i.shop, ini: i.ini, names: [], sub: 0 };
+      groups[i.shop].names.push(i.label);
+      groups[i.shop].sub += i.price;
+    });
+    const shopRows = Object.keys(groups).map((k) => ({ shop: k, ini: groups[k].ini, items: groups[k].names.join(', '), sub: groups[k].sub.toLocaleString('en-KE'), subTxt: ksh(groups[k].sub) }));
+    const nShops = shopRows.length;
+    const items = chosen.reduce((a, i) => a + i.price, 0);
+    const del = nShops ? 130 + 30 * (nShops - 1) : 0;
+    const total = items + del + 30;
+    const shown = Math.min(st.replies, nShops);
+    const pct = Math.min(100, Math.round((st.replies / 7) * 100));
+    const LABELS = [
+      ['Paid', 'M-Pesa TKU4H8XQ2P'],
+      ['Shops packed your items', nShops + ' shops ready'],
+      ['Kevin collecting', 'KMFX 482B'],
+      ['On the way to you', 'About 6 min'],
+      ['At your gate', 'Have your code ready']
+    ];
+    const steps = LABELS.map((l, i) => ({ label: l[0], note: i <= st.track ? l[1] : '', cls: i < st.track ? 'st d' : (i === st.track ? 'st c' : 'st') }));
+    const heads = ['Shops are packing', 'Rider assigned', 'Collecting from ' + nShops + ' shops', 'Arriving in 6 min', 'Kevin is at your gate'];
+    const badges = ['Paid', 'Packing', 'Collecting', 'On the way', 'Arrived'];
+    const stars = [1, 2, 3, 4, 5].map((n) => ({ aria: n + ' stars', pick: () => this.setState({ rating: n }), style: { background: 'none', border: 0, padding: 0, color: n <= st.rating ? '#F5B700' : '#D6D1C4' } }));
+    return {
+      s0: st.screen === 0, s1: st.screen === 1, s2: st.screen === 2, s3: st.screen === 3, s4: st.screen === 4,
+      s5: st.screen === 5, s6: st.screen === 6, s7: st.screen === 7, s8: st.screen === 8, s9: st.screen === 9,
+      chips: chips, chosen: chosen, count: chosen.length, empty: chosen.length === 0, hasItems: chosen.length > 0,
+      shopRows: shopRows.slice(0, st.screen === 1 ? shown : shopRows.length), nShops: nShops,
+      replies: st.replies, progStyle: { width: pct + '%' }, allIn: shown >= nShops && nShops > 0, notAllIn: !(shown >= nShops && nShops > 0),
+      itemsTxt: ksh(items), delTxt: ksh(del), totalTxt: ksh(total),
+      steps: steps, trackHead: heads[st.track], trackBadge: badges[st.track], arrived: st.track >= 4, notArrived: st.track < 4,
+      stars: stars,
+      toHome: () => this.go(0),
+      toWaiting: () => {
+        this.clear();
+        this.setState({ screen: 1, replies: 0 });
+        this.iv = setInterval(() => {
+          const r = this.state.replies + 1;
+          this.setState({ replies: r });
+          if (r >= 5) { clearInterval(this.iv); this.iv = null; }
+        }, 650);
+      },
+      toBasket: () => this.go(2),
+      toPay: () => this.go(3),
+      toProcessing: () => { this.clear(); this.setState({ screen: 4 }); this.to = setTimeout(() => this.setState({ screen: 5 }), 2600); },
+      toFailed: () => this.go(6),
+      toTracking: () => { this.clear(); this.setState({ screen: 7, track: 0 }); },
+      advance: () => this.setState({ track: Math.min(4, this.state.track + 1) }),
+      toConfirm: () => this.go(8),
+      toDone: () => { this.clear(); this.setState({ screen: 9, rating: 0 }); },
+      reset: () => { this.clear(); this.setState({ screen: 0, sel: {}, replies: 0, track: 0, rating: 0 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

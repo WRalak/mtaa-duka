@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mtaani — Loading, empty and error states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div class="board" style="width:2912px;min-height:1120px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+  <div class="bh"><span class="k">All apps · system states</span><h1>Loading, empty and error states, in context</h1><p>The same rules in every app: skeletons instead of spinners, work saved on the phone when the network drops, and every empty or error screen says what happened and gives one clear next step. Success states are on the main boards (C19, S11, R15).</p></div>
+  <div class="scr">
+
+    <div class="shot">
+      <div class="lab"><b>Customer · Loading on slow data</b><span>Text shell appears first; categories and last order fill in. Data-saver hides images.</span></div>
+      <div class="ph">
+        <div class="top" style="padding-bottom:4px"><div class="col4 sp"><span class="xs">Deliver to</span><b style="font-size:16px">Kileleshwa · Laikipia Rd</b></div></div>
+        <div class="bd" style="gap:16px">
+          <div style="background:#0A6B4B;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;color:#fff">
+            <h1 class="h1" style="color:#fff">What do you need today?</h1>
+            <div class="in" style="height:56px;border:0"><span style="color:#5B6A63">e.g. 2kg rice, sukuma, gas…</span></div>
+            <div class="row" style="gap:6px"><span class="sk" style="width:90px;height:30px;border-radius:999px;background:rgba(255,255,255,.25)"></span><span class="sk" style="width:70px;height:30px;border-radius:999px;background:rgba(255,255,255,.25)"></span><span class="sk" style="width:80px;height:30px;border-radius:999px;background:rgba(255,255,255,.25)"></span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px"><span class="sk" style="height:72px;border-radius:16px"></span><span class="sk" style="height:72px;border-radius:16px"></span><span class="sk" style="height:72px;border-radius:16px"></span><span class="sk" style="height:72px;border-radius:16px"></span></div>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="sk" style="width:40px;height:40px;border-radius:12px"></span><div class="sp col4"><span class="sk" style="height:12px;width:60%"></span><span class="sk" style="height:10px;width:40%"></span></div></div>
+          <span class="xs" style="text-align:center">You can start typing now</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b>Customer · No shop replied</b><span>Empty result after the wait. Never a dead end.</span></div>
+      <div class="ph w">
+        <div class="bd" style="align-items:center;text-align:center;gap:14px;padding-top:70px">
+          <span class="ic" style="width:80px;height:80px;border-radius:24px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M5 13v8h14v-8"/></svg></span>
+          <h1 class="h1">No shop has replied yet</h1>
+          <p class="t" style="color:#34433C">It’s 9:40 pm and most shops nearby have closed. Your list is saved.</p>
+          <div class="card" style="width:100%;text-align:left;gap:4px"><b>Hardware shops open at 7:30 am</b><span class="xs">We can send your request then and notify you</span></div>
+        </div>
+        <div class="ft" style="border-top:0"><a class="btn" href="#">Send at 7:30 am</a><a class="btn sec" href="#">Keep waiting 10 more min</a></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b>Customer · Offline</b><span>Banner, not a blocking screen. The list keeps working and sends itself when back online.</span></div>
+      <div class="ph">
+        <div style="background:#34433C;color:#fff;padding:10px 20px;font-size:13px;display:flex;gap:8px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5a16 16 0 0 1 4-2.4M10 5.1A16 16 0 0 1 22 8.5M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg><span>No internet. Your list is saved on this phone.</span></div>
+        <div class="top"><span class="t1">My list</span><span class="bdg nu">Saved offline</span></div>
+        <div class="bd">
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="sp"><b>Sukuma wiki</b></span><span class="chip sm">2 bunches</span></div>
+            <div class="li"><span class="sp"><b>Bread</b></span><span class="chip sm">1</span></div>
+            <div class="li"><span class="sp"><b>Milk</b></span><span class="chip sm">1 L</span></div>
+          </div>
+          <div class="toast" style="background:#FFF1C9;color:#8A5A00"><b>!</b><span>We’ll send this to shops automatically when you’re back online, and tell you by SMS.</span></div>
+        </div>
+        <div class="ft"><button class="btn dis" disabled>Waiting for connection…</button></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b>Shop · Online, no requests yet</b><span>Reassures the shop it’s working and tells them what to expect.</span></div>
+      <div class="ph">
+        <div style="background:#0A6B4B;color:#fff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between"><div class="col4"><span style="font-size:13px;color:#BFE0CF">Mama Wanjiku Greens</span><b style="font-size:20px">You’re online</b></div><span class="tog on" style="background:#F5B700;width:64px;height:36px"></span></div>
+        <div class="bd" style="align-items:center;text-align:center;gap:14px;padding-top:60px">
+          <span class="ic am" style="width:80px;height:80px;border-radius:24px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>
+          <h2 class="h2">Waiting for requests</h2>
+          <p class="t" style="color:#34433C">Keep the app open or in the background. You’ll hear a loud bell when a customer needs something you sell.</p>
+          <span class="xs">Busiest times here: 7–9 am and 5–8 pm</span>
+          <a class="btn sec sm" href="#">Test the bell</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b>Shop · Lost connection while pricing</b><span>Prices typed so far are kept. Claim timer pauses for 60 s of reconnecting.</span></div>
+      <div class="ph">
+        <div class="top"><span class="t1">Your prices</span><span class="bdg ee">Offline</span></div>
+        <div class="bd" style="gap:10px">
+          <div class="toast" style="background:#FDE8E6;color:#B42318"><b>×</b><span><b>Connection lost.</b> Your prices are saved. We’re trying again — your claim is held for 1 more minute.</span></div>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="sp t">Red onions 2 kg</span><b>KSh 200</b></div>
+            <div class="li"><span class="sp t">Dhania 1 bunch</span><b>KSh 20</b></div>
+            <div class="li"><span class="sp t">Garlic 250 g</span><b>KSh 120</b></div>
+          </div>
+          <span class="xs">If it can’t reconnect, the items go back to other shops and nothing is charged to you.</span>
+        </div>
+        <div class="ft"><a class="btn" href="#">Try again now</a></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b>Rider · No jobs nearby</b><span>Honest about demand; points to busier zones instead of leaving the rider waiting blind.</span></div>
+      <div class="ph">
+        <div class="map" style="flex:1">
+          <div style="position:absolute;left:16px;right:16px;top:16px;background:#1E7A46;color:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px"><span class="dot" style="background:#fff"></span><b style="font-size:16px">Online · no jobs right now</b></div>
+          <div style="position:absolute;left:180px;top:150px;width:150px;height:120px;border-radius:50%;background:rgba(245,183,0,.30)"></div>
+        </div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <b style="font-size:18px">Quiet in Kileleshwa west</b>
+          <span class="s">Market area usually gets busy from 5 pm. You’ll get a job offer as soon as one comes in.</span>
+          <a class="btn sec" href="#" style="height:56px">Ride to Kileleshwa Market · 0.8 km</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b>Rider · Location is off</b><span>Blocks going online (jobs need GPS) and explains exactly how to fix it.</span></div>
+      <div class="ph w">
+        <div class="bd" style="align-items:center;text-align:center;gap:14px;padding-top:70px">
+          <span class="ic er" style="width:80px;height:80px;border-radius:24px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><path d="M3 3l18 18"/></svg></span>
+          <h1 class="h1" style="font-size:26px">Turn on location to get jobs</h1>
+          <p class="t" style="color:#34433C;font-size:16px">Shops and customers need to see where you are, and your deliveries are confirmed by location.</p>
+          <div class="card" style="width:100%;text-align:left;gap:6px"><span class="t">1. Open phone Settings → Location</span><span class="t">2. Set Mtaani Rider to “Allow all the time”</span><span class="t">3. Turn on “High accuracy”</span></div>
+        </div>
+        <div class="ft" style="border-top:0"><a class="btn xl" href="#">Open settings</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2912,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shop — PRD additions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div class="board" style="width:1700px;min-height:1120px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+  <div class="bh"><span class="k">Shop app · Screens 21–24 · added from the PRD</span><h1>Orders, refunds and safe payout changes</h1><p>PRD §5 example 3: when a shop changes its payout number just before a settlement, Mtaani verifies the change with the authorised owner and may pause that payout until the check is done. Shops also get a fair way to answer refund claims.</p></div>
+  <div class="scr">
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">21</span>Orders</b><span>The Orders tab: what to pack now, what’s waiting for a rider, and what’s done — with each order’s status in PRD words.</span></div>
+      <div class="ph">
+        <div class="top"><span class="t1" style="font-size:22px;font-weight:800">Orders</span></div>
+        <div class="bd" style="gap:10px">
+          <div class="row" style="gap:8px"><span class="chip sm on">Active · 2</span><span class="chip sm">Done</span><span class="chip sm">Problems · 1</span></div>
+          <div class="card sel" style="gap:6px"><div class="btw"><b>MT-48213 · Bag K-213</b><span class="bdg nf">Being prepared</span></div><span class="xs">Sukuma ×2, tomatoes 1kg · rider in 6 min</span><a class="btn sm" href="#" style="width:100%">Mark ready</a></div>
+          <div class="card" style="gap:6px"><div class="btw"><b>MT-48219 · Bag K-219</b><span class="bdg ok">Ready</span></div><span class="xs">Onions 2kg, dhania · waiting for rider</span></div>
+          <p class="ov">Today</p>
+          <div class="card" style="gap:4px"><div class="btw"><b>MT-48190</b><span class="bdg ok">Delivered</span></div><div class="btw"><span class="xs">3 items · collected 4:08 pm</span><b class="money">KSh 377</b></div></div>
+          <div class="card" style="gap:4px"><div class="btw"><b>MT-48022</b><span class="bdg wn">Refund request</span></div><div class="btw"><span class="xs">Reply needed by Tue 9 am</span><a href="#" class="xs" style="color:#0A6B4B;font-weight:700">Reply</a></div></div>
+        </div>
+        <div class="nav">
+          <a class="ni" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Requests</a>
+          <a class="ni on" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Orders</a>
+          <a class="ni" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v10H3z"/><path d="M3 7l12-4v4"/></svg>Money</a>
+          <a class="ni" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M5 13v8h14v-8"/></svg>Shop</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">22</span>Reply to a refund request</b><span>The shop sees the claim and evidence, then agrees or explains. Mtaani staff make the final decision.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Refund request</span><span class="bdg wn">14 h left</span></div>
+        <div class="bd" style="gap:12px">
+          <div class="card" style="gap:6px"><div class="btw"><b>MT-48022 · Tomatoes 1kg</b><b class="money">KSh 120</b></div><span class="s">Customer says: “Tomatoes were soft.”</span><div style="height:110px;border-radius:12px;background:#EEEBE3;display:flex;align-items:center;justify-content:center"><span class="xs">Customer’s photo</span></div></div>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="rad"></span><div class="sp col4"><b>Agree to refund</b><span class="xs">KSh 110 comes from your next payout</span></div></div>
+            <div class="li"><span class="rad on"></span><div class="sp col4"><b>Explain</b><span class="xs">Mtaani will review both sides</span></div></div>
+          </div>
+          <div class="in" style="height:72px;align-items:flex-start;padding-top:12px"><span class="s">They were firm when packed. Rider photo shows…</span></div>
+        </div>
+        <div class="ft"><a class="btn" href="#">Send reply</a></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">23</span>Change payout number</b><span>Owner only. Code goes to the owner’s registered phone. The shop is told up front that the next payout waits for the check.</span></div>
+      <div class="ph w">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Change payout number</span></div>
+        <div class="bd" style="gap:14px">
+          <div class="fld"><span class="lbl">Current</span><div class="in" style="background:#FAF9F5"><b>+254</b><span>722 018 334</span></div></div>
+          <div class="fld"><label>New M-Pesa number</label><div class="in f"><b>+254</b><span>733 410 552</span></div><span class="hint">Must be registered in the owner’s name (Wanjiku Njeri).</span></div>
+          <div class="fld"><label>Code sent to the owner’s phone (…8334)</label><div class="otp"><span>5</span><span>1</span><span>9</span><span class="f"></span><span></span><span></span></div></div>
+          <div class="toast" style="background:#FFF1C9;color:#8A5A00"><b>!</b><span><b>Tonight’s payout will wait</b> until Mtaani confirms the new number — usually within 2 hours. This protects your money if someone else has your phone.</span></div>
+        </div>
+        <div class="ft"><button class="btn dis" disabled>Confirm change</button></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">24</span>Payout paused</b><span>Shown on Money while the check runs. Says why, what’s safe, and when it ends. Never says “fraud”.</span></div>
+      <div class="ph">
+        <div class="top"><span class="t1" style="font-size:22px;font-weight:800">Money</span></div>
+        <div class="bd" style="gap:12px">
+          <div class="card" style="gap:8px;border-color:#F5B700;background:#FFFBEB">
+            <div class="btw"><b>Payout paused</b><span class="bdg wn">Checking</span></div>
+            <span class="s" style="color:#34433C">You changed your payout number at 8:41 pm. We’re confirming it with you before sending money to it.</span>
+            <div class="steps" style="margin-top:4px">
+              <div class="st d"><span class="o"></span><span class="t" style="font-size:14px">Code confirmed by owner</span></div>
+              <div class="st c"><span class="o"></span><span class="t" style="font-size:14px">Mtaani calls the owner</span></div>
+              <div class="st"><span class="o"></span><span class="t" style="font-size:14px;color:#5B6A63">Payout sent to 0733 410 552</span></div>
+            </div>
+          </div>
+          <div style="background:#0A6B4B;color:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#BFE0CF">Waiting to pay out (safe)</span><span class="money" style="font-size:32px">KSh 3,864</span></div>
+          <a class="btn gh" href="#" style="height:44px">I didn’t make this change</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1700,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

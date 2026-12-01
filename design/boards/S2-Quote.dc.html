@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shop — Respond and fulfil</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div class="board" style="width:2912px;min-height:1120px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+  <div class="bh"><span class="k">Shop app · Screens 7–13</span><h1>Claim what you have, price it, done — three taps per request</h1><p>PRD §4: the first eligible shop to claim an item gets it, and two shops can never hold the same item. Claimed items are held for 3 minutes while the shop adds prices; if it doesn’t finish, they’re offered to other shops. Have it / don’t have it is a big two-way switch. Prices are typed on a numeric keypad, and the app remembers the last price for each item so regulars take seconds. The shop always sees what it will receive after commission.</p></div>
+  <div class="scr">
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">7</span>Request details</b><span>Exactly what the customer typed, plus the parsed lines. Customer identity is hidden; area and distance only.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Request</span><span class="bdg wn">7:50 left</span></div>
+        <div class="bd">
+          <div class="card" style="gap:6px"><span class="xs">Customer in Lavington · 1.1 km</span><b style="font-size:17px">“onions 2kg, dhania, garlic, ginger, 4 lemons”</b></div>
+          <p class="ov">5 items</p>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="sp t">Red onions</span><b>2 kg</b></div>
+            <div class="li"><span class="sp t">Dhania</span><b>1 bunch</b></div>
+            <div class="li"><span class="sp t">Garlic</span><b>250 g</b></div>
+            <div class="li"><span class="sp t">Ginger</span><b>250 g</b></div>
+            <div class="li"><span class="sp t">Lemons</span><b>4</b></div>
+          </div>
+          <div class="row" style="gap:8px"><span class="bdg ok">Accepts similar items</span><span class="bdg nu">Quote valid 15 min</span></div>
+        </div>
+        <div class="ft"><div class="row"><a class="btn sec" href="#" style="flex:1">Reject</a><a class="btn" href="#" style="flex:2">Claim items</a></div></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">8</span>Item availability (claim)</b><span>One big Yes / No per line. Items another shop already claimed are locked. “No” offers a similar item.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Claim what you have</span><span class="xs">1 of 3</span></div>
+        <div class="bd" style="gap:10px">
+          <a class="btn sec sm" href="#" style="width:100%">I have everything still free</a>
+          <div class="card" style="gap:8px"><b>Red onions · 2 kg</b><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><span class="btn sm">✓ Have it</span><span class="btn sm sec" style="color:#34433C;border-color:#E3DFD4">✕ No</span></div></div>
+          <div class="card" style="gap:8px"><b>Dhania · 1 bunch</b><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><span class="btn sm">✓ Have it</span><span class="btn sm sec" style="color:#34433C;border-color:#E3DFD4">✕ No</span></div></div>
+          <div class="card" style="gap:8px"><b>Garlic · 250 g</b><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><span class="btn sm">✓ Have it</span><span class="btn sm sec" style="color:#34433C;border-color:#E3DFD4">✕ No</span></div></div>
+          <div class="card dim" style="flex-direction:row;align-items:center"><span class="sp col4"><b>Ginger · 250 g</b><span class="xs">Claimed by another shop</span></span><span class="bdg nu">Taken</span></div>
+          <div class="card" style="gap:8px"><b>Lemons · 4</b><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><span class="btn sm sec" style="color:#34433C;border-color:#E3DFD4">✓ Have it</span><span class="btn sm dk">✕ No</span></div><a href="#" class="s" style="color:#0A6B4B;font-weight:700">+ Suggest something similar</a></div>
+        </div>
+        <div class="ft"><a class="btn" href="#">Claim 3 items · add prices</a><span class="xs" style="text-align:center">Held for you for 3:00</span></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">9</span>Price quotation</b><span>Last price pre-filled. Big numeric keypad. Net payout after commission always visible.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Your prices</span><span class="xs">2 of 3</span></div>
+        <div class="bd" style="gap:8px">
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><div class="sp col4"><b>Red onions 2 kg</b><span class="xs">Last time KSh 200</span></div><div class="in f" style="width:112px;height:44px;padding:0 10px"><span class="xs">KSh</span><b>200</b></div></div>
+            <div class="li"><div class="sp col4"><b>Dhania 1 bunch</b><span class="xs">Last time KSh 20</span></div><div class="in" style="width:112px;height:44px;padding:0 10px"><span class="xs">KSh</span><b>20</b></div></div>
+            <div class="li"><div class="sp col4"><b>Garlic 250 g</b><span class="xs">No past price</span></div><div class="in e" style="width:112px;height:44px;padding:0 10px"><span class="xs">KSh</span><b></b></div></div>
+            <div class="li"><div class="sp col4"><b>Limes ×6 <span class="bdg wn">Similar</span></b><span class="xs">Instead of lemons ×4</span></div><div class="in" style="width:112px;height:44px;padding:0 10px"><span class="xs">KSh</span><b>60</b></div></div>
+          </div>
+          <span class="hint e">Add a price for garlic</span>
+          <div class="card g" style="gap:4px"><div class="btw"><span class="t">Customer pays</span><b class="money">KSh 280 + garlic</b></div><div class="btw"><span class="s" style="color:#08503C">You receive after 8%</span><b class="money" style="color:#06382A">KSh 258 + …</b></div></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+            <span class="btn sec sm" style="width:100%;color:#12201A;border-color:#E3DFD4;font-size:18px">1</span><span class="btn sec sm" style="width:100%;color:#12201A;border-color:#E3DFD4;font-size:18px">2</span><span class="btn sec sm" style="width:100%;color:#12201A;border-color:#E3DFD4;font-size:18px">3</span>
+            <span class="btn sec sm" style="width:100%;color:#12201A;border-color:#E3DFD4;font-size:18px">4</span><span class="btn sec sm" style="width:100%;color:#12201A;border-color:#E3DFD4;font-size:18px">5</span><span class="btn sec sm" style="width:100%;color:#12201A;border-color:#E3DFD4;font-size:18px">6</span>
+          </div>
+        </div>
+        <div class="ft"><button class="btn dis" disabled>Send quote</button></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">10</span>Alternative suggestion</b><span>Pick from common swaps or type one. Customer always decides; shop sees “accepted” or “declined” later.</span></div>
+      <div class="ph">
+        <div class="map" style="flex:1;opacity:.3"></div>
+        <div style="position:absolute;inset:0;background:rgba(18,32,26,.45)"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <h2 class="h2">Suggest instead of lemons ×4</h2>
+          <div class="row wrap" style="gap:6px"><span class="chip on">Limes</span><span class="chip">Oranges</span><span class="chip">Type my own</span></div>
+          <div class="fld"><label>Quantity</label><div class="row"><button class="ib" aria-label="Less"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12h14"/></svg></button><b style="font-size:22px;width:40px;text-align:center">6</b><button class="ib" aria-label="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><span class="s">pieces</span></div></div>
+          <div class="fld"><label>Price</label><div class="in f"><span class="xs">KSh</span><b style="font-size:18px">60</b></div></div>
+          <div class="fld"><label>Note to customer <span class="mut">(optional)</span></label><div class="in"><span class="s">Small limes, very juicy</span></div></div>
+          <a class="btn" href="#">Add suggestion</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">11</span>Order acceptance</b><span>Customer approved and paid. The shop confirms it can still fulfil — protects customers from stale quotes.</span></div>
+      <div class="ph w">
+        <div class="bd" style="align-items:center;text-align:center;gap:14px;padding-top:40px">
+          <span style="width:88px;height:88px;border-radius:50%;background:#F5B700;display:flex;align-items:center;justify-content:center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#12201A" stroke-width="2.2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>
+          <h1 class="h1">Customer paid! Pack this order</h1>
+          <div class="card" style="width:100%;text-align:left;gap:8px">
+            <div class="btw"><b>MT-48213</b><span class="bdg ok">Paid</span></div>
+            <div class="btw"><span class="t">Sukuma wiki ×2</span><span class="money">60</span></div>
+            <div class="btw"><span class="t">Tomatoes 1 kg</span><span class="money">120</span></div>
+            <div class="btw" style="border-top:1px solid #EFECE4;padding-top:8px"><span class="s">You receive</span><b class="money">KSh 166</b></div>
+          </div>
+          <span class="bdg wn" style="height:28px;font-size:13px">Confirm within 2:00</span>
+          <span class="xs">Rider Kevin arrives in about 10 minutes</span>
+        </div>
+        <div class="ft" style="border-top:0"><a class="btn" href="#">Yes, I’ll pack it</a><a class="btn gh" href="#" style="height:44px;color:#B42318">Something sold out</a></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">12</span>Order preparation</b><span>Tick-as-you-pack. A bag label code is shown to write on the paper bag, so riders grab the right one.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Packing MT-48213</span></div>
+        <div class="bd">
+          <div class="card" style="background:#12201A;color:#fff;border:0;align-items:center;text-align:center;gap:4px"><span style="font-size:13px;color:#D6D1C4">Write on the bag</span><b style="font-size:40px;letter-spacing:.12em;color:#F5B700">K-213</b></div>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="chk on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="sp t">Sukuma wiki ×2</span></div>
+            <div class="li"><span class="chk"></span><span class="sp t">Tomatoes 1 kg</span></div>
+          </div>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8M10 9H7"/></svg></span><div class="sp col4"><b>Kevin O. · KMFX 482B</b><span class="xs">Arriving in 6 min</span></div><a class="btn sm sec" href="#" style="height:34px">Call</a></div>
+        </div>
+        <div class="ft"><button class="btn dis" disabled>Ready for pickup (1 left)</button></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">13</span>Rider collection confirmation</b><span>Rider shows a 3-digit pickup code (or the shop scans the rider’s QR). Item count must match before handover.</span></div>
+      <div class="ph w">
+        <div class="top"><span class="t1">Hand over to rider</span></div>
+        <div class="bd" style="gap:14px">
+          <div class="card" style="flex-direction:row;align-items:center"><span class="av" style="width:52px;height:52px">KO</span><div class="sp col4"><b style="font-size:17px">Kevin Otieno</b><span class="xs">KMFX 482B · photo matches?</span></div><span class="bdg ok">✓ Verified rider</span></div>
+          <div class="fld"><label>Pickup code from rider’s phone</label><div class="otp"><span>3</span><span>9</span><span class="f">1</span></div></div>
+          <div class="card g" style="gap:6px"><div class="btw"><b style="color:#06382A">Bag K-213</b><span class="bdg ok">2 of 2 items</span></div><span class="s" style="color:#08503C">Sukuma ×2 · Tomatoes 1 kg</span></div>
+          <div class="toast" style="background:#E6EFFA;color:#1D5FA8"><b>i</b><span>Never hand over without the code. If the rider can’t show it, tap “Report a problem”.</span></div>
+        </div>
+        <div class="ft"><a class="btn" href="#">Confirm handover</a><a class="btn gh" href="#" style="height:44px">Scan rider QR instead</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2912,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

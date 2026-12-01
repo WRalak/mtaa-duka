@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mtaani Ops — Staff, roles, audit, settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}.tb td.c,.tb th.c{text-align:center}</style>
+</helmet>
+<div class="adm" style="font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+<nav class="side" aria-label="Main">
+<div class="row" style="gap:10px;padding:4px 10px 10px"><svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0A6B4B"/><path d="M11 18l3-7h20l3 7" fill="none" stroke="#fff" stroke-width="3"/><path d="M11 18a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0" fill="none" stroke="#fff" stroke-width="3"/><path d="M14 25v12M24 25v12M34 25v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="25" r="3.2" fill="#F5B700"/></svg><b style="font-size:18px;color:#fff">mtaani <span style="font-weight:500;color:#8FB3A2">ops</span></b></div>
+<div class="grp">Overview</div>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg>Dashboard</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Live deliveries<span class="cnt">9</span></a>
+<div class="grp">Operations</div>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg>Orders</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Customers</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M5 13v8h14v-8"/></svg>Shops</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8"/></svg>Riders</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Verification<span class="cnt">5</span></a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Neighbourhoods</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Categories</a>
+<div class="grp">Money</div>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Payments</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>M-Pesa transactions</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Refunds<span class="cnt">2</span></a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>Commission</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v10H3z"/><path d="M3 7l12-4v4"/></svg>Settlements</a>
+<div class="grp">Trust &amp; safety</div>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Fraud &amp; risk<span class="cnt">4</span></a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/></svg>Investigation cases</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/></svg>Disputes<span class="cnt">1</span></a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>Customer support<span class="cnt">9</span></a>
+<div class="grp">Insights</div>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics &amp; reports</a>
+<div class="grp">Admin</div>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/></svg>Staff</a>
+<a class="sl on" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Roles &amp; permissions</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M9 13h6M9 17h6"/></svg>Audit logs</a>
+<a class="sl" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Platform settings</a>
+</nav>
+<main class="main">
+<div class="abar"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search orders, phones, M-Pesa codes, shops…</div><span class="sp"></span><span class="chip sm">Kileleshwa pilot ▾</span><button class="ib" aria-label="Alerts" style="width:40px;height:40px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></button><div class="row" style="gap:8px"><span class="av" style="width:36px;height:36px;font-size:12px">NM</span><div class="col4"><b style="font-size:13px">Njeri Mwangi</b><span class="xs">Operations manager</span></div></div></div>
+<div class="pg">
+  <div class="btw wrap"><div class="col4"><h1 style="margin:0;font-size:26px;font-weight:800">Roles &amp; permissions</h1><span class="s">Roles from PRD §7. Least privilege by default. Refunds, payout holds and account restrictions need authorised approval and are always logged (PRD §5).</span></div><a class="btn sm" href="#">+ New role</a></div>
+
+  <div class="pan">
+    <div class="tw"><table class="tb" style="min-width:900px">
+      <thead><tr><th>Permission</th><th class="c">Super admin</th><th class="c">Operations manager</th><th class="c">Customer support</th><th class="c">Finance manager</th><th class="c">Fraud &amp; risk investigator</th><th class="c">Shop / rider verification</th></tr></thead>
+      <tbody>
+        <tr><td>View orders &amp; deliveries</td><td class="c okc">✓</td><td class="c okc">✓</td><td class="c okc">✓</td><td class="c okc">✓</td><td class="c okc">✓</td><td class="c mut">—</td></tr>
+        <tr><td>See full phone numbers</td><td class="c okc">✓</td><td class="c okc">✓</td><td class="c"><span class="bdg nu">On a ticket</span></td><td class="c mut">—</td><td class="c okc">✓</td><td class="c okc">✓</td></tr>
+        <tr><td>Refund up to KSh 2,000</td><td class="c okc">✓</td><td class="c okc">✓</td><td class="c okc">✓</td><td class="c okc">✓</td><td class="c mut">—</td><td class="c mut">—</td></tr>
+        <tr><td>Refund above KSh 2,000</td><td class="c"><span class="bdg wn">+ 2nd approver</span></td><td class="c"><span class="bdg wn">+ 2nd approver</span></td><td class="c mut">—</td><td class="c"><span class="bdg wn">+ 2nd approver</span></td><td class="c mut">—</td><td class="c mut">—</td></tr>
+        <tr><td>Approve shop / rider verification</td><td class="c okc">✓</td><td class="c mut">—</td><td class="c mut">—</td><td class="c mut">—</td><td class="c mut">—</td><td class="c okc">✓</td></tr>
+        <tr><td>Freeze account / hold payouts</td><td class="c"><span class="bdg wn">+ 2nd approver</span></td><td class="c mut">—</td><td class="c mut">—</td><td class="c mut">—</td><td class="c"><span class="bdg wn">+ 2nd approver</span></td><td class="c mut">—</td></tr>
+        <tr><td>Edit commission &amp; fees</td><td class="c"><span class="bdg wn">+ Finance</span></td><td class="c mut">—</td><td class="c mut">—</td><td class="c okc">✓</td><td class="c mut">—</td><td class="c mut">—</td></tr>
+        <tr><td>Place a settlement on hold</td><td class="c"><span class="bdg wn">+ 2nd approver</span></td><td class="c mut">—</td><td class="c mut">—</td><td class="c"><span class="bdg wn">+ 2nd approver</span></td><td class="c"><span class="bdg wn">+ 2nd approver</span></td><td class="c mut">—</td></tr>
+        <tr><td>Run / retry settlements</td><td class="c okc">✓</td><td class="c mut">—</td><td class="c mut">—</td><td class="c okc">✓</td><td class="c mut">—</td><td class="c mut">—</td></tr>
+        <tr><td>Manage staff &amp; roles</td><td class="c okc">✓</td><td class="c mut">—</td><td class="c mut">—</td><td class="c mut">—</td><td class="c mut">—</td><td class="c mut">—</td></tr>
+        <tr><td>Export data</td><td class="c okc">✓</td><td class="c okc">✓ masked</td><td class="c mut">—</td><td class="c okc">✓</td><td class="c okc">✓ masked</td><td class="c mut">—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="g2">
+    <div class="pan">
+      <div class="ph2"><h3>Audit log</h3><a class="btn sm sec" href="#">Filter</a></div>
+      <div class="tw"><table class="tb" style="min-width:560px">
+        <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Target</th></tr></thead>
+        <tbody>
+          <tr><td>7:04 pm</td><td>Amina H. <span class="bdg nu">Finance</span></td><td>Added correction entry (+KSh 40) · original kept</td><td>Payout P-3381</td></tr>
+          <tr><td>7:02 pm</td><td>Njeri M.</td><td>Asked for changes</td><td>Baraka Hardware</td></tr>
+          <tr><td>6:58 pm</td><td>System</td><td>Auto-held refund (risk ◆ High)</td><td>MT-48207</td></tr>
+          <tr><td>6:40 pm</td><td>Otieno P. <span class="bdg nu">Fraud</span></td><td>Viewed full phone number</td><td>Customer C-20914</td></tr>
+          <tr><td>6:12 pm</td><td>Amina H. <span class="bdg nu">Finance</span></td><td>Changed gas commission 6% → 5%</td><td>Category: Gas</td></tr>
+          <tr><td>6:12 pm</td><td>Daniel K. <span class="bdg nu">Super</span></td><td>Approved change (2nd approver)</td><td>Category: Gas</td></tr>
+        </tbody>
+      </table></div>
+      <div class="pb xs" style="padding-top:10px">Logs are append-only. Money records are never edited or deleted — corrections are new, authorised entries (PRD §6).</div>
+    </div>
+    <div class="pan">
+      <div class="ph2"><h3>Platform settings</h3><span class="bdg wn">Pilot values · not final (PRD §6, §10)</span></div>
+      <div class="pb" style="padding:4px 18px">
+        <div class="li"><div class="sp col4"><b style="font-size:14px">Quote waiting time</b><span class="xs">How long shops have to reply</span></div><span class="chip sm">10 min ▾</span></div>
+        <div class="li"><div class="sp col4"><b style="font-size:14px">Delivery fee</b><span class="xs">Base + per extra pickup + per km over 2 km</span></div><span class="t" style="font-size:14px">KSh 130 + 30 + 20</span></div>
+        <div class="li"><div class="sp col4"><b style="font-size:14px">Customer service fee</b></div><span class="t" style="font-size:14px">KSh 30 / order</span></div>
+        <div class="li"><div class="sp col4"><b style="font-size:14px">Delivery code attempts</b><span class="xs">Then lock &amp; alert support</span></div><span class="t" style="font-size:14px">3</span></div>
+        <div class="li"><div class="sp col4"><b style="font-size:14px">Auto-hold refunds at risk</b></div><span class="bdg rh">◆ High and above</span></div>
+        <div class="li"><div class="sp col4"><b style="font-size:14px">Neighbourhoods live</b><span class="xs">1 live pilot zone · 3 on waitlist</span></div><a class="btn sm sec" href="#" style="height:32px">Open</a></div>
+        <div class="li"><div class="sp col4"><b style="font-size:14px">Categories &amp; common items</b><span class="xs">8 categories · 96 suggested items</span></div><a class="btn sm sec" href="#" style="height:32px">Open</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pan">
+    <div class="ph2"><h3>Staff · 9</h3><a class="btn sm" href="#">Invite staff</a></div>
+    <div class="tw"><table class="tb">
+      <thead><tr><th>Name</th><th>Role</th><th>Region</th><th>2FA</th><th>Last active</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Njeri Mwangi</b></td><td>Operations manager</td><td>Nairobi</td><td><span class="bdg ok">On</span></td><td>now</td><td><span class="bdg ok">Active</span></td></tr>
+        <tr><td><b>Otieno Peter</b></td><td>Fraud &amp; risk investigator</td><td>All</td><td><span class="bdg ok">On</span></td><td>4 min ago</td><td><span class="bdg ok">Active</span></td></tr>
+        <tr><td><b>Amina Hassan</b></td><td>Finance manager</td><td>All</td><td><span class="bdg ok">On</span></td><td>38 min ago</td><td><span class="bdg ok">Active</span></td></tr>
+        <tr><td><b>Grace Wambui</b></td><td>Customer support</td><td>Kileleshwa</td><td><span class="bdg ee">Off</span></td><td>3 days ago</td><td><span class="bdg wn">Must set up 2FA</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

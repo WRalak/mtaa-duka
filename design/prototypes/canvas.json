@@ -1,0 +1,9 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-11-30T16:00:00Z"},"title":"Mtaani — App prototypes","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":1240,"h":920,"title":"Customer app · 41 screens","is_interactive":true},
+"Shop.dc.html":{"x":1320,"y":0,"w":1240,"h":920,"title":"Shop app (Mtaani Duka) · 26 screens","is_interactive":true},
+"Rider.dc.html":{"x":2640,"y":0,"w":1240,"h":920,"title":"Rider app · 22 screens","is_interactive":true},
+"Admin.dc.html":{"x":0,"y":1040,"w":1440,"h":1000,"title":"Admin website (Mtaani Ops) · 15 pages","is_interactive":true,"expand":"fill"}
+},
+"order":["Main.dc.html","Shop.dc.html","Rider.dc.html","Admin.dc.html"],
+"notes":{},"designSystems":[]}

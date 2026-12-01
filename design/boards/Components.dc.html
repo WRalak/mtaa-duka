@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mtaani — Component library</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div class="board" style="width:1600px;min-height:1640px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+  <div class="bh">
+    <span class="k">Phase 1 · Design system</span>
+    <h1>Component library</h1>
+    <p>One kit for all four apps. Mobile components share sizes and radii; admin reuses the same tokens at desktop density. Spacing is a 4-point scale: 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 64. Radii: 8 chips · 12 inputs/icons · 16 cards · 24 sheets.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+    <div class="card" style="padding:28px;gap:14px;border-radius:24px">
+      <p class="ov">Buttons</p>
+      <button class="btn">Pay KSh 1,480 with M-Pesa</button>
+      <button class="btn sec">Edit my list</button>
+      <button class="btn am">Go online</button>
+      <div class="row"><button class="btn gh" style="width:auto">Not now</button><button class="btn sm">Accept</button><button class="btn sm sec">Decline</button></div>
+      <button class="btn dg">Report failed delivery</button>
+      <button class="btn dis" disabled>Waiting for shops…</button>
+      <button class="btn xl dk">Swipe to confirm pickup →</button>
+      <span class="s">Primary 52 px · Rider XL 64 px · Small 40 px (admin, inline). One primary per screen.</span>
+    </div>
+
+    <div class="card" style="padding:28px;gap:14px;border-radius:24px">
+      <p class="ov">Form fields</p>
+      <div class="fld"><label>Phone number</label><div class="in"><span class="bdg nu">KE</span><span style="font-weight:700">+254</span><span style="width:1px;height:24px;background:#E3DFD4"></span><span>712 345 678</span></div></div>
+      <div class="fld"><label>Estate / building</label><div class="in f"><span>Kileleshwa, Laikipia Rd</span></div><span class="hint">Riders use this to find your gate.</span></div>
+      <div class="fld"><label>M-Pesa number</label><div class="in e"><span>0712 34</span></div><span class="hint e">Enter all 9 digits after +254.</span></div>
+      <div class="fld"><label>Enter code</label><div class="otp"><span>4</span><span>8</span><span class="f">2</span><span></span><span></span><span></span></div></div>
+      <div class="btw"><span class="t">Accept new requests</span><span class="tog on"></span></div>
+      <div class="row"><span class="chk on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="t">Have it</span><span class="chk" style="margin-left:16px"></span><span class="t">Out of stock</span></div>
+      <div class="row"><span class="rad on"></span><span class="t">Leave at gate</span><span class="rad" style="margin-left:16px"></span><span class="t">Hand to me</span></div>
+    </div>
+
+    <div class="card" style="padding:28px;gap:14px;border-radius:24px">
+      <p class="ov">Chips &amp; badges</p>
+      <div class="row wrap" style="gap:8px"><span class="chip on">All</span><span class="chip">Mboga</span><span class="chip">Nyama</span><span class="chip">Gas</span><span class="chip">Water</span></div>
+      <div class="row wrap" style="gap:8px"><span class="chip sm">+ Sukuma wiki</span><span class="chip sm">+ 2kg rice</span><span class="chip sm">+ Cooking oil</span></div>
+      <div class="row wrap" style="gap:8px"><span class="bdg ok">Paid</span><span class="bdg wn">Awaiting quote</span><span class="bdg ee">Payment failed</span><span class="bdg nf">On the way</span><span class="bdg nu">Draft</span></div>
+      <div class="row wrap" style="gap:8px"><span class="bdg rl">● Low risk</span><span class="bdg rm">▲ Medium</span><span class="bdg rh">◆ High</span><span class="bdg rc">■ Critical</span></div>
+      <div class="row wrap" style="gap:8px"><span class="mp">M-PESA</span><span class="bdg ok">✓ Verified shop</span><span class="bdg nu">0.6 km</span></div>
+      <p class="ov" style="margin-top:8px">Icons</p>
+      <div class="row wrap" style="gap:10px">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/></svg></span>
+        <span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8M10 9H7"/></svg></span>
+        <span class="ic cl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l8-8"/></svg></span>
+        <span class="ic nf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+        <span class="ic er"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>
+      </div>
+      <span class="s">2 px stroke, rounded caps, 24 grid. Icons never appear without a text label on mobile.</span>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+    <div class="card" style="padding:28px;gap:14px;border-radius:24px">
+      <p class="ov">Cards</p>
+      <div class="card sel">
+        <div class="btw"><div class="row" style="gap:10px"><span class="av">MW</span><div class="col4"><b>Mama Wanjiku Greens</b><span class="xs">0.4 km · ★ 4.8 · ✓ Verified</span></div></div><span class="bdg ok">4 of 4</span></div>
+        <div class="btw"><span class="s">Sukuma, tomatoes, onions, dhania</span><b class="money">KSh 260</b></div>
+      </div>
+      <div class="card">
+        <div class="btw"><b>Order #MT-48213</b><span class="bdg nf">On the way</span></div>
+        <span class="s">3 shops · 9 items · Today 6:42 pm</span>
+        <div class="prog"><i style="width:70%"></i></div>
+      </div>
+      <div class="li" style="padding:8px 0"><span class="ic am"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3 0-5 0-7z"/></svg></span><div class="sp col4"><b>6kg gas refill</b><span class="xs">Pro Gas Kilimani</span></div><b class="money">KSh 1,150</b></div>
+    </div>
+
+    <div class="card" style="padding:28px;gap:14px;border-radius:24px">
+      <p class="ov">Navigation</p>
+      <div style="border:1px solid #E3DFD4;border-radius:16px;overflow:hidden">
+        <div class="nav" style="border-top:0">
+          <a class="ni on" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+          <a class="ni" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg>Orders</a>
+          <a class="ni" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>Help</a>
+          <a class="ni" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</a>
+        </div>
+      </div>
+      <span class="s">Customer: Home · Orders · Help · Me. Shop: Requests · Orders · Money · Shop. Rider: Jobs · Earnings · Me (3 tabs, larger).</span>
+      <div class="top" style="padding:0;border:1px solid #E3DFD4;border-radius:16px;padding:12px">
+        <button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Shop responses</span><span class="bdg wn">3 of 5</span>
+      </div>
+      <div style="background:#06382A;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:2px">
+        <a class="sl on" href="#">Dashboard</a><a class="sl" href="#">Orders <span class="cnt">12</span></a><a class="sl" href="#">Fraud &amp; risk <span class="cnt">4</span></a>
+      </div>
+    </div>
+
+    <div class="card" style="padding:28px;gap:14px;border-radius:24px">
+      <p class="ov">Modal &amp; feedback</p>
+      <div style="background:rgba(18,32,26,.45);border-radius:20px;padding:20px">
+        <div style="background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px">
+          <b class="h3">Cancel this order?</b>
+          <span class="s">Shops have not started packing. You won’t be charged.</span>
+          <div class="row"><button class="btn sec sm" style="flex:1">Keep order</button><button class="btn dg sm" style="flex:1">Cancel</button></div>
+        </div>
+      </div>
+      <div class="toast" style="background:#E4F3EA;color:#1E7A46"><b>✓</b><span><b>Payment received.</b> KSh 1,480 · QKX4T7Y2LM</span></div>
+      <div class="toast" style="background:#FFF1C9;color:#8A5A00"><b>!</b><span><b>Slow connection.</b> We’ll keep trying and send an SMS.</span></div>
+      <div class="toast" style="background:#FDE8E6;color:#B42318"><b>×</b><span><b>M-Pesa didn’t go through.</b> No money was taken. Try again.</span></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+    <div class="card" style="padding:28px;gap:12px;border-radius:24px;align-items:center;text-align:center">
+      <p class="ov" style="align-self:flex-start">Empty state</p>
+      <span class="ic" style="width:64px;height:64px;border-radius:20px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg></span>
+      <b class="h3">No orders yet</b><span class="s">Type what you need on Home — nearby shops will reply with prices.</span>
+      <button class="btn sm">Start shopping</button>
+    </div>
+    <div class="card" style="padding:28px;gap:12px;border-radius:24px">
+      <p class="ov">Loading (skeleton)</p>
+      <div class="row"><span class="sk" style="width:40px;height:40px;border-radius:50%"></span><div class="sp col4"><span class="sk" style="height:12px;width:70%"></span><span class="sk" style="height:10px;width:45%"></span></div></div>
+      <div class="row"><span class="sk" style="width:40px;height:40px;border-radius:50%"></span><div class="sp col4"><span class="sk" style="height:12px;width:60%"></span><span class="sk" style="height:10px;width:35%"></span></div></div>
+      <span class="s">Skeletons, never spinners, for lists. Text loads before images.</span>
+    </div>
+    <div class="card" style="padding:28px;gap:12px;border-radius:24px;align-items:center;text-align:center">
+      <p class="ov" style="align-self:flex-start">Error state</p>
+      <span class="ic er" style="width:64px;height:64px;border-radius:20px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5a16 16 0 0 1 4-2.4M10 5.1A16 16 0 0 1 22 8.5M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg></span>
+      <b class="h3">You’re offline</b><span class="s">Your list is saved on this phone. We’ll send it when you reconnect.</span>
+      <button class="btn sm sec">Try again</button>
+    </div>
+    <div class="card" style="padding:28px;gap:12px;border-radius:24px;align-items:center;text-align:center">
+      <p class="ov" style="align-self:flex-start">Success state</p>
+      <span style="width:64px;height:64px;border-radius:50%;background:#0A6B4B;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+      <b class="h3">Quote sent</b><span class="s">The customer has 10 minutes to approve. We’ll notify you.</span>
+      <button class="btn sm">Back to requests</button>
+    </div>
+  </div>
+
+  <div class="card" style="padding:0;border-radius:24px;overflow:hidden">
+    <div class="btw" style="padding:20px 28px"><p class="ov">Data table (admin)</p><span class="s">Row 52 px · sticky header · status badges · numbers right-aligned · scroll box below 900 px</span></div>
+    <div class="tw"><table class="tb">
+      <thead><tr><th>Order</th><th>Customer</th><th>Shops</th><th>Neighbourhood</th><th>Status</th><th>Risk</th><th style="text-align:right">Total</th></tr></thead>
+      <tbody>
+        <tr><td><b>MT-48213</b></td><td>Wanjiru K. · +254 712 *** 678</td><td>3</td><td>Kileleshwa</td><td><span class="bdg nf">On the way</span></td><td><span class="bdg rl">● Low</span></td><td style="text-align:right" class="money">KSh 1,480</td></tr>
+        <tr class="hl"><td><b>MT-48207</b></td><td>Brian O. · +254 701 *** 220</td><td>2</td><td>Nyali, Mombasa</td><td><span class="bdg wn">Refund requested</span></td><td><span class="bdg rh">◆ High</span></td><td style="text-align:right" class="money">KSh 6,900</td></tr>
+        <tr><td><b>MT-48199</b></td><td>Achieng A. · +254 722 *** 014</td><td>1</td><td>Milimani, Kisumu</td><td><span class="bdg ok">Delivered</span></td><td><span class="bdg rl">● Low</span></td><td style="text-align:right" class="money">KSh 540</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

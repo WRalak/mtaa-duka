@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customer — Tracking and delivery</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div class="board" style="width:2104px;min-height:1120px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+  <div class="bh"><span class="k">Customer app · Screens 20–23, 27</span><h1>One order, four shops, one rider — always know where things are</h1><p>Tracking reads top-down: overall status, then each shop pickup, then the rider on the map. Delivery is confirmed with a 4-digit code so money is only released to shops when you have your things.</p></div>
+  <div class="scr">
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">20</span>Order tracking</b><span>Plain-language timeline. Works as a list without a map on slow connections.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">MT-48213</span><span class="bdg nf">On the way</span></div>
+        <div class="bd">
+          <div class="card g" style="gap:4px"><span class="s" style="color:#08503C">Arriving in</span><span class="money" style="font-size:34px;color:#06382A">18 min</span><span class="s" style="color:#08503C">Kevin has collected 3 of 4 shops</span></div>
+          <div class="card">
+            <div class="steps">
+              <div class="st d"><span class="o"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div class="col4"><b>Paid</b><span class="xs">6:12 pm · TKU4H8XQ2P</span></div></div>
+              <div class="st d"><span class="o"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div class="col4"><b>Shops packed your items</b><span class="xs">6:20 pm · all 4 shops ready</span></div></div>
+              <div class="st d"><span class="o"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div class="col4"><b>Rider assigned</b><span class="xs">6:21 pm · Kevin O., KMFX 482B</span></div></div>
+              <div class="st c"><span class="o"></span><div class="col4"><b>Collecting from shops</b><span class="xs">3 of 4 collected</span></div></div>
+              <div class="st"><span class="o"></span><div class="col4"><b style="color:#5B6A63">On the way to you</b></div></div>
+              <div class="st"><span class="o"></span><div class="col4"><b style="color:#5B6A63">Delivered</b></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ft"><div class="row"><a class="btn sec" href="#" style="flex:1">Call Kevin</a><a class="btn" href="#" style="flex:1">See on map</a></div></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">21</span>Multiple shop collection</b><span>Each pickup is its own row with status and what was handed over. Problems at one shop don’t block the rest.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Pickups</span><span class="bdg ok">3 of 4</span></div>
+        <div class="bd" style="gap:10px">
+          <div class="card" style="gap:6px"><div class="btw"><div class="row" style="gap:10px"><span class="av" style="width:32px;height:32px;font-size:12px">MW</span><b>Mama Wanjiku Greens</b></div><span class="bdg ok">Collected</span></div><span class="xs">6:26 pm · Sukuma ×2, tomatoes 1kg · rider confirmed 2 of 2</span></div>
+          <div class="card" style="gap:6px"><div class="btw"><div class="row" style="gap:10px"><span class="av" style="width:32px;height:32px;font-size:12px;background:#FFF2C7;color:#8A5A00">KM</span><b>Kileleshwa Mini Mart</b></div><span class="bdg ok">Collected</span></div><span class="xs">6:31 pm · Rice, oil, bread · 3 of 3</span></div>
+          <div class="card" style="gap:6px"><div class="btw"><div class="row" style="gap:10px"><span class="av" style="width:32px;height:32px;font-size:12px;background:#FBE9E0;color:#B4532A">JB</span><b>Juma Butchery</b></div><span class="bdg ok">Collected</span></div><span class="xs">6:35 pm · Beef steak 1.02 kg · 1 of 1</span></div>
+          <div class="card sel" style="gap:8px"><div class="btw"><div class="row" style="gap:10px"><span class="av" style="width:32px;height:32px;font-size:12px;background:#E6EFFA;color:#1D5FA8">PG</span><b>Pro Gas Kileleshwa</b></div><span class="bdg nf">Rider here</span></div><span class="xs">K-Gas 6kg refill · checking seal</span><div class="prog"><i style="width:80%"></i></div></div>
+          <div class="toast" style="background:#FFF1C9;color:#8A5A00"><b>!</b><span>If a shop can’t hand over an item, you’ll get a choice: refund to M-Pesa or a swap. Nothing is charged for missing items.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">22</span>Rider tracking</b><span>Map updates every 15 s (60 s on 2G). Rider identity and plate shown for safety. Call goes through a masked number.</span></div>
+      <div class="ph">
+        <div class="map" style="flex:1">
+          <svg style="position:absolute;left:0;top:0" width="360" height="520" aria-hidden="true"><path d="M70 420 L70 240 L250 240 L250 120" fill="none" stroke="#0A6B4B" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
+          <div class="pin" style="left:52px;top:390px"><i style="background:#12201A"><b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F5B700" stroke-width="3" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/></svg></b></i><small>Kevin</small></div>
+          <div class="pin" style="left:232px;top:88px"><i style="background:#0A6B4B"><b></b></i><small>You · Gate B</small></div>
+          <button class="ib" style="position:absolute;left:16px;top:16px" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        </div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="btw"><div class="col4"><span class="xs">Arriving in</span><b style="font-size:24px">12 min · 1.1 km</b></div><span class="bdg nf">All 4 collected</span></div>
+          <div class="row"><span class="av" style="width:48px;height:48px">KO</span><div class="sp col4"><b>Kevin Otieno</b><span class="xs">★ 4.9 · 1,240 deliveries · KMFX 482B</span></div></div>
+          <div class="row"><a class="btn sec" href="#" style="flex:1">Message</a><a class="btn" href="#" style="flex:1">Call</a></div>
+          <div class="card dim" style="flex-direction:row;align-items:center;padding:10px 12px"><span class="sp xs" style="color:#34433C">Your delivery code</span><b style="font-size:20px;letter-spacing:.2em">4 8 2 7</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">23</span>Delivery confirmation</b><span>Customer gives the code only after checking items. “Something’s wrong” opens a refund for specific items.</span></div>
+      <div class="ph w">
+        <div class="top"><span class="t1">Kevin is at your gate</span></div>
+        <div class="bd">
+          <div class="card g" style="align-items:center;text-align:center;gap:6px"><span class="s" style="color:#08503C">Tell Kevin this code when you have everything</span><b style="font-size:44px;letter-spacing:.24em;color:#06382A">4827</b></div>
+          <p class="ov">Quick check · 7 items</p>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="chk on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="sp t">Sukuma ×2, tomatoes 1kg</span></div>
+            <div class="li"><span class="chk on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="sp t">Rice 2kg, oil 1L, bread</span></div>
+            <div class="li"><span class="chk on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="sp t">Beef steak 1kg</span></div>
+            <div class="li"><span class="chk"></span><span class="sp t">K-Gas 6kg refill</span></div>
+          </div>
+          <span class="xs">Ticking is optional — it helps if you need a refund later.</span>
+        </div>
+        <div class="ft"><a class="btn" href="#">I’ve got everything</a><a class="btn gh" href="#" style="height:44px;color:#B42318">Something’s missing or wrong</a></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">27</span>Ratings &amp; reviews</b><span>Rider and each shop rated separately in one screen. Quick tags first, text optional. Skippable.</span></div>
+      <div class="ph">
+        <div class="top"><span class="t1">How did it go?</span><a href="#" class="s" style="color:#0A6B4B;font-weight:700">Skip</a></div>
+        <div class="bd">
+          <div class="card" style="gap:10px">
+            <div class="row"><span class="av">KO</span><div class="sp col4"><b>Kevin · rider</b><span class="xs">Delivered 6:52 pm</span></div></div>
+            <div class="row" style="gap:6px;color:#F5B700"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg></div>
+            <div class="row wrap" style="gap:6px"><span class="chip sm on">Fast</span><span class="chip sm on">Polite</span><span class="chip sm">Careful with items</span><span class="chip sm">Found gate easily</span></div>
+          </div>
+          <p class="ov">Shops</p>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="sp t">Mama Wanjiku Greens</span><span class="row" style="gap:4px"><span class="chip sm">Poor</span><span class="chip sm on">Good</span></span></div>
+            <div class="li"><span class="sp t">Kileleshwa Mini Mart</span><span class="row" style="gap:4px"><span class="chip sm">Poor</span><span class="chip sm on">Good</span></span></div>
+            <div class="li"><span class="sp t">Juma Butchery</span><span class="row" style="gap:4px"><span class="chip sm">Poor</span><span class="chip sm on">Good</span></span></div>
+            <div class="li"><span class="sp t">Pro Gas Kileleshwa</span><span class="row" style="gap:4px"><span class="chip sm">Poor</span><span class="chip sm">Good</span></span></div>
+          </div>
+          <div class="in" style="height:64px;align-items:flex-start;padding-top:12px"><span class="s">Add a comment (optional)</span></div>
+        </div>
+        <div class="ft"><a class="btn" href="#">Send ratings</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2104,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

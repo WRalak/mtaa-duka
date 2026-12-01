@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customer — Orders, support, profile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div class="board" style="width:2508px;min-height:1120px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+  <div class="bh"><span class="k">Customer app · Screens 24–26, 28–30</span><h1>After the order: history, reorder, help and refunds</h1><p>Refunds are per item, tied to evidence (photo, rider notes, shop confirmation) and paid back to M-Pesa. Support starts from the order the problem is about, so customers don’t retype anything.</p></div>
+  <div class="scr">
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">24</span>Order history</b><span>Active order pinned. Each past order shows shops, total and a one-tap reorder.</span></div>
+      <div class="ph">
+        <div class="top"><span class="t1" style="font-size:22px;font-weight:800">Orders</span></div>
+        <div class="bd" style="gap:10px">
+          <div class="row" style="gap:8px"><span class="chip on sm">All</span><span class="chip sm">Active</span><span class="chip sm">Refunds</span></div>
+          <div class="card sel" style="gap:6px"><div class="btw"><b>Today · MT-48213</b><span class="bdg nf">On the way</span></div><span class="xs">4 shops · 7 items · KSh 3,150</span><div class="prog"><i style="width:80%"></i></div></div>
+          <p class="ov">November</p>
+          <div class="card" style="gap:6px"><div class="btw"><b>Sun 23 Nov</b><span class="bdg ok">Delivered</span></div><span class="xs">Mama Wanjiku, Juma Butchery · 5 items</span><div class="btw"><b class="money">KSh 1,240</b><a class="btn sm sec" href="#" style="height:34px">Reorder</a></div></div>
+          <div class="card" style="gap:6px"><div class="btw"><b>Wed 19 Nov</b><span class="bdg ok">Delivered</span></div><span class="xs">Aqua Tap Water · 2 × 20L refill</span><div class="btw"><b class="money">KSh 300</b><a class="btn sm sec" href="#" style="height:34px">Reorder</a></div></div>
+          <div class="card" style="gap:6px"><div class="btw"><b>Sat 15 Nov</b><span class="bdg wn">Part refunded</span></div><span class="xs">Kileleshwa Mini Mart · 1 item refunded KSh 120</span><div class="btw"><b class="money">KSh 860</b><a class="btn sm sec" href="#" style="height:34px">Reorder</a></div></div>
+        </div>
+        <div class="nav">
+          <a class="ni" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+          <a class="ni on" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg>Orders</a>
+          <a class="ni" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>Help</a>
+          <a class="ni" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">25</span>Order details</b><span>Receipt-grade: every shop, item, price, fee, M-Pesa code and the rider. Actions: reorder, get help, download receipt.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Sun 23 Nov</span><span class="bdg ok">Delivered</span></div>
+        <div class="bd" style="gap:10px">
+          <div class="card" style="gap:8px">
+            <div class="btw"><b>Mama Wanjiku Greens</b><span class="money">KSh 230</span></div>
+            <span class="xs">Sukuma ×3 · Onions 1kg · Dhania ×1</span>
+            <div class="hr"></div>
+            <div class="btw"><b>Juma Butchery</b><span class="money">KSh 820</span></div>
+            <span class="xs">Beef stewing 1kg · Matumbo ½kg</span>
+          </div>
+          <div class="card" style="gap:6px">
+            <div class="btw"><span class="s">Items</span><span class="money">KSh 1,050</span></div>
+            <div class="btw"><span class="s">Delivery · 2 pickups</span><span class="money">KSh 160</span></div>
+            <div class="btw"><span class="s">Service fee</span><span class="money">KSh 30</span></div>
+            <div class="btw"><b>Paid</b><b class="money">KSh 1,240</b></div>
+            <span class="xs">M-Pesa TKL2P9MZ4C · 0712 345 678</span>
+          </div>
+          <div class="card" style="flex-direction:row;align-items:center"><span class="av">AM</span><div class="sp col4"><b>Delivered by Amos M.</b><span class="xs">6:48 pm · code confirmed</span></div><span class="bdg nu">★ 5</span></div>
+          <div class="row"><a class="btn sec sm" href="#" style="flex:1">Receipt PDF</a><a class="btn sec sm" href="#" style="flex:1">Get help</a></div>
+        </div>
+        <div class="ft"><a class="btn" href="#">Reorder this</a></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">26</span>Reorder</b><span>Copies the list, not the prices. Prefers the same shops; customer can edit before sending.</span></div>
+      <div class="ph">
+        <div class="map" style="flex:1;opacity:.3"></div>
+        <div style="position:absolute;inset:0;background:rgba(18,32,26,.45)"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <h2 class="h2">Order this again?</h2>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="chk on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="sp t">Sukuma ×3</span></div>
+            <div class="li"><span class="chk on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="sp t">Onions 1kg</span></div>
+            <div class="li"><span class="chk"></span><span class="sp t">Dhania ×1</span></div>
+            <div class="li"><span class="chk on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="sp t">Beef stewing 1kg</span></div>
+            <div class="li"><span class="chk on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="sp t">Matumbo ½kg</span></div>
+          </div>
+          <div class="btw"><div class="col4"><b>Ask the same shops first</b><span class="xs">Mama Wanjiku, Juma Butchery</span></div><span class="tog on"></span></div>
+          <span class="xs">Prices may have changed. You’ll approve new quotes before paying.</span>
+          <a class="btn" href="#">Send 4 items to shops</a>
+          <a class="btn gh" href="#" style="height:40px">Edit list first</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">28</span>Customer support</b><span>Categories match PRD §7. Every request gets a reference number and a named owner (see screen after submit).</span></div>
+      <div class="ph">
+        <div class="top"><span class="t1" style="font-size:22px;font-weight:800">Help</span></div>
+        <div class="bd" style="gap:10px">
+          <p class="ov">Which order is this about?</p>
+          <div class="card sel" style="flex-direction:row;align-items:center"><div class="sp col4"><b>Today · MT-48213</b><span class="xs">On the way · KSh 3,150</span></div><span class="rad on"></span></div>
+          <div class="card" style="flex-direction:row;align-items:center"><div class="sp col4"><b>Sun 23 Nov · MT-47951</b><span class="xs">Delivered · KSh 1,240</span></div><span class="rad"></span></div>
+          <p class="ov">What happened?</p>
+          <div class="card" style="padding:2px 14px;gap:0">
+            <a class="li" href="#" style="color:#12201A;text-decoration:none;padding:9px 0"><span class="sp t" style="font-size:14px">Missing, damaged or wrong item</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6A63" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+            <a class="li" href="#" style="color:#12201A;text-decoration:none;padding:9px 0"><span class="sp t" style="font-size:14px">Shop didn’t respond or couldn’t supply</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6A63" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+            <a class="li" href="#" style="color:#12201A;text-decoration:none;padding:9px 0"><span class="sp t" style="font-size:14px">Rider late, cancelled or wrong place</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6A63" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+            <a class="li" href="#" style="color:#12201A;text-decoration:none;padding:9px 0"><span class="sp t" style="font-size:14px">I paid but the order isn’t confirmed</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6A63" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+            <a class="li" href="#" style="color:#12201A;text-decoration:none;padding:9px 0"><span class="sp t" style="font-size:14px">Refund or payment dispute</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6A63" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+            <a class="li" href="#" style="color:#12201A;text-decoration:none;padding:9px 0"><span class="sp t" style="font-size:14px">Account or verification problem</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6A63" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+            <a class="li" href="#" style="color:#12201A;text-decoration:none;padding:9px 0"><span class="sp t" style="font-size:14px">Complaint about a shop, rider or customer</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6A63" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="row"><a class="btn sec sm" href="#" style="flex:1">Chat</a><a class="btn sec sm" href="#" style="flex:1">WhatsApp</a><a class="btn sec sm" href="#" style="flex:1">Call</a></div>
+          <span class="xs" style="text-align:center">Agents online 7 am – 10 pm EAT · avg reply 3 min</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">29</span>Refund request</b><span>Pick items, pick a reason, add a photo. Amount computed for the customer. Status is tracked in Orders.</span></div>
+      <div class="ph">
+        <div class="top"><button class="ib" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="t1">Request a refund</span></div>
+        <div class="bd" style="gap:12px">
+          <p class="ov">Which items?</p>
+          <div class="card" style="padding:4px 14px;gap:0">
+            <div class="li"><span class="chk on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div class="sp col4"><b>Tomatoes 1kg</b><span class="xs">Mama Wanjiku</span></div><span class="money">120</span></div>
+            <div class="li"><span class="chk"></span><div class="sp col4"><b>Sukuma ×2</b><span class="xs">Mama Wanjiku</span></div><span class="money">60</span></div>
+          </div>
+          <div class="fld"><span class="lbl">Reason</span><div class="row wrap" style="gap:6px"><span class="chip sm">Missing</span><span class="chip sm on">Damaged / spoilt</span><span class="chip sm">Wrong item</span><span class="chip sm">Short weight</span></div></div>
+          <div class="row"><span class="ic" style="width:64px;height:64px;border:1.5px dashed #0A6B4B;background:#fff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></span><div class="col4 sp"><b>Add a photo</b><span class="xs">Helps us decide in minutes, not days</span></div></div>
+          <div class="card g" style="flex-direction:row;align-items:center"><span class="sp t" style="color:#08503C">Refund to M-Pesa 0712 345 678</span><b class="money" style="color:#06382A">KSh 120</b></div>
+          <span class="xs">Usually decided within 24 hours. Refunds go back to the paying number.</span>
+        </div>
+        <div class="ft"><a class="btn" href="#">Submit request</a></div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="lab"><b><span class="num">30</span>Profile &amp; settings</b><span>Short list. Data-saver and language are first-class because they matter here.</span></div>
+      <div class="ph">
+        <div class="top"><span class="t1" style="font-size:22px;font-weight:800">Me</span></div>
+        <div class="bd" style="gap:12px">
+          <div class="card" style="flex-direction:row;align-items:center"><span class="av" style="width:56px;height:56px;font-size:18px">WK</span><div class="sp col4"><b style="font-size:17px">Wanjiru Kamau</b><span class="xs">+254 712 345 678 · since Mar 2026</span></div><a href="#" class="s" style="color:#0A6B4B;font-weight:700">Edit</a></div>
+          <div class="card" style="padding:2px 14px;gap:0">
+            <div class="li"><span class="sp t">Saved places</span><span class="xs">3</span></div>
+            <div class="li"><span class="sp t">M-Pesa numbers</span><span class="xs">1</span></div>
+            <div class="li"><span class="sp t">Language</span><span class="xs">English</span></div>
+            <div class="li"><div class="sp col4"><span class="t">Data saver</span><span class="xs">No images, slower map refresh</span></div><span class="tog on"></span></div>
+            <div class="li"><div class="sp col4"><span class="t">SMS updates</span><span class="xs">If the app can’t reach you</span></div><span class="tog on"></span></div>
+            <div class="li"><span class="sp t">Notifications</span><span class="xs">On</span></div>
+          </div>
+          <div class="card" style="padding:2px 14px;gap:0">
+            <div class="li"><span class="sp t">Privacy &amp; my data</span></div>
+            <div class="li"><span class="sp t">Terms</span></div>
+            <div class="li"><span class="sp t" style="color:#B42318">Delete account</span></div>
+          </div>
+          <a class="btn gh" href="#" style="height:44px">Log out</a>
+          <span class="xs" style="text-align:center">Mtaani 1.0.0 · Lite</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2508,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

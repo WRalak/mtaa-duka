@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mtaani — Main user journeys</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}
+.jr{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap}
+.jh{width:260px;flex:none;padding-right:24px;display:flex;flex-direction:column;gap:6px}
+.sx{width:200px;flex:none;background:#fff;border:1.5px solid #E3DFD4;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.sx .r{font-size:11px;font-weight:800;letter-spacing:.06em;color:#0A6B4B}
+.sx b{font-size:15px;line-height:20px}
+.sx span{font-size:12px;line-height:16px;color:#5B6A63}
+.ar{width:44px;flex:none;display:flex;align-items:center;justify-content:center;color:#8A877D;font-size:22px;font-weight:700}
+.sx.cu{border-color:#BFE0CF}.sx.sh{border-color:#F5B700}.sx.ri{border-color:#12201A}.sx.ad{border-color:#06382A;background:#F1F8F4}.sx.sy{background:#EEEBE3;border-style:dashed}
+.sx.er{border-color:#B42318;background:#FDE8E6}.sx.er .r{color:#B42318}
+.br{display:flex;align-items:center;gap:0;margin-left:260px;margin-top:10px}
+</style>
+</helmet>
+<div class="board" style="width:2400px;min-height:1800px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A;gap:36px">
+  <div class="btw" style="align-items:flex-end"><div class="bh"><span class="k">Phase 7 · Connected journeys</span><h1>The seven journeys that make or break Mtaani</h1><p>Each box names the screen it lives on (C = customer, S = shop, R = rider, A/F = admin). Red rows are the failure paths each journey must handle.</p></div>
+    <div class="row wrap" style="gap:8px"><span class="bdg ok" style="height:28px">Customer</span><span class="bdg wn" style="height:28px">Shop</span><span class="bdg nu" style="height:28px;background:#12201A;color:#fff">Rider</span><span class="bdg nu" style="height:28px;background:#06382A;color:#fff">Admin</span><span class="bdg nu" style="height:28px">System</span></div></div>
+
+  <div class="col">
+    <div class="jr"><div class="jh"><span class="num">1</span><b style="font-size:18px">Customer places a multi-shop order</b><span class="s">Goal: list → shops in under 60 s</span></div>
+      <div class="sx cu"><span class="r">C6</span><b>Home</b><span>“What do you need today?”</span></div><div class="ar">→</div>
+      <div class="sx cu"><span class="r">C7</span><b>Type or tap list</b><span>Parsed into lines, units editable</span></div><div class="ar">→</div>
+      <div class="sx cu"><span class="r">C8 · C9</span><b>Category shortcuts</b><span>Optional; adds to same list</span></div><div class="ar">→</div>
+      <div class="sx cu"><span class="r">C10</span><b>Review &amp; send</b><span>Substitutes on, wait 10 min</span></div><div class="ar">→</div>
+      <div class="sx sy"><span class="r">SYSTEM</span><b>Fan-out to shops</b><span>By category, radius, open now</span></div><div class="ar">→</div>
+      <div class="sx sh"><span class="r">S6</span><b>Shops alerted</b><span>Sound + push + SMS</span></div>
+    </div>
+    <div class="br"><div class="sx er"><span class="r">FAIL</span><b>Area not served</b><span>C31: SMS when it opens · deliver elsewhere</span></div><div class="ar">·</div><div class="sx er"><span class="r">FAIL</span><b>Offline while typing</b><span>List saved on phone, sent on reconnect</span></div></div>
+  </div>
+
+  <div class="col">
+    <div class="jr"><div class="jh"><span class="num">2</span><b style="font-size:18px">Shop responds to a request</b><span class="s">Goal: quote in 3 taps</span></div>
+      <div class="sx sh"><span class="r">S6</span><b>New request</b><span>Countdown visible</span></div><div class="ar">→</div>
+      <div class="sx sh"><span class="r">S7</span><b>Read request</b><span>Customer’s words + lines</span></div><div class="ar">→</div>
+      <div class="sx sh"><span class="r">S8</span><b>Claim items</b><span>First shop wins · taken items locked</span></div><div class="ar">→</div>
+      <div class="sx sh"><span class="r">S9</span><b>Enter prices</b><span>Last price pre-filled · net shown</span></div><div class="ar">→</div>
+      <div class="sx sh"><span class="r">S10</span><b>Suggest swap</b><span>Only for “No” lines</span></div><div class="ar">→</div>
+      <div class="sx sh"><span class="r">S11 → S13</span><b>Paid → pack → hand over</b><span>Confirm, label bag, check code</span></div>
+    </div>
+    <div class="br"><div class="sx er"><span class="r">FAIL</span><b>Claim expires</b><span>Item offered to the next eligible shop</span></div><div class="ar">·</div><div class="sx er"><span class="r">FAIL</span><b>Sold out after payment</b><span>S11 “Something sold out” → customer refund/swap</span></div></div>
+  </div>
+
+  <div class="col">
+    <div class="jr"><div class="jh"><span class="num">3</span><b style="font-size:18px">Customer approves quotations</b><span class="s">PRD §4 first-claim model</span></div>
+      <div class="sx cu"><span class="r">C11</span><b>Replies arrive</b><span>Live count, can stop early</span></div><div class="ar">→</div>
+      <div class="sx sy"><span class="r">SYSTEM</span><b>First claim wins</b><span>One shop per item, no double claims</span></div><div class="ar">→</div>
+      <div class="sx cu"><span class="r">C12</span><b>By item</b><span>What’s covered, what isn’t</span></div><div class="ar">→</div>
+      <div class="sx cu"><span class="r">C13</span><b>Shop quotes</b><span>Remove any line</span></div><div class="ar">→</div>
+      <div class="sx cu"><span class="r">C14</span><b>Swap decision</b><span>Accept / decline each</span></div><div class="ar">→</div>
+      <div class="sx cu"><span class="r">C15</span><b>Approve, remove or cancel</b><span>All fees itemised</span></div>
+    </div>
+    <div class="br"><div class="sx er"><span class="r">FAIL</span><b>An item nobody has</b><span>Remove, or wait 5 more min</span></div><div class="ar">·</div><div class="sx er"><span class="r">FAIL</span><b>Quote expires (15 min)</b><span>Re-ask same shops in one tap</span></div></div>
+  </div>
+
+  <div class="col">
+    <div class="jr"><div class="jh"><span class="num">4</span><b style="font-size:18px">Customer pays with M-Pesa</b><span class="s">Goal: no confusion, no double charge</span></div>
+      <div class="sx cu"><span class="r">C16</span><b>Confirm address</b><span>Gate, landmark, call number</span></div><div class="ar">→</div>
+      <div class="sx cu"><span class="r">C17</span><b>M-Pesa checkout</b><span>Shows exact STK wording</span></div><div class="ar">→</div>
+      <div class="sx sy"><span class="r">SYSTEM</span><b>STK push</b><span>Daraja · idempotent per order</span></div><div class="ar">→</div>
+      <div class="sx cu"><span class="r">C18</span><b>Enter PIN</b><span>60 s · status polled</span></div><div class="ar">→</div>
+      <div class="sx cu"><span class="r">C19</span><b>Paid</b><span>Receipt + SMS · escrow</span></div><div class="ar">→</div>
+      <div class="sx sh"><span class="r">S11</span><b>Shops pack</b><span>Rider matched in parallel</span></div>
+    </div>
+    <div class="br"><div class="sx er"><span class="r">FAIL</span><b>Cancelled / low balance</b><span>Plain-words error, retry or other number</span></div><div class="ar">·</div><div class="sx er"><span class="r">FAIL</span><b>Amount doesn’t match</b><span>C33: not paid until resolved (PRD §5)</span></div></div>
+  </div>
+
+  <div class="col">
+    <div class="jr"><div class="jh"><span class="num">5</span><b style="font-size:18px">Rider collects from multiple shops</b><span class="s">Goal: nothing left behind</span></div>
+      <div class="sx ri"><span class="r">R5</span><b>Job offer</b><span>Pay, stops, distance · 30 s</span></div><div class="ar">→</div>
+      <div class="sx ri"><span class="r">R6 · R7</span><b>Accept &amp; route</b><span>Heavy/cold items last</span></div><div class="ar">→</div>
+      <div class="sx ri"><span class="r">R8 · R9</span><b>Navigate stop n</b><span>Turn-by-turn or Google Maps</span></div><div class="ar">→</div>
+      <div class="sx ri"><span class="r">R10</span><b>Verify at shop</b><span>Code ↔ S13, label, count</span></div><div class="ar">↻</div>
+      <div class="sx ri"><span class="r">R11</span><b>All collected</b><span>4 of 4 bags</span></div><div class="ar">→</div>
+      <div class="sx ri"><span class="r">R12 · R13</span><b>To customer</b><span>Live location shared</span></div>
+    </div>
+    <div class="br"><div class="sx er"><span class="r">FAIL</span><b>Item missing at shop</b><span>Report → customer gets refund/swap choice</span></div><div class="ar">·</div><div class="sx er"><span class="r">FAIL</span><b>Shop not ready</b><span>Wait timer; reorder stops if shorter</span></div></div>
+  </div>
+
+  <div class="col">
+    <div class="jr"><div class="jh"><span class="num">6</span><b style="font-size:18px">Customer confirms delivery</b><span class="s">Goal: proof both sides trust</span></div>
+      <div class="sx ri"><span class="r">R13</span><b>Arrived</b><span>Unlocks within 150 m</span></div><div class="ar">→</div>
+      <div class="sx cu"><span class="r">C23</span><b>Check items</b><span>Optional ticks</span></div><div class="ar">→</div>
+      <div class="sx cu"><span class="r">C22 · C23</span><b>Give 4-digit code</b><span>Only when satisfied</span></div><div class="ar">→</div>
+      <div class="sx ri"><span class="r">R14 · R15</span><b>Rider enters code</b><span>Proof of delivery</span></div><div class="ar">→</div>
+      <div class="sx sy"><span class="r">SYSTEM</span><b>Release escrow</b><span>Shops + rider pending → ready</span></div><div class="ar">→</div>
+      <div class="sx cu"><span class="r">C27</span><b>Rate</b><span>Rider and each shop</span></div>
+    </div>
+    <div class="br"><div class="sx er"><span class="r">FAIL</span><b>Something missing</b><span>C23 → C29 item refund with photo</span></div><div class="ar">·</div><div class="sx er"><span class="r">FAIL</span><b>Customer unreachable</b><span>R16 timed, logged; support decides</span></div></div>
+  </div>
+
+  <div class="col">
+    <div class="jr"><div class="jh"><span class="num">7</span><b style="font-size:18px">Admin investigates suspicious activity</b><span class="s">Goal: fair, evidenced decisions</span></div>
+      <div class="sx sy"><span class="r">SYSTEM</span><b>Rule fires</b><span>Score + reasons · auto-hold money</span></div><div class="ar">→</div>
+      <div class="sx ad"><span class="r">F1</span><b>Triage alert</b><span>Dismiss or open case</span></div><div class="ar">→</div>
+      <div class="sx ad"><span class="r">F3</span><b>Look at signals</b><span>Relationships, GPS, payments</span></div><div class="ar">→</div>
+      <div class="sx ad"><span class="r">F2</span><b>Evidence &amp; notes</b><span>Contact people, weigh context</span></div><div class="ar">→</div>
+      <div class="sx ad"><span class="r">F2</span><b>Decision + 2nd approver</b><span>Proportionate outcome</span></div><div class="ar">→</div>
+      <div class="sx ad"><span class="r">C37 · A6</span><b>Explain, appeal, audit</b><span>User can explain · logged</span></div>
+    </div>
+    <div class="br"><div class="sx er"><span class="r">FAIL</span><b>False positive</b><span>“No fraud — clear flags”; rule tuned</span></div><div class="ar">·</div><div class="sx er"><span class="r">FAIL</span><b>SLA breached</b><span>Held money released by default after 72 h</span></div></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2400,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
