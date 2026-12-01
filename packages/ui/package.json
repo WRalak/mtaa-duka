@@ -8,20 +8,26 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@mtaani/api-client": "workspace:*",
     "@mtaani/schemas": "workspace:*",
+    "@mtaani/supabase": "workspace:*",
     "@mtaani/tokens": "workspace:*",
     "@mtaani/types": "workspace:*",
     "@mtaani/utils": "workspace:*"
   },
   "peerDependencies": {
+    "expo-router": "*",
+    "expo-secure-store": "*",
+    "nativewind": "*",
     "react": "*",
     "react-native": "*",
-    "react-native-svg": "*",
-    "nativewind": "*"
+    "react-native-svg": "*"
   },
   "devDependencies": {
     "@mtaani/config": "workspace:*",
     "@types/react": "^19.0.0",
+    "expo-router": "~58.0.33",
+    "expo-secure-store": "~58.0.3",
     "nativewind": "4.2.7",
     "react": "19.3.0",
     "react-native": "0.88.1",

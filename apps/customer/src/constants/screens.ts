@@ -8,5 +8,9 @@ export const routeScreens = {
   "quotes/[requestId]/index": "C12–C16",
   "checkout/[orderId]/index": "C17–C22",
   "track/[orderId]/index": "C23–C28",
-  "(auth)": "C01–C06"
+  "(auth)": "C01–C04",
+  "location": "C05",
+  "estate": "CP-1 (pending design)",
+  "me/phone": "C42",
+  "me/phone-code": "C43"
 } as const;

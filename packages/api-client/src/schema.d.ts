@@ -135,6 +135,8 @@ export interface paths {
                                 /** @enum {string} */
                                 locale: "en" | "sw";
                                 phoneMasked: string | null;
+                                dataSaver?: boolean;
+                                smsUpdates?: boolean;
                             } | null;
                         };
                     };
@@ -202,6 +204,8 @@ export interface paths {
                                 /** @enum {string} */
                                 locale: "en" | "sw";
                                 phoneMasked: string | null;
+                                dataSaver?: boolean;
+                                smsUpdates?: boolean;
                             } | null;
                             refreshSession?: boolean;
                         };
@@ -769,6 +773,8 @@ export interface paths {
                                 /** @enum {string} */
                                 locale: "en" | "sw";
                                 phoneMasked: string | null;
+                                dataSaver?: boolean;
+                                smsUpdates?: boolean;
                             } | null;
                             refreshSession?: boolean;
                         };

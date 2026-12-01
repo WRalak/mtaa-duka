@@ -237,7 +237,7 @@ Each needs a design before the slice in brackets. "Blocked by" means a business 
 
 ## 1.6 Slice A design status
 
-All Slice A screens are now designed (canvas version 48) and **awaiting your approval**:
+All Slice A screens are designed (canvas version 48):
 
 | Screens | Covers | Rules still open (shown as `[N-xx]` placeholders on the frames) |
 |---|---|---|
@@ -250,7 +250,19 @@ All Slice A screens are now designed (canvas version 48) and **awaiting your app
 | A16-1024, A16-390 | Admin below 1440 px: icon rail, stacked detail, phone drawer and cards | — |
 | CP-13, CP-14 | Data export/delete; Terms & Privacy | Blocked on B-14, L-2 and legal text (A-8); their features stay off |
 
-Slice A implementation starts once these are approved and N-16…N-19 are answered (or the screens ship with the placeholder features switched off).
+**Implementation (2026-12-01):** built on the owner's instruction to proceed, with N-16…N-19 adopted as pilot assumptions (register §0.2).
+
+| Screens | Built | Notes |
+|---|---|---|
+| C01–C04 | `apps/customer/app/(auth)`, shared `packages/ui/src/auth` | Splash while the keystore session loads; Supabase phone code; 60 s resend; 3 wrong codes → 10 min wait |
+| C05 | `apps/customer/app/location.tsx` | Foreground permission only; map and shop count arrive with slice C; "Type my estate" opens CP-1 placeholder |
+| C38 | `apps/customer/app/(tabs)/me` | Data saver and SMS updates saved via API; other rows marked "Soon" until their slices |
+| C42–C43 | `me/phone.tsx`, `me/phone-code.tsx` | API check → Supabase `phone_change` code → API complete (old-number SMS, audit) |
+| R01, R23–R24 | `apps/rider/app/(auth)` | R02 documents follow in slice B |
+| S01 + phone/code | `apps/shop/app/(auth)` | S02–S03 registration follows in slice B |
+| A01, A16, A18, A22–A26 | `apps/admin` | Email + password + TOTP (AAL2) |
+
+Not built (blocked): CP-13/CP-14 (B-14, L-2, A-8).
 
 ## 1.7 States
 

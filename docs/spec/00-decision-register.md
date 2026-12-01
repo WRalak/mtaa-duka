@@ -55,6 +55,17 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 | Pilot area | Kileleshwa | Assumed in designs — **not decided** (B-1) | not seeded |
 | Rider pay | KSh 190 sample | Design placeholder — **not decided** (B-7) | not seeded |
 
+**Slice A rules adopted as pilot assumptions (2026-12-01, owner instruction "just build the apps"; recommendations from `10-open-decisions.md` §10.7, to confirm after the pilot):**
+
+| Item | Pilot rule | Where enforced |
+|---|---|---|
+| N-16 Customer phone change | Blocked while an order is in progress (`ACTIVE_ORDERS`); the old number is **notified** by SMS (no confirmation step); saved M-Pesa numbers don't change | API `/v1/me/phone-change/*`; C42–C43 copy |
+| N-17 Staff invites | Link valid 24 h (Supabase has one email-code expiry for invites and resets; 72 h not possible without a custom flow); granting Super admin or Finance manager needs a second approver | `supabase/config.toml`; `staff.role_change` approval |
+| N-18 Staff passwords | 12 characters minimum with letters and digits; reset link 24 h (same Supabase limit); other sessions signed out after a reset | `config.toml`; A25 |
+| N-19 Authenticator reset | Maker-checker (`staff.mfa_reset`) | API + A16 |
+
+**Copy held back in the built screens** (the approved frames state rules that are still open): C05 omits "within 3 km" (B-1, DI-4); R01 omits "paid daily" (B-7); S01 omits "Daily" from payouts (B-8); C02 and C38 omit the Kiswahili switch until the Kiswahili copy is supplied; C04/R24 omit "Call me with the code instead" (no voice-code provider connected); Terms/Privacy links open only once `EXPO_PUBLIC_TERMS_URL` / `EXPO_PUBLIC_PRIVACY_URL` are set (B-18).
+
 ## 0.3 Needs legal or Safaricom confirmation
 
 | ID | Question | Owner | Blocks |

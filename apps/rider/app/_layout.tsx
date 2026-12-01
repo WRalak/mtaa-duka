@@ -1,17 +1,15 @@
 import '../global.css';
-import { colors, fontManifest } from '@mtaani/tokens';
-import { AppVariantProvider } from '@mtaani/ui';
+import { fontManifest } from '@mtaani/tokens';
+import { AppVariantProvider, AuthProvider, AuthStack } from '@mtaani/ui';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { queryClient } from '../src/lib/query-client';
 
 /**
- * Providers: query cache, theme (app variant), fonts. The auth provider (Supabase session, phone OTP)
- * is added in slice A. Satoshi loads from the central manifest once the owner supplies the files (D-21);
- * until then the system font is the development fallback.
+ * Providers: query cache, theme (app variant), fonts, auth (Supabase session in the device keystore, phone + SMS code).
+ * Satoshi loads from the central manifest once the owner supplies the files (D-21); until then the system font is used.
  */
 export default function RootLayout() {
   const [loaded] = useFonts(fontManifest);
@@ -21,7 +19,18 @@ export default function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <AppVariantProvider value="rider">
           <StatusBar style="dark" />
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
+          <SafeAreaView style={{ flex: 1 }} edges={['top']}>
+            <AuthProvider
+              app="rider"
+              config={{
+                supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL,
+                supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
+                apiUrl: process.env.EXPO_PUBLIC_API_URL,
+              }}
+            >
+              <AuthStack tagline="Ride with Mtaani." signedInRoutes={['(tabs)', 'job/[id]/index', 'support/index']} />
+            </AuthProvider>
+          </SafeAreaView>
         </AppVariantProvider>
       </QueryClientProvider>
     </SafeAreaProvider>

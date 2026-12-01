@@ -13,3 +13,4 @@ export function createSupabaseClient(url: string, anonKey: string, storage?: { g
     auth: { persistSession: Boolean(storage), autoRefreshToken: true, detectSessionInUrl: false, ...(storage ? { storage } : {}) },
   });
 }
+export type { Session } from '@supabase/supabase-js';

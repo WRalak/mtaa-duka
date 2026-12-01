@@ -25,5 +25,5 @@ export function createMtaaniClient({ baseUrl, getAccessToken }: ClientOptions) {
 
 /** New idempotency key for a money, claim or payout action. Generate once per user intent and reuse on retry. */
 export function newIdempotencyKey(): string {
-  return globalThis.crypto.randomUUID();
+  return (globalThis as unknown as { crypto: { randomUUID(): string } }).crypto.randomUUID();
 }

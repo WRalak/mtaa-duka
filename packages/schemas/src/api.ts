@@ -18,6 +18,8 @@ export const MeResponse = z.object({
       fullName: z.string().nullable(),
       locale: z.enum(['en', 'sw']),
       phoneMasked: z.string().nullable(),
+      dataSaver: z.boolean().optional(),
+      smsUpdates: z.boolean().optional(),
     })
     .nullable(),
 });
