@@ -2433,6 +2433,137 @@
         }
       }
     },
+    "/v1/staff/me/invitation": {
+      "get": {
+        "tags": [
+          "staff · self"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fullName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "email": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "super_admin",
+                        "ops_manager",
+                        "finance_manager",
+                        "fraud_investigator",
+                        "customer_support",
+                        "verification"
+                      ]
+                    },
+                    "region": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "invitedBy": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "fullName",
+                    "email",
+                    "role",
+                    "region",
+                    "invitedBy"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/staff/me/activate": {
       "post": {
         "tags": [

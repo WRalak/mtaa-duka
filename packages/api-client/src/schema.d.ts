@@ -982,6 +982,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/staff/me/invitation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            fullName: string | null;
+                            email: string | null;
+                            /** @enum {string} */
+                            role: "super_admin" | "ops_manager" | "finance_manager" | "fraud_investigator" | "customer_support" | "verification";
+                            region: string | null;
+                            invitedBy: string | null;
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/staff/me/activate": {
         parameters: {
             query?: never;

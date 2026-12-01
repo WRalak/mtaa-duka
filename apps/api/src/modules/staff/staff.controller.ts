@@ -22,9 +22,10 @@ export function staffController(deps: AppDeps) {
     res.status(202).json({ status: 'approval_required', approval });
   };
   // Self-service
+  const invitation: RequestHandler = async (req, res) => { res.json(await svc.myInvitation(deps, req.auth!)); };
   const activate: RequestHandler = async (req, res) => { res.json(await svc.activateSelf(deps, req.auth!, req.id)); };
   const security: RequestHandler = async (req, res) => { res.json(await svc.security(deps, req.auth!)); };
   const endSession: RequestHandler = async (req, res) => { res.json(await svc.endSession(deps, req.auth!, String(req.params.id), req.id)); };
   const signOutOthers: RequestHandler = async (req, res) => { res.json(await svc.endSession(deps, req.auth!, 'others', req.id)); };
-  return { list, invites, invite, revoke, mfaReset, activate, security, endSession, signOutOthers };
+  return { list, invites, invite, revoke, mfaReset, invitation, activate, security, endSession, signOutOthers };
 }

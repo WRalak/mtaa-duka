@@ -67,6 +67,15 @@ export async function activateSelf(deps: AppDeps, auth: AuthContext, requestId: 
   return { refreshSession: true };
 }
 
+/** A23: what the invited person was invited as (they can't read staff tables themselves). */
+export async function myInvitation(deps: AppDeps, auth: AuthContext) {
+  const s = await repo.findStaff(deps.db, auth.userId);
+  if (!s || s.status !== 'invited') throw new AppError('NOT_INVITED');
+  const by = s ? await deps.db.query<{ full_name: string | null }>(
+    'select m.full_name from public.staff_members m join public.staff_members me on me.invited_by = m.user_id where me.user_id = $1', [auth.userId]) : null;
+  return { fullName: s.fullName, email: s.email, role: s.role, region: s.region, invitedBy: by?.rows[0]?.full_name ?? null };
+}
+
 /** N-19 (pilot assumption): an authenticator reset needs a second Super admin. */
 export async function requestMfaReset(deps: AppDeps, actor: AuthContext, userId: string, reason: string, requestId: string) {
   const s = await repo.findStaff(deps.db, userId);

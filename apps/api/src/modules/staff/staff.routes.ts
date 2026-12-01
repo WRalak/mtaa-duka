@@ -21,6 +21,7 @@ export function staffAdminRoutes(deps: AppDeps): Router {
 export function staffSelfRoutes(deps: AppDeps): Router {
   const c = staffController(deps);
   const r = Router();
+  r.get('/invitation', c.invitation);
   r.post('/activate', c.activate); // invited staff have no staff role yet; the service requires AAL2 + invitation
   r.get('/security', requireStaff(), c.security);
   r.post('/sessions/sign-out-others', requireStaff(), c.signOutOthers);

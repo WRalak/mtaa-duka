@@ -5,6 +5,9 @@ project_id = "mtaani"
 major_version = 16
 
 [auth]
+# Admin app origin: used by the staff email templates.
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000"]
 enable_signup = true
 # N-18 (pilot assumption): staff passwords at least 12 characters with letters and digits.
 minimum_password_length = 12
@@ -44,3 +47,12 @@ uri = "pg-functions://postgres/public/custom_access_token_hook"
 enabled = true
 uri = "http://host.docker.internal:54321/functions/v1/send-sms"
 secrets = "env(SEND_SMS_HOOK_SECRET)"
+
+# Staff emails link to the admin app's /auth/confirm route (apps/admin/app/(auth)/auth/confirm/route.ts).
+[auth.email.template.invite]
+subject = "You’ve been invited to Mtaani Ops"
+content_path = "./supabase/templates/invite.html"
+
+[auth.email.template.recovery]
+subject = "Reset your Mtaani Ops password"
+content_path = "./supabase/templates/recovery.html"

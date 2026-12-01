@@ -126,6 +126,8 @@ describe('staff invites (A22) and activation (A23–A24)', () => {
     expect(ctx.authAdmin.invited).toEqual(['grace.w@mtaani.co.ke']);
     const userId = res.body.staff.userId;
 
+    const inv = await request(ctx.app).get('/v1/staff/me/invitation').set(bearer(await token({ sub: userId, roles: [] })));
+    expect(inv.body).toMatchObject({ role: 'customer_support', region: 'Kileleshwa', email: 'grace.w@mtaani.co.ke' });
     // Not yet MFA-verified → refused.
     const aal1 = await token({ sub: userId, roles: [], aal: 'aal1' });
     expect((await request(ctx.app).post('/v1/staff/me/activate').set(bearer(aal1))).body.error.code).toBe('MFA_REQUIRED');

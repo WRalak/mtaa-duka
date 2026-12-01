@@ -1,0 +1,5 @@
+<h2>You’ve been invited to Mtaani Ops</h2>
+<p>Hello {{ .Data.full_name }},</p>
+<p>A Mtaani Super admin invited you to the Mtaani Ops staff website. Open the link below to create your password and set up your authenticator app.</p>
+<p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite">Accept the invitation</a></p>
+<p>The link works once and expires after 24 hours. If you weren’t expecting this, ignore this email.</p>

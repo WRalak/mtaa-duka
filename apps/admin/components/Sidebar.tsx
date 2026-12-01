@@ -1,5 +1,5 @@
 import { Logo } from './Logo';
-import { opsNav } from './nav';
+import { opsNav, type NavGroup } from './nav';
 
 /**
  * Mtaani Ops sidebar (`.side` / `.sl` in design/mtaani.css). Counts are not shown until their APIs exist:
@@ -7,9 +7,11 @@ import { opsNav } from './nav';
  */
 export function Sidebar({
   activeHref,
+  groups = opsNav,
   LinkComponent = 'a',
 }: {
   activeHref: string;
+  groups?: NavGroup[];
   LinkComponent?: React.ElementType;
 }) {
   return (
@@ -23,13 +25,13 @@ export function Sidebar({
           mtaani <span className="font-medium text-[#8FB3A2]">ops</span>
         </b>
       </div>
-      {opsNav.map((g) => (
+      {groups.map((g) => (
         <div key={g.group} className="flex flex-col gap-1">
           <div className="px-2.5 pb-1.5 pt-3.5 text-[11px] font-bold uppercase tracking-[.1em] text-[#8FB3A2]">
             {g.group}
           </div>
           {g.items.map((it) => {
-            const on = it.href === activeHref;
+            const on = it.href === '/' ? activeHref === '/' : activeHref === it.href || activeHref.startsWith(`${it.href}/`);
             return (
               <LinkComponent
                 key={it.label}
