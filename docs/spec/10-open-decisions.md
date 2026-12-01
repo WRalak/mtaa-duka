@@ -72,6 +72,16 @@ See the decision register §0.3 for the full L-* and S-* list. **L-1 is launch-b
 ## 10.6 New questions from Phase 0
 | ID | Question | Recommendation |
 |---|---|---|
-| N-13 | Keep NativeWind for the mobile apps? Phase 0 components use StyleSheet + tokens | Decide before Slice C; StyleSheet is working and simpler |
 | N-14 | Confirm interpretations I-1…I-3 in the register §0.5 (payout change and amount mismatch are not holds) | Confirm |
 | N-15 | Two finance-authorised people are needed for float top-ups (separate approver); is a Super admin an acceptable fallback approver? | No — keep two finance people (A-7) |
+
+## 10.7 Rules raised by the Slice A designs
+| ID | Question | Screens | Recommendation |
+|---|---|---|---|
+| N-16 | Changing a customer's phone number: allowed while an order is in progress? Must the old number confirm, or only be notified by SMS? Do saved M-Pesa numbers change? | C42–C43 | Block during active orders; SMS notice to old number; M-Pesa numbers unchanged |
+| N-17 | Staff invites: link expiry; does granting a staff role need a second approver? | A22–A23 | 72 h expiry; yes for Super admin and Finance roles |
+| N-18 | Staff passwords: minimum length; reset-link expiry; sign out other sessions on reset | A23, A25 | 12 characters + leaked-password check; 30 min links; yes |
+| N-19 | Authenticator reset by a Super admin: needs a second approver? | A24, A26 | Yes (maker-checker) |
+| N-20 | Which admin pages each staff role can see (beyond Staff/Roles = Super admin) | all admin | Derive from the A15 matrix once confirmed (B-11) |
+
+N-13 (NativeWind) is closed: adopted with the repository structure (ADR 0001).

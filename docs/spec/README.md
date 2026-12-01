@@ -5,7 +5,7 @@ Status 2026-12-01: **Phase 0 built.** Feature slices start after their screens a
 | # | Document | What it holds |
 |---|---|---|
 | 00 | [Decision register](00-decision-register.md) | **Approved decisions** (D-1…D-21), **pilot assumptions**, **legal/Safaricom confirmations**, **items awaiting the owner**, interpretations to confirm, design changes |
-| 01 | [Screen register](01-screen-register.md) | Master inventory: 110 designed + 47 pending screens with design and implementation status, dependencies, next-slice design list |
+| 01 | [Screen register](01-screen-register.md) | Master inventory: 119 designed + 43 pending screens with design and implementation status, dependencies, next-slice design list |
 | 02 | [User journeys](02-user-journeys.md) | J1–J15: ordering, quoting, paying, collecting, delivering, refunds, verification, approvals, holds, settlement, float, fraud |
 | 03 | [Database requirements](03-database-requirements.md) | Tables, constraints, state machine, ledger chart and posting rules, holds, float, audit, RLS |
 | 04 | [API requirements](04-api-requirements.md) | Endpoints and roles, webhooks, events, realtime, jobs, risk rules |
@@ -20,3 +20,4 @@ Sources: `docs/Mtaani_Non_Technical_PRD.pdf`; designs in `design/` (mirrored fro
 | 11 | [Technical architecture](11-technical-architecture.md) | Components as built, security controls, environments, fonts, CI gates |
 
 Ops runbooks: [`docs/ops/`](../ops/region-benchmark.md).
+Architecture decisions: [`docs/adr/`](../adr/0001-repository-structure.md).

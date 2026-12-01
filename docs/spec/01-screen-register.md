@@ -2,10 +2,10 @@
 
 The single list of screen identifiers (D-1). Use these IDs in tickets, commits, tests and design comments.
 
-- **Canonical IDs:** `C01–C41` customer, `S01–S26` shop, `R01–R22` rider, `A01–A21` admin = **110 designed screens**.
-- **Source:** `design/screens/F-<ID>.dc.html`, mirrored on the design canvas (claude.ai/artifact/Wi2M2iFURrrTYbFd9Hoytb, page "0 · Clickable flow", version 44).
+- **Canonical IDs:** `C01–C43` customer, `S01–S26` shop, `R01–R24` rider, `A01–A26` admin = **119 designed screens**, plus layout specs `A16-1024` and `A16-390` (AP-11).
+- **Source:** `design/screens/F-<ID>.dc.html`, mirrored on the design canvas (claude.ai/artifact/Wi2M2iFURrrTYbFd9Hoytb, page "0 · Clickable flow", version 48).
 - **Older numbering** on the boards (N1, J1, Z1, C7-PRD, S4-PRD, A*/F* boards) is historical. Where a board gives a number, it is listed below as "older reference"; it must not be used in new work.
-- **New IDs:** new screens take the next free number in their app (next: C42, S27, R23, A22). An ID is never reused, even if a screen is deleted.
+- **New IDs:** new screens take the next free number in their app (next: C44, S27, R25, A27). An ID is never reused, even if a screen is deleted.
 - **Pending screens** (§1.5) have placeholder IDs (`CP-`, `SP-`, `RP-`, `AP-`). They get a real ID when they are designed.
 
 ### Status legend
@@ -18,7 +18,7 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 
 ## 1.1–1.4 Designed screens
 
-### Customer app — Mtaani (41)
+### Customer app — Mtaani (43)
 
 | ID | Screen | Frame file | Design status | Older reference | Implementation |
 |---|---|---|---|---|---|
@@ -63,6 +63,8 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 | C39 | Customer · Loading on slow data | `design/screens/F-C39.dc.html` | Designed | X1 states | Not started |
 | C40 | Customer · No shop replied | `design/screens/F-C40.dc.html` | Designed | X1 states | Not started |
 | C41 | Customer · Offline | `design/screens/F-C41.dc.html` | Designed | X1 states | Not started |
+| C42 | Change phone number | `design/screens/F-C42.dc.html` | Awaiting approval (slice A) · was CP-16 | — | Not started |
+| C43 | Confirm new number | `design/screens/F-C43.dc.html` | Awaiting approval (slice A) · was CP-16 | — | Not started |
 
 ### Shop app — Mtaani Duka (26)
 
@@ -95,7 +97,7 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 | S25 | Shop · Online, no requests yet | `design/screens/F-S25.dc.html` | Designed | X1 states | Not started |
 | S26 | Shop · Lost connection while pricing | `design/screens/F-S26.dc.html` | Designed | X1 states | Not started |
 
-### Rider app — Mtaani Rider (22)
+### Rider app — Mtaani Rider (24)
 
 | ID | Screen | Frame file | Design status | Older reference | Implementation |
 |---|---|---|---|---|---|
@@ -121,8 +123,10 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 | R20 | Support & incident reporting | `design/screens/F-R20.dc.html` | Designed | — | Not started |
 | R21 | Rider · No jobs nearby | `design/screens/F-R21.dc.html` | Designed | X1 states | Not started |
 | R22 | Rider · Location is off | `design/screens/F-R22.dc.html` | Designed | X1 states | Not started |
+| R23 | Rider phone sign-in | `design/screens/F-R23.dc.html` | Awaiting approval (slice A) · was RP-1 | — | Not started |
+| R24 | Rider code verification | `design/screens/F-R24.dc.html` | Awaiting approval (slice A) · was RP-1 | — | Not started |
 
-### Admin web — Mtaani Ops (21)
+### Admin web — Mtaani Ops (26)
 
 | ID | Screen | Frame file | Design status | Older reference | Implementation |
 |---|---|---|---|---|---|
@@ -147,6 +151,11 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 | A19 | Rider verification | `design/screens/F-A19.dc.html` | New · AG-4 | — | Navigation shell only |
 | A20 | B2C float & reconciliation | `design/screens/F-A20.dc.html` | New · D-10 float | — | Navigation shell only |
 | A21 | Funds on hold | `design/screens/F-A21.dc.html` | New · D-5 holds | — | Navigation shell only |
+| A22 | Invite staff | `design/screens/F-A22.dc.html` | Awaiting approval (slice A) · was AP-3 | — | Navigation shell only |
+| A23 | Accept invite | `design/screens/F-A23.dc.html` | Awaiting approval (slice A) · was AP-3 | — | Navigation shell only |
+| A24 | Set up authenticator | `design/screens/F-A24.dc.html` | Awaiting approval (slice A) · was AP-3 | — | Navigation shell only |
+| A25 | Reset password | `design/screens/F-A25.dc.html` | Awaiting approval (slice A) · was AP-3 | — | Navigation shell only |
+| A26 | My security | `design/screens/F-A26.dc.html` | Awaiting approval (slice A) · was AP-3 | — | Navigation shell only |
 
 ### Admin screens added for the approved decisions
 
@@ -181,7 +190,7 @@ Each needs a design before the slice in brackets. "Blocked by" means a business 
 | CP-13 | Data export and delete account | B-14 | A/F | Not designed | Not started |
 | CP-14 | Terms and Privacy Policy screens | B-18 | A | Not designed | Not started |
 | CP-15 | Receipt PDF layout | L-4 | D | Not designed | Not started |
-| CP-16 | Change my phone number | — | A | Not designed | Not started |
+| CP-16 | Change my phone number | — | A | Designed as C42–C43 (awaiting approval) | — |
 
 ### Shop
 | ID | Screen | Blocked by | Slice | Design status | Implementation |
@@ -199,7 +208,7 @@ Each needs a design before the slice in brackets. "Blocked by" means a business 
 ### Rider
 | ID | Screen | Blocked by | Slice | Design status | Implementation |
 |---|---|---|---|---|---|
-| RP-1 | Phone sign-in in rider styling | — | A | Not designed | Not started |
+| RP-1 | Phone sign-in in rider styling | — | A | Designed as R23–R24 (awaiting approval) | — |
 | RP-2 | Application pending / rejected | — | B | Not designed | Not started |
 | RP-3 | Job offer expired or taken | — | E | Not designed | Not started |
 | RP-4 | Item missing at shop (R10) | — | E | Not designed | Not started |
@@ -216,7 +225,7 @@ Each needs a design before the slice in brackets. "Blocked by" means a business 
 |---|---|---|---|---|---|
 | AP-1 | Shops list (sidebar "Shops" opens a shop detail today) | — | B | Not designed | Not started |
 | AP-2 | Platform settings: draft → approval → publish history | — | C | Not designed | Not started |
-| AP-3 | Staff invite, TOTP enrolment, password reset, sessions | — | A | Not designed | Not started |
+| AP-3 | Staff invite, TOTP enrolment, password reset, sessions | N-17, N-18, N-19 | A | Designed as A22–A26 (awaiting approval) | — |
 | AP-4 | Risk rules & thresholds editor | N-1 | H | Not designed | Not started |
 | AP-5 | Explanations review (C37 replies) and appeal decision | N-9 | H | Not designed | Not started |
 | AP-6 | Settlement batch and payout detail; ledger adjustment form | — | G | Not designed | Not started |
@@ -224,22 +233,24 @@ Each needs a design before the slice in brackets. "Blocked by" means a business 
 | AP-8 | Coverage map editing states (A13 is static) | — | C | Not designed | Not started |
 | AP-9 | Data-subject requests (export/deletion) | B-14 | F | Not designed | Not started |
 | AP-10 | Notification and SMS templates | — | C | Not designed | Not started |
-| AP-11 | Admin layouts below 1440 px | — | A | Not designed | Not started |
+| AP-11 | Admin layouts below 1440 px | — | A | Designed as layout specs A16-1024, A16-390 (awaiting approval) | — |
 
-## 1.6 Design preparation for the next slice (Slice A — auth & profiles)
+## 1.6 Slice A design status
 
-| Screen | Design status | Dependency |
+All Slice A screens are now designed (canvas version 48) and **awaiting your approval**:
+
+| Screens | Covers | Rules still open (shown as `[N-xx]` placeholders on the frames) |
 |---|---|---|
-| C01–C05, C38 (auth parts), S01, R01, A01 | Designed | — |
-| A15 (staff list/invite parts), A16, A18 | Designed | — |
-| **RP-1** Rider phone sign-in (rider styling) | Not designed | — |
-| **AP-3** Staff invite, TOTP enrolment, password reset, sessions | Not designed | — |
-| **AP-11** Admin layouts below 1440 px | Not designed | — |
-| **CP-16** Change my phone number | Not designed | — |
-| **CP-14** Terms and Privacy screens | Not designed | B-18 / A-8 (legal text) |
-| **CP-13** Data export and delete account | Not designed | B-14, L-2 |
+| R23–R24 | Rider phone sign-in and code | — |
+| C42–C43 | Change phone number | **N-16** orders in progress, old-number confirmation/notice, M-Pesa numbers |
+| A22 | Invite staff (role, region, permissions preview, pending invites) | **N-17** invite expiry; second approver for granting a role |
+| A23–A24 | Accept invite, create password, set up authenticator | **N-17**, **N-18** password minimum length; **N-19** second approver for authenticator resets |
+| A25 | Reset password | **N-18** reset-link expiry; sign out other sessions on reset |
+| A26 | My security (sessions, sign-in history, password, authenticator) | — |
+| A16-1024, A16-390 | Admin below 1440 px: icon rail, stacked detail, phone drawer and cards | — |
+| CP-13, CP-14 | Data export/delete; Terms & Privacy | Blocked on B-14, L-2 and legal text (A-8); their features stay off |
 
-Slice A can start once RP-1, AP-3, AP-11 and CP-16 are designed and approved; CP-13 and CP-14 follow when their legal inputs arrive (their features stay off until then).
+Slice A implementation starts once these are approved and N-16…N-19 are answered (or the screens ship with the placeholder features switched off).
 
 ## 1.7 States
 

@@ -8,7 +8,7 @@ Status: **Phase 0 built (2026-12-01).** Feature slices start one at a time, each
 |---|---|---|
 | Outstanding decisions documented | Done (`00-decision-register.md`, `10-open-decisions.md`) | — |
 | Phase 0 go-ahead | **Given** and Phase 0 built | — |
-| Slice designs approved (D-19) | Slice A list in `01-screen-register.md` §1.6 | each slice |
+| Slice designs approved (D-19) | **Slice A designs ready for approval** (R23–R24, C42–C43, A22–A26, AP-11); open rules N-16…N-19 | each slice |
 | Satoshi files (A-1…A-3) | Waiting; development fallback in use (D-21) | typography sign-off only |
 | Region benchmark (D-20) + data-protection review (D-13) | Tool and runbook ready; needs Supabase access and a tester in Kenya (A-6) | production Supabase project; real personal data |
 | **Escrow/licensing legal assessment (L-1) + Safaricom arrangements (S-1…S-5)** | Open — **launch-blocking** | production payments, payouts and refunds (sandbox only until then) |
@@ -29,7 +29,9 @@ Status: **Phase 0 built (2026-12-01).** Feature slices start one at a time, each
 | Typed API client | `packages/api-client` | generated; CI drift check |
 | Region benchmark | `tools/region-benchmark`, `docs/ops/region-benchmark.md` | 2 tests; to be run from Kenya |
 
-**Not in Phase 0 (moved to Slice A):** Supabase Auth hooks (custom claims, Africa's Talking SMS), staff sign-in/TOTP UI, profile endpoints beyond `/v1/me`. **Deviation noted:** `packages/types` was folded into `packages/schemas` (types are inferred from the Zod schemas, avoiding two sources). NativeWind is not used yet; RN components use StyleSheet + tokens — confirm before Slice C whether NativeWind is still wanted.
+**Restructured** to the owner's layout after delivery (ADR 0001): rules moved from `packages/domain` into API modules, `packages/db` into `apps/api/src/lib` + modules, `ui-web` into `apps/admin/components`; NativeWind adopted. 150 tests pass after the move.
+
+**Not in Phase 0 (moved to Slice A):** Supabase Auth hooks (custom claims, Africa's Talking SMS), staff sign-in/TOTP UI, profile endpoints beyond `/v1/me`. **Deviation noted:** `packages/types` was folded into `packages/schemas` (types are inferred from the Zod schemas, avoiding two sources). NativeWind is now used (N-13 closed).
 
 ## 8.0.1 Changes from the first plan
 - Flat 8% commission with per-shop half-up rounding (D-2, D-3) in `packages/domain/money` and the escrow-release posting rule.

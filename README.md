@@ -10,25 +10,24 @@ rider app (**Mtaani Rider**), admin web (**Mtaani Ops**), the API and background
 
 ## Layout
 
+Owner-supplied structure; deviations and reasons in [`docs/adr/0001-repository-structure.md`](docs/adr/0001-repository-structure.md).
+
 | Path | What |
 |---|---|
-| `apps/customer`, `apps/shop`, `apps/rider` | Expo + React Native + Expo Router (`ke.mtaani.customer`, `ke.mtaani.duka`, `ke.mtaani.rider`) |
-| `apps/admin` | Next.js App Router + Tailwind v4 (Mtaani Ops) |
-| `apps/api` | Express 5 API — the only writer of business state |
-| `apps/worker` | BullMQ workers (Phase 0: approval escalation only; no job ever moves money) |
-| `packages/tokens` | Colours, type, spacing, radii, central font config (Satoshi; files awaited) |
-| `packages/schemas` | Zod schemas shared by API and clients |
-| `packages/domain` | Pure business rules: money/commission, order state machine, maker-checker, hold policy, float thresholds, payments flag |
-| `packages/db` | Postgres access, repositories, test helpers |
-| `packages/ui`, `packages/ui-web` | React Native and web components built from the tokens |
-| `packages/api-client` | Typed client generated from `openapi/openapi.json` |
-| `supabase/` | Migrations (Supabase CLI), config, test shim |
+| `apps/customer`, `apps/shop`, `apps/rider` | Expo + Expo Router + NativeWind (`ke.mtaani.customer`, `ke.mtaani.duka`, `ke.mtaani.rider`) |
+| `apps/admin` | Next.js App Router + Tailwind (Mtaani Ops) |
+| `apps/api` | Express — the only writer of business state; `modules/<domain>/` = routes · controller · service · repository |
+| `apps/worker` | BullMQ jobs (Phase 0: approval escalation only; no job ever moves money) |
+| `packages/tokens` · `ui` · `types` · `schemas` · `utils` · `supabase` · `api-client` · `config` | Design tokens + presets · RN components · enums · Zod · money/phone/dates · typed DB client · generated API client · lint/tsconfig/prettier |
+| `supabase/` | Migrations, readable policies/functions, dev seed |
+| `infra/` | docker-compose, env templates, scripts |
+| `design/`, `docs/` | Designs (source of truth for appearance); PRD, spec, ADRs, runbooks |
 
 ## Develop
 
 ```bash
 pnpm install
-pnpm db:test:start          # local Postgres 16 + Redis (prints TEST_DATABASE_URL / TEST_REDIS_URL)
+pnpm db:test:start          # local Postgres 16 + Redis (or: docker compose -f infra/docker-compose.yml up -d)
 export TEST_DATABASE_URL=postgres://postgres@localhost:54329/mtaani_test TEST_REDIS_URL=redis://localhost:63799
 pnpm lint && pnpm typecheck && pnpm test
 pnpm openapi                # regenerate the contract and typed client after API changes
