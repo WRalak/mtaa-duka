@@ -7,8 +7,20 @@ export function healthRouter(db: Db, redis?: Redis): Router {
   r.get('/live', (_req, res) => res.json({ status: 'ok', checks: {} }));
   r.get('/ready', async (_req, res) => {
     const checks: Record<string, 'ok' | 'fail'> = {};
-    try { await db.query('select 1'); checks.database = 'ok'; } catch { checks.database = 'fail'; }
-    if (redis) { try { await redis.ping(); checks.redis = 'ok'; } catch { checks.redis = 'fail'; } }
+    try {
+      await db.query('select 1');
+      checks.database = 'ok';
+    } catch {
+      checks.database = 'fail';
+    }
+    if (redis) {
+      try {
+        await redis.ping();
+        checks.redis = 'ok';
+      } catch {
+        checks.redis = 'fail';
+      }
+    }
     const ok = Object.values(checks).every((v) => v === 'ok');
     res.status(ok ? 200 : 503).json({ status: ok ? 'ok' : 'degraded', checks });
   });

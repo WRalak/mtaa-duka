@@ -8,137 +8,145 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 - **New IDs:** new screens take the next free number in their app (next: C42, S27, R23, A22). An ID is never reused, even if a screen is deleted.
 - **Pending screens** (§1.5) have placeholder IDs (`CP-`, `SP-`, `RP-`, `AP-`). They get a real ID when they are designed.
 
+### Status legend
+| Column | Values |
+|---|---|
+| Design status | *Designed* · *Designed · updated for D-x* · *New* · *Not designed* · *In design* · *Awaiting approval* |
+| Implementation | *Not started* · *Navigation shell only* (route exists and shows "not built yet"; no feature UI) · *In progress* · *Built* · *Built & accepted* |
+
+**Rule (D-19):** a slice starts only when every screen it needs is *Designed* and approved. No feature ships with an improvised screen.
+
 ## 1.1–1.4 Designed screens
 
 ### Customer app — Mtaani (41)
 
-| ID | Screen | Frame file | Status | Older reference |
-|---|---|---|---|---|
-| C01 | Splash | `design/screens/F-C01.dc.html` | Designed | — |
-| C02 | Onboarding | `design/screens/F-C02.dc.html` | Designed | — |
-| C03 | Phone number | `design/screens/F-C03.dc.html` | Designed | — |
-| C04 | OTP verification | `design/screens/F-C04.dc.html` | Designed | — |
-| C05 | Location permission | `design/screens/F-C05.dc.html` | Designed | — |
-| C06 | Area not served yet | `design/screens/F-C06.dc.html` | Designed | Board C7-PRD #31 |
-| C07 | Home | `design/screens/F-C07.dc.html` | Designed | — |
-| C08 | Search & shopping request | `design/screens/F-C08.dc.html` | Designed | — |
-| C09 | Shopping categories | `design/screens/F-C09.dc.html` | Designed | — |
-| C10 | Common shopping items | `design/screens/F-C10.dc.html` | Designed | — |
-| C11 | Request summary | `design/screens/F-C11.dc.html` | Designed | — |
-| C12 | Shop responses (claiming) | `design/screens/F-C12.dc.html` | Designed | — |
-| C13 | Available & unavailable items | `design/screens/F-C13.dc.html` | Designed | — |
-| C14 | Shop quotations | `design/screens/F-C14.dc.html` | Designed | — |
-| C15 | Alternative suggestion | `design/screens/F-C15.dc.html` | Designed | — |
-| C16 | Combined order summary | `design/screens/F-C16.dc.html` | Designed | — |
-| C17 | Delivery address | `design/screens/F-C17.dc.html` | Designed | — |
-| C18 | M-Pesa checkout | `design/screens/F-C18.dc.html` | Designed | — |
-| C19 | Payment processing | `design/screens/F-C19.dc.html` | Designed | — |
-| C20 | Payment confirmation | `design/screens/F-C20.dc.html` | Designed | — |
-| C21 | Error · Payment didn’t go through | `design/screens/F-C21.dc.html` | Designed | — |
-| C22 | Payment being checked | `design/screens/F-C22.dc.html` | Designed | C7-PRD #33 |
-| C23 | Order tracking | `design/screens/F-C23.dc.html` | Designed | — |
-| C24 | Multiple shop collection | `design/screens/F-C24.dc.html` | Designed | — |
-| C25 | Item can’t be supplied after payment | `design/screens/F-C25.dc.html` | Designed | C7-PRD #34 |
-| C26 | Rider tracking | `design/screens/F-C26.dc.html` | Designed | — |
-| C27 | Delivery confirmation | `design/screens/F-C27.dc.html` | Designed | — |
-| C28 | Ratings & reviews | `design/screens/F-C28.dc.html` | Designed | — |
-| C29 | Order history | `design/screens/F-C29.dc.html` | Designed | — |
-| C30 | Order details | `design/screens/F-C30.dc.html` | Designed | — |
-| C31 | Reorder | `design/screens/F-C31.dc.html` | Designed | — |
-| C32 | Order states & cancellation | `design/screens/F-C32.dc.html` | Designed | C7-PRD #32 |
-| C33 | Customer support | `design/screens/F-C33.dc.html` | Designed | — |
-| C34 | Refund request | `design/screens/F-C34.dc.html` | Designed | — |
-| C35 | Support case created | `design/screens/F-C35.dc.html` | Designed | C7-PRD #36 |
-| C36 | Notifications | `design/screens/F-C36.dc.html` | Designed | C7-PRD #35 |
-| C37 | Account check — explain | `design/screens/F-C37.dc.html` | Designed | C7-PRD #37 |
-| C38 | Profile & settings | `design/screens/F-C38.dc.html` | Designed | — |
-| C39 | Customer · Loading on slow data | `design/screens/F-C39.dc.html` | Designed | X1 states |
-| C40 | Customer · No shop replied | `design/screens/F-C40.dc.html` | Designed | X1 states |
-| C41 | Customer · Offline | `design/screens/F-C41.dc.html` | Designed | X1 states |
+| ID | Screen | Frame file | Design status | Older reference | Implementation |
+|---|---|---|---|---|---|
+| C01 | Splash | `design/screens/F-C01.dc.html` | Designed | — | Not started |
+| C02 | Onboarding | `design/screens/F-C02.dc.html` | Designed | — | Not started |
+| C03 | Phone number | `design/screens/F-C03.dc.html` | Designed | — | Not started |
+| C04 | OTP verification | `design/screens/F-C04.dc.html` | Designed | — | Not started |
+| C05 | Location permission | `design/screens/F-C05.dc.html` | Designed | — | Not started |
+| C06 | Area not served yet | `design/screens/F-C06.dc.html` | Designed | Board C7-PRD #31 | Not started |
+| C07 | Home | `design/screens/F-C07.dc.html` | Designed | — | Navigation shell only |
+| C08 | Search & shopping request | `design/screens/F-C08.dc.html` | Designed | — | Not started |
+| C09 | Shopping categories | `design/screens/F-C09.dc.html` | Designed | — | Not started |
+| C10 | Common shopping items | `design/screens/F-C10.dc.html` | Designed | — | Not started |
+| C11 | Request summary | `design/screens/F-C11.dc.html` | Designed | — | Not started |
+| C12 | Shop responses (claiming) | `design/screens/F-C12.dc.html` | Designed | — | Not started |
+| C13 | Available & unavailable items | `design/screens/F-C13.dc.html` | Designed | — | Not started |
+| C14 | Shop quotations | `design/screens/F-C14.dc.html` | Designed | — | Not started |
+| C15 | Alternative suggestion | `design/screens/F-C15.dc.html` | Designed | — | Not started |
+| C16 | Combined order summary | `design/screens/F-C16.dc.html` | Designed | — | Not started |
+| C17 | Delivery address | `design/screens/F-C17.dc.html` | Designed | — | Not started |
+| C18 | M-Pesa checkout | `design/screens/F-C18.dc.html` | Designed | — | Not started |
+| C19 | Payment processing | `design/screens/F-C19.dc.html` | Designed | — | Not started |
+| C20 | Payment confirmation | `design/screens/F-C20.dc.html` | Designed | — | Not started |
+| C21 | Error · Payment didn’t go through | `design/screens/F-C21.dc.html` | Designed | — | Not started |
+| C22 | Payment being checked | `design/screens/F-C22.dc.html` | Designed | C7-PRD #33 | Not started |
+| C23 | Order tracking | `design/screens/F-C23.dc.html` | Designed | — | Not started |
+| C24 | Multiple shop collection | `design/screens/F-C24.dc.html` | Designed | — | Not started |
+| C25 | Item can’t be supplied after payment | `design/screens/F-C25.dc.html` | Designed | C7-PRD #34 | Not started |
+| C26 | Rider tracking | `design/screens/F-C26.dc.html` | Designed | — | Not started |
+| C27 | Delivery confirmation | `design/screens/F-C27.dc.html` | Designed | — | Not started |
+| C28 | Ratings & reviews | `design/screens/F-C28.dc.html` | Designed | — | Not started |
+| C29 | Order history | `design/screens/F-C29.dc.html` | Designed | — | Navigation shell only |
+| C30 | Order details | `design/screens/F-C30.dc.html` | Designed | — | Not started |
+| C31 | Reorder | `design/screens/F-C31.dc.html` | Designed | — | Not started |
+| C32 | Order states & cancellation | `design/screens/F-C32.dc.html` | Designed | C7-PRD #32 | Not started |
+| C33 | Customer support | `design/screens/F-C33.dc.html` | Designed | — | Navigation shell only |
+| C34 | Refund request | `design/screens/F-C34.dc.html` | Designed | — | Not started |
+| C35 | Support case created | `design/screens/F-C35.dc.html` | Designed | C7-PRD #36 | Not started |
+| C36 | Notifications | `design/screens/F-C36.dc.html` | Designed | C7-PRD #35 | Not started |
+| C37 | Account check — explain | `design/screens/F-C37.dc.html` | Designed | C7-PRD #37 | Not started |
+| C38 | Profile & settings | `design/screens/F-C38.dc.html` | Designed | — | Navigation shell only |
+| C39 | Customer · Loading on slow data | `design/screens/F-C39.dc.html` | Designed | X1 states | Not started |
+| C40 | Customer · No shop replied | `design/screens/F-C40.dc.html` | Designed | X1 states | Not started |
+| C41 | Customer · Offline | `design/screens/F-C41.dc.html` | Designed | X1 states | Not started |
 
 ### Shop app — Mtaani Duka (26)
 
-| ID | Screen | Frame file | Status | Older reference |
-|---|---|---|---|---|
-| S01 | Shop onboarding | `design/screens/F-S01.dc.html` | Designed | — |
-| S02 | Business registration | `design/screens/F-S02.dc.html` | Designed · updated for D-10 | — |
-| S03 | Document verification | `design/screens/F-S03.dc.html` | Designed | — |
-| S04 | Shop dashboard | `design/screens/F-S04.dc.html` | Designed | — |
-| S05 | Online / offline | `design/screens/F-S05.dc.html` | Designed | — |
-| S06 | Incoming requests | `design/screens/F-S06.dc.html` | Designed | — |
-| S07 | Request details | `design/screens/F-S07.dc.html` | Designed | — |
-| S08 | Item availability (claim) | `design/screens/F-S08.dc.html` | Designed | — |
-| S09 | Price quotation | `design/screens/F-S09.dc.html` | Designed | — |
-| S10 | Alternative suggestion | `design/screens/F-S10.dc.html` | Designed | — |
-| S11 | Order acceptance | `design/screens/F-S11.dc.html` | Designed | — |
-| S12 | Order preparation | `design/screens/F-S12.dc.html` | Designed | — |
-| S13 | Rider collection confirmation | `design/screens/F-S13.dc.html` | Designed | — |
-| S14 | Orders | `design/screens/F-S14.dc.html` | Designed | S4-PRD #21 |
-| S15 | Reply to a refund request | `design/screens/F-S15.dc.html` | Designed | S4-PRD #22 |
-| S16 | Sales dashboard | `design/screens/F-S16.dc.html` | Designed | — |
-| S17 | Commission breakdown | `design/screens/F-S17.dc.html` | Designed | — |
-| S18 | Earnings | `design/screens/F-S18.dc.html` | Designed | — |
-| S19 | Payout history | `design/screens/F-S19.dc.html` | Designed | — |
-| S20 | Shop employees | `design/screens/F-S20.dc.html` | Designed | — |
-| S21 | Shop settings | `design/screens/F-S21.dc.html` | Designed | — |
-| S22 | Notifications | `design/screens/F-S22.dc.html` | Designed | — |
-| S23 | Change payout number | `design/screens/F-S23.dc.html` | Designed | S4-PRD #23 |
-| S24 | Payout paused | `design/screens/F-S24.dc.html` | Designed | S4-PRD #24 |
-| S25 | Shop · Online, no requests yet | `design/screens/F-S25.dc.html` | Designed | X1 states |
-| S26 | Shop · Lost connection while pricing | `design/screens/F-S26.dc.html` | Designed | X1 states |
+| ID | Screen | Frame file | Design status | Older reference | Implementation |
+|---|---|---|---|---|---|
+| S01 | Shop onboarding | `design/screens/F-S01.dc.html` | Designed | — | Not started |
+| S02 | Business registration | `design/screens/F-S02.dc.html` | Designed · updated for D-10 | — | Not started |
+| S03 | Document verification | `design/screens/F-S03.dc.html` | Designed | — | Not started |
+| S04 | Shop dashboard | `design/screens/F-S04.dc.html` | Designed | — | Navigation shell only |
+| S05 | Online / offline | `design/screens/F-S05.dc.html` | Designed | — | Not started |
+| S06 | Incoming requests | `design/screens/F-S06.dc.html` | Designed | — | Not started |
+| S07 | Request details | `design/screens/F-S07.dc.html` | Designed | — | Not started |
+| S08 | Item availability (claim) | `design/screens/F-S08.dc.html` | Designed | — | Not started |
+| S09 | Price quotation | `design/screens/F-S09.dc.html` | Designed | — | Not started |
+| S10 | Alternative suggestion | `design/screens/F-S10.dc.html` | Designed | — | Not started |
+| S11 | Order acceptance | `design/screens/F-S11.dc.html` | Designed | — | Not started |
+| S12 | Order preparation | `design/screens/F-S12.dc.html` | Designed | — | Not started |
+| S13 | Rider collection confirmation | `design/screens/F-S13.dc.html` | Designed | — | Not started |
+| S14 | Orders | `design/screens/F-S14.dc.html` | Designed | S4-PRD #21 | Navigation shell only |
+| S15 | Reply to a refund request | `design/screens/F-S15.dc.html` | Designed | S4-PRD #22 | Not started |
+| S16 | Sales dashboard | `design/screens/F-S16.dc.html` | Designed | — | Navigation shell only |
+| S17 | Commission breakdown | `design/screens/F-S17.dc.html` | Designed | — | Not started |
+| S18 | Earnings | `design/screens/F-S18.dc.html` | Designed | — | Not started |
+| S19 | Payout history | `design/screens/F-S19.dc.html` | Designed | — | Not started |
+| S20 | Shop employees | `design/screens/F-S20.dc.html` | Designed | — | Not started |
+| S21 | Shop settings | `design/screens/F-S21.dc.html` | Designed | — | Navigation shell only |
+| S22 | Notifications | `design/screens/F-S22.dc.html` | Designed | — | Not started |
+| S23 | Change payout number | `design/screens/F-S23.dc.html` | Designed | S4-PRD #23 | Not started |
+| S24 | Payout paused | `design/screens/F-S24.dc.html` | Designed | S4-PRD #24 | Not started |
+| S25 | Shop · Online, no requests yet | `design/screens/F-S25.dc.html` | Designed | X1 states | Not started |
+| S26 | Shop · Lost connection while pricing | `design/screens/F-S26.dc.html` | Designed | X1 states | Not started |
 
 ### Rider app — Mtaani Rider (22)
 
-| ID | Screen | Frame file | Status | Older reference |
-|---|---|---|---|---|
-| R01 | Rider onboarding | `design/screens/F-R01.dc.html` | Designed | — |
-| R02 | Identity verification | `design/screens/F-R02.dc.html` | Designed | — |
-| R03 | Rider dashboard | `design/screens/F-R03.dc.html` | Designed | — |
-| R04 | Online — waiting for jobs | `design/screens/F-R04.dc.html` | Designed | — |
-| R05 | Available delivery (job offer) | `design/screens/F-R05.dc.html` | Designed | — |
-| R06 | Delivery accepted | `design/screens/F-R06.dc.html` | Designed | — |
-| R07 | Collection route | `design/screens/F-R07.dc.html` | Designed | — |
-| R08 | Multiple shop stops | `design/screens/F-R08.dc.html` | Designed | — |
-| R09 | Navigation | `design/screens/F-R09.dc.html` | Designed | — |
-| R10 | Shop collection verification | `design/screens/F-R10.dc.html` | Designed | — |
-| R11 | Order collection summary | `design/screens/F-R11.dc.html` | Designed | — |
-| R12 | Customer destination | `design/screens/F-R12.dc.html` | Designed | — |
-| R13 | Live delivery tracking | `design/screens/F-R13.dc.html` | Designed | — |
-| R14 | Customer OTP verification | `design/screens/F-R14.dc.html` | Designed | — |
-| R15 | Proof of delivery | `design/screens/F-R15.dc.html` | Designed | — |
-| R16 | Failed delivery reporting | `design/screens/F-R16.dc.html` | Designed | — |
-| R17 | Earnings dashboard | `design/screens/F-R17.dc.html` | Designed | — |
-| R18 | Delivery history | `design/screens/F-R18.dc.html` | Designed | — |
-| R19 | Rider profile | `design/screens/F-R19.dc.html` | Designed | — |
-| R20 | Support & incident reporting | `design/screens/F-R20.dc.html` | Designed | — |
-| R21 | Rider · No jobs nearby | `design/screens/F-R21.dc.html` | Designed | X1 states |
-| R22 | Rider · Location is off | `design/screens/F-R22.dc.html` | Designed | X1 states |
+| ID | Screen | Frame file | Design status | Older reference | Implementation |
+|---|---|---|---|---|---|
+| R01 | Rider onboarding | `design/screens/F-R01.dc.html` | Designed | — | Not started |
+| R02 | Identity verification | `design/screens/F-R02.dc.html` | Designed | — | Not started |
+| R03 | Rider dashboard | `design/screens/F-R03.dc.html` | Designed | — | Navigation shell only |
+| R04 | Online — waiting for jobs | `design/screens/F-R04.dc.html` | Designed | — | Not started |
+| R05 | Available delivery (job offer) | `design/screens/F-R05.dc.html` | Designed | — | Not started |
+| R06 | Delivery accepted | `design/screens/F-R06.dc.html` | Designed | — | Not started |
+| R07 | Collection route | `design/screens/F-R07.dc.html` | Designed | — | Not started |
+| R08 | Multiple shop stops | `design/screens/F-R08.dc.html` | Designed | — | Not started |
+| R09 | Navigation | `design/screens/F-R09.dc.html` | Designed | — | Not started |
+| R10 | Shop collection verification | `design/screens/F-R10.dc.html` | Designed | — | Not started |
+| R11 | Order collection summary | `design/screens/F-R11.dc.html` | Designed | — | Not started |
+| R12 | Customer destination | `design/screens/F-R12.dc.html` | Designed | — | Not started |
+| R13 | Live delivery tracking | `design/screens/F-R13.dc.html` | Designed | — | Not started |
+| R14 | Customer OTP verification | `design/screens/F-R14.dc.html` | Designed | — | Not started |
+| R15 | Proof of delivery | `design/screens/F-R15.dc.html` | Designed | — | Not started |
+| R16 | Failed delivery reporting | `design/screens/F-R16.dc.html` | Designed | — | Not started |
+| R17 | Earnings dashboard | `design/screens/F-R17.dc.html` | Designed | — | Navigation shell only |
+| R18 | Delivery history | `design/screens/F-R18.dc.html` | Designed | — | Not started |
+| R19 | Rider profile | `design/screens/F-R19.dc.html` | Designed | — | Navigation shell only |
+| R20 | Support & incident reporting | `design/screens/F-R20.dc.html` | Designed | — | Not started |
+| R21 | Rider · No jobs nearby | `design/screens/F-R21.dc.html` | Designed | X1 states | Not started |
+| R22 | Rider · Location is off | `design/screens/F-R22.dc.html` | Designed | X1 states | Not started |
 
 ### Admin web — Mtaani Ops (21)
 
-| ID | Screen | Frame file | Status | Older reference |
-|---|---|---|---|---|
-| A01 | Login | `design/screens/F-A01.dc.html` | Designed · sidebar updated | Board A1 |
-| A02 | Dashboard | `design/screens/F-A02.dc.html` | Designed · sidebar updated | Board A2 |
-| A03 | Orders & live deliveries | `design/screens/F-A03.dc.html` | Designed · sidebar updated | Board A3 |
-| A04 | Verification | `design/screens/F-A04.dc.html` | Designed · updated for D-2/D-4 | Board A4 |
-| A05 | Customers | `design/screens/F-A05.dc.html` | Designed · sidebar updated | Board A9 |
-| A06 | Shops | `design/screens/F-A06.dc.html` | Designed · sidebar updated | Board A8 |
-| A07 | Riders | `design/screens/F-A07.dc.html` | Designed · sidebar updated | Board A10 |
-| A08 | Payments & settlements | `design/screens/F-A08.dc.html` | Designed · updated for D-2/D-4 | Board A5 |
-| A09 | Support & disputes | `design/screens/F-A09.dc.html` | Designed · sidebar updated | Board A7 |
-| A10 | Fraud & risk | `design/screens/F-A10.dc.html` | Designed · updated for D-2/D-4 | Board F1 |
-| A11 | Investigation case | `design/screens/F-A11.dc.html` | Designed · updated for D-2/D-4 | Board F2 |
-| A12 | Signals | `design/screens/F-A12.dc.html` | Designed · sidebar updated | Board F3 |
-| A13 | Neighbourhoods & categories | `design/screens/F-A13.dc.html` | Designed · sidebar updated | Board A11 |
-| A14 | Analytics & reports | `design/screens/F-A14.dc.html` | Designed · sidebar updated | Board A12 |
-| A15 | Staff, roles & settings | `design/screens/F-A15.dc.html` | Designed · updated for D-2/D-4 | Board A6 |
-| A16 | Approvals inbox | `design/screens/F-A16.dc.html` | New · AG-1 | — |
-| A17 | Investigation cases | `design/screens/F-A17.dc.html` | New · AG-2 | — |
-| A18 | Audit log | `design/screens/F-A18.dc.html` | New · AG-3 | — |
-| A19 | Rider verification | `design/screens/F-A19.dc.html` | New · AG-4 | — |
-| A20 | B2C float & reconciliation | `design/screens/F-A20.dc.html` | New · D-10 float | — |
-| A21 | Funds on hold | `design/screens/F-A21.dc.html` | New · D-5 holds | — |
+| ID | Screen | Frame file | Design status | Older reference | Implementation |
+|---|---|---|---|---|---|
+| A01 | Login | `design/screens/F-A01.dc.html` | Designed · sidebar updated | Board A1 | Not started |
+| A02 | Dashboard | `design/screens/F-A02.dc.html` | Designed · sidebar updated | Board A2 | Navigation shell only |
+| A03 | Orders & live deliveries | `design/screens/F-A03.dc.html` | Designed · sidebar updated | Board A3 | Navigation shell only |
+| A04 | Verification | `design/screens/F-A04.dc.html` | Designed · updated for D-2/D-4 | Board A4 | Navigation shell only |
+| A05 | Customers | `design/screens/F-A05.dc.html` | Designed · sidebar updated | Board A9 | Navigation shell only |
+| A06 | Shops | `design/screens/F-A06.dc.html` | Designed · sidebar updated | Board A8 | Navigation shell only |
+| A07 | Riders | `design/screens/F-A07.dc.html` | Designed · sidebar updated | Board A10 | Navigation shell only |
+| A08 | Payments & settlements | `design/screens/F-A08.dc.html` | Designed · updated for D-2/D-4 | Board A5 | Navigation shell only |
+| A09 | Support & disputes | `design/screens/F-A09.dc.html` | Designed · sidebar updated | Board A7 | Navigation shell only |
+| A10 | Fraud & risk | `design/screens/F-A10.dc.html` | Designed · updated for D-2/D-4 | Board F1 | Navigation shell only |
+| A11 | Investigation case | `design/screens/F-A11.dc.html` | Designed · updated for D-2/D-4 | Board F2 | Navigation shell only |
+| A12 | Signals | `design/screens/F-A12.dc.html` | Designed · sidebar updated | Board F3 | Navigation shell only |
+| A13 | Neighbourhoods & categories | `design/screens/F-A13.dc.html` | Designed · sidebar updated | Board A11 | Navigation shell only |
+| A14 | Analytics & reports | `design/screens/F-A14.dc.html` | Designed · sidebar updated | Board A12 | Navigation shell only |
+| A15 | Staff, roles & settings | `design/screens/F-A15.dc.html` | Designed · updated for D-2/D-4 | Board A6 | Navigation shell only |
+| A16 | Approvals inbox | `design/screens/F-A16.dc.html` | New · AG-1 | — | Navigation shell only |
+| A17 | Investigation cases | `design/screens/F-A17.dc.html` | New · AG-2 | — | Navigation shell only |
+| A18 | Audit log | `design/screens/F-A18.dc.html` | New · AG-3 | — | Navigation shell only |
+| A19 | Rider verification | `design/screens/F-A19.dc.html` | New · AG-4 | — | Navigation shell only |
+| A20 | B2C float & reconciliation | `design/screens/F-A20.dc.html` | New · D-10 float | — | Navigation shell only |
+| A21 | Funds on hold | `design/screens/F-A21.dc.html` | New · D-5 holds | — | Navigation shell only |
 
 ### Admin screens added for the approved decisions
 
@@ -156,73 +164,88 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 Each needs a design before the slice in brackets. "Blocked by" means a business rule must be decided first (see `10-open-decisions.md`); without it, designing the screen would invent the rule.
 
 ### Customer
-| ID | Screen | Blocked by | Slice |
-|---|---|---|---|
-| CP-1 | Typed estate / address search (from C05) | — | C |
-| CP-2 | Quote expired → ask the same shops again | B-5 | C |
-| CP-3 | Scheduled request confirmation (C40 "Send at 7:30 am") | B-21 | C |
-| CP-4 | Saved places and M-Pesa numbers management (C38) | — | C/D |
-| CP-5 | Payment failure variants: STK timeout, cancelled (1032), wrong PIN, Safaricom unreachable | — | D |
-| CP-6 | Payment window expired / basket released | B-5, B-9 | D |
-| CP-7 | Message rider; support chat thread | B-17, T-6 | E/F |
-| CP-8 | Failed delivery — customer view | B-6 | E |
-| CP-9 | Order under review (code locked, failed delivery, risk) | B-10 | E |
-| CP-10 | Refund outcome / refund paid | B-6 | F |
-| CP-11 | Appeal a decision | N-9 | H |
-| CP-12 | Restricted-account banners (refunds paused, orders blocked) | — | H |
-| CP-13 | Data export and delete account | B-14 | A/F |
-| CP-14 | Terms and Privacy Policy screens | B-18 | A |
-| CP-15 | Receipt PDF layout | L-4 | D |
-| CP-16 | Change my phone number | — | A |
+| ID | Screen | Blocked by | Slice | Design status | Implementation |
+|---|---|---|---|---|---|
+| CP-1 | Typed estate / address search (from C05) | — | C | Not designed | Not started |
+| CP-2 | Quote expired → ask the same shops again | B-5 | C | Not designed | Not started |
+| CP-3 | Scheduled request confirmation (C40 "Send at 7:30 am") | B-21 | C | Not designed | Not started |
+| CP-4 | Saved places and M-Pesa numbers management (C38) | — | C/D | Not designed | Not started |
+| CP-5 | Payment failure variants: STK timeout, cancelled (1032), wrong PIN, Safaricom unreachable | — | D | Not designed | Not started |
+| CP-6 | Payment window expired / basket released | B-5, B-9 | D | Not designed | Not started |
+| CP-7 | Message rider; support chat thread | B-17, T-6 | E/F | Not designed | Not started |
+| CP-8 | Failed delivery — customer view | B-6 | E | Not designed | Not started |
+| CP-9 | Order under review (code locked, failed delivery, risk) | B-10 | E | Not designed | Not started |
+| CP-10 | Refund outcome / refund paid | B-6 | F | Not designed | Not started |
+| CP-11 | Appeal a decision | N-9 | H | Not designed | Not started |
+| CP-12 | Restricted-account banners (refunds paused, orders blocked) | — | H | Not designed | Not started |
+| CP-13 | Data export and delete account | B-14 | A/F | Not designed | Not started |
+| CP-14 | Terms and Privacy Policy screens | B-18 | A | Not designed | Not started |
+| CP-15 | Receipt PDF layout | L-4 | D | Not designed | Not started |
+| CP-16 | Change my phone number | — | A | Not designed | Not started |
 
 ### Shop
-| ID | Screen | Blocked by | Slice |
-|---|---|---|---|
-| SP-1 | Join an existing shop (invite acceptance, from S01) | — | B |
-| SP-2 | Application pending / changes requested / rejected | — | B |
-| SP-3 | Sold out after payment: choose lines (S11) | — | E |
-| SP-4 | Handover problem; scan rider QR (S13) | B-10 | E |
-| SP-5 | Shop paused or restricted + explain | — | H |
-| SP-6 | Statement, training videos, close account (S19, S21) | — | G |
-| SP-7 | Employee permission editor (S20) | — | B |
-| SP-8 | Document expiry / re-upload | B-13 | B |
-| SP-9 | Item removed by customer / quote not used | — | C |
+| ID | Screen | Blocked by | Slice | Design status | Implementation |
+|---|---|---|---|---|---|
+| SP-1 | Join an existing shop (invite acceptance, from S01) | — | B | Not designed | Not started |
+| SP-2 | Application pending / changes requested / rejected | — | B | Not designed | Not started |
+| SP-3 | Sold out after payment: choose lines (S11) | — | E | Not designed | Not started |
+| SP-4 | Handover problem; scan rider QR (S13) | B-10 | E | Not designed | Not started |
+| SP-5 | Shop paused or restricted + explain | — | H | Not designed | Not started |
+| SP-6 | Statement, training videos, close account (S19, S21) | — | G | Not designed | Not started |
+| SP-7 | Employee permission editor (S20) | — | B | Not designed | Not started |
+| SP-8 | Document expiry / re-upload | B-13 | B | Not designed | Not started |
+| SP-9 | Item removed by customer / quote not used | — | C | Not designed | Not started |
 
 ### Rider
-| ID | Screen | Blocked by | Slice |
-|---|---|---|---|
-| RP-1 | Phone sign-in in rider styling | — | A |
-| RP-2 | Application pending / rejected | — | B |
-| RP-3 | Job offer expired or taken | — | E |
-| RP-4 | Item missing at shop (R10) | — | E |
-| RP-5 | Code locked; too far from drop pin | B-10 | E |
-| RP-6 | Customer has no phone with them (R14) | B-10 | E |
-| RP-7 | Problem on the road; job cancelled or reassigned | B-15 | E |
-| RP-8 | Cash-out, payout history, payout number change and pause | B-8 | G |
-| RP-9 | Suspended from jobs + explain | — | H |
-| RP-10 | SOS active; incident thread | B-16 | F |
-| RP-11 | Background-location disclosure (Google Play policy) | — | E |
+| ID | Screen | Blocked by | Slice | Design status | Implementation |
+|---|---|---|---|---|---|
+| RP-1 | Phone sign-in in rider styling | — | A | Not designed | Not started |
+| RP-2 | Application pending / rejected | — | B | Not designed | Not started |
+| RP-3 | Job offer expired or taken | — | E | Not designed | Not started |
+| RP-4 | Item missing at shop (R10) | — | E | Not designed | Not started |
+| RP-5 | Code locked; too far from drop pin | B-10 | E | Not designed | Not started |
+| RP-6 | Customer has no phone with them (R14) | B-10 | E | Not designed | Not started |
+| RP-7 | Problem on the road; job cancelled or reassigned | B-15 | E | Not designed | Not started |
+| RP-8 | Cash-out, payout history, payout number change and pause | B-8 | G | Not designed | Not started |
+| RP-9 | Suspended from jobs + explain | — | H | Not designed | Not started |
+| RP-10 | SOS active; incident thread | B-16 | F | Not designed | Not started |
+| RP-11 | Background-location disclosure (Google Play policy) | — | E | Not designed | Not started |
 
 ### Admin
-| ID | Screen | Blocked by | Slice |
-|---|---|---|---|
-| AP-1 | Shops list (sidebar "Shops" opens a shop detail today) | — | B |
-| AP-2 | Platform settings: draft → approval → publish history | — | C |
-| AP-3 | Staff invite, TOTP enrolment, password reset, sessions | — | A |
-| AP-4 | Risk rules & thresholds editor | N-1 | H |
-| AP-5 | Explanations review (C37 replies) and appeal decision | N-9 | H |
-| AP-6 | Settlement batch and payout detail; ledger adjustment form | — | G |
-| AP-7 | Full order detail page (A03 has a side panel) | — | E |
-| AP-8 | Coverage map editing states (A13 is static) | — | C |
-| AP-9 | Data-subject requests (export/deletion) | B-14 | F |
-| AP-10 | Notification and SMS templates | — | C |
-| AP-11 | Admin layouts below 1440 px | — | A |
+| ID | Screen | Blocked by | Slice | Design status | Implementation |
+|---|---|---|---|---|---|
+| AP-1 | Shops list (sidebar "Shops" opens a shop detail today) | — | B | Not designed | Not started |
+| AP-2 | Platform settings: draft → approval → publish history | — | C | Not designed | Not started |
+| AP-3 | Staff invite, TOTP enrolment, password reset, sessions | — | A | Not designed | Not started |
+| AP-4 | Risk rules & thresholds editor | N-1 | H | Not designed | Not started |
+| AP-5 | Explanations review (C37 replies) and appeal decision | N-9 | H | Not designed | Not started |
+| AP-6 | Settlement batch and payout detail; ledger adjustment form | — | G | Not designed | Not started |
+| AP-7 | Full order detail page (A03 has a side panel) | — | E | Not designed | Not started |
+| AP-8 | Coverage map editing states (A13 is static) | — | C | Not designed | Not started |
+| AP-9 | Data-subject requests (export/deletion) | B-14 | F | Not designed | Not started |
+| AP-10 | Notification and SMS templates | — | C | Not designed | Not started |
+| AP-11 | Admin layouts below 1440 px | — | A | Not designed | Not started |
 
-## 1.6 States
+## 1.6 Design preparation for the next slice (Slice A — auth & profiles)
+
+| Screen | Design status | Dependency |
+|---|---|---|
+| C01–C05, C38 (auth parts), S01, R01, A01 | Designed | — |
+| A15 (staff list/invite parts), A16, A18 | Designed | — |
+| **RP-1** Rider phone sign-in (rider styling) | Not designed | — |
+| **AP-3** Staff invite, TOTP enrolment, password reset, sessions | Not designed | — |
+| **AP-11** Admin layouts below 1440 px | Not designed | — |
+| **CP-16** Change my phone number | Not designed | — |
+| **CP-14** Terms and Privacy screens | Not designed | B-18 / A-8 (legal text) |
+| **CP-13** Data export and delete account | Not designed | B-14, L-2 |
+
+Slice A can start once RP-1, AP-3, AP-11 and CP-16 are designed and approved; CP-13 and CP-14 follow when their legal inputs arrive (their features stay off until then).
+
+## 1.7 States
 
 The states board designs C39–C41, S25–S26 and R21–R22. For every other screen, loading/empty/error/success follow the component-library patterns (skeleton lists, one-action empty state, "Try again" error, success toast). **Confirmation needed (N-10):** that this is acceptable instead of one designed state per screen. Copy for each state will be listed in `docs/copy/` for review.
 
-## 1.7 Design inconsistencies — status
+## 1.8 Design inconsistencies — status
 
 | # | Item | Status |
 |---|---|---|

@@ -31,7 +31,11 @@ export async function withTx<T>(db: Db, fn: (tx: Tx) => Promise<T>): Promise<T> 
  * Run read queries as the signed-in user so Postgres RLS applies as a second line of defence
  * against object-level authorisation bugs in the API.
  */
-export async function withUserScope<T>(db: Db, claims: Record<string, unknown>, fn: (tx: Tx) => Promise<T>): Promise<T> {
+export async function withUserScope<T>(
+  db: Db,
+  claims: Record<string, unknown>,
+  fn: (tx: Tx) => Promise<T>,
+): Promise<T> {
   return withTx(db, async (tx) => {
     await tx.query(`select set_config('request.jwt.claims', $1, true)`, [JSON.stringify(claims)]);
     await tx.query('set local role authenticated');

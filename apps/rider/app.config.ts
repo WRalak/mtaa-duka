@@ -13,11 +13,33 @@ const config: ExpoConfig = {
   userInterfaceStyle: 'light',
   android: {
     package: 'ke.mtaani.rider',
-    permissions: ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "ACCESS_BACKGROUND_LOCATION", "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_LOCATION", "CAMERA"],
+    permissions: [
+      'ACCESS_COARSE_LOCATION',
+      'ACCESS_FINE_LOCATION',
+      'ACCESS_BACKGROUND_LOCATION',
+      'FOREGROUND_SERVICE',
+      'FOREGROUND_SERVICE_LOCATION',
+      'CAMERA',
+    ],
     blockedPermissions: [],
   },
   ios: { bundleIdentifier: 'ke.mtaani.rider', supportsTablet: false },
-  plugins: ['expo-router', 'expo-font', ['expo-splash-screen', { backgroundColor: '#F7F5EF' }], ...([["expo-location", {"locationAlwaysAndWhenInUsePermission": "Mtaani Rider shares your location during jobs so shops and customers can find you and deliveries can be confirmed.", "isAndroidBackgroundLocationEnabled": true, "isAndroidForegroundServiceEnabled": true}]] as [string, Record<string, unknown>][])],
+  plugins: [
+    'expo-router',
+    'expo-font',
+    ['expo-splash-screen', { backgroundColor: '#F7F5EF' }],
+    ...([
+      [
+        'expo-location',
+        {
+          locationAlwaysAndWhenInUsePermission:
+            'Mtaani Rider shares your location during jobs so shops and customers can find you and deliveries can be confirmed.',
+          isAndroidBackgroundLocationEnabled: true,
+          isAndroidForegroundServiceEnabled: true,
+        },
+      ],
+    ] as [string, Record<string, unknown>][]),
+  ],
   experiments: { typedRoutes: true },
   extra: { appEnv: env, apiUrl: process.env.EXPO_PUBLIC_API_URL ?? null },
 };

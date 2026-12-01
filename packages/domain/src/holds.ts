@@ -55,10 +55,19 @@ export function evaluateAutoHold(req: AutoHoldRequest): AutoHoldDecision {
   const verified = req.evidence.filter((e) => e.verified && e.ref);
   const relevant = verified.filter((e) => kindsFor[req.condition].includes(e.kind));
   if (relevant.length === 0) {
-    return { allowed: false, reason: `No verified evidence of ${req.condition}. A risk score alone never holds money.` };
+    return {
+      allowed: false,
+      reason: `No verified evidence of ${req.condition}. A risk score alone never holds money.`,
+    };
   }
-  if (req.condition === 'payout_destination_compromise' && !verified.some((e) => e.kind === 'payout_destination_changed')) {
-    return { allowed: false, reason: 'Destination compromise needs the payout change itself plus evidence of takeover.' };
+  if (
+    req.condition === 'payout_destination_compromise' &&
+    !verified.some((e) => e.kind === 'payout_destination_changed')
+  ) {
+    return {
+      allowed: false,
+      reason: 'Destination compromise needs the payout change itself plus evidence of takeover.',
+    };
   }
   if (req.condition === 'coordinated_fraud') {
     const independentRefs = new Set(relevant.map((e) => e.ref));
@@ -70,7 +79,10 @@ export function evaluateAutoHold(req: AutoHoldRequest): AutoHoldDecision {
   if (req.accountWideJustification && req.accountWideJustification.trim().length >= 10) {
     return { allowed: true, scope: 'account', notify: ['fraud_investigator'] };
   }
-  return { allowed: false, reason: 'Hold only the affected transaction or payout, or state why the whole account is needed.' };
+  return {
+    allowed: false,
+    reason: 'Hold only the affected transaction or payout, or state why the whole account is needed.',
+  };
 }
 
 /** There is no automatic release path. Kept as an explicit constant so tests and reviewers can assert it. */

@@ -58,7 +58,11 @@ Related regulatory questions outside data protection (L-1 payments/escrow licens
 6. Retention schedule (B-14) and data-subject-request procedure.
 7. ODPC registration.
 
-## 9.6 What engineering will do meanwhile
-- Local development uses Supabase local (Docker); no real personal data.
-- A **non-production** Supabase project may be created in each candidate region only to run the latency tests, holding synthetic data, then deleted. **Approval needed** (N-11).
-- The code is region-agnostic: region is configuration; no feature depends on it.
+## 9.6 Measurement (approved, D-20)
+- Two **temporary non-production** Supabase projects (Frankfurt, Singapore), fake data only, no production credentials or services; deleted afterwards with deletion confirmed.
+- Tool: `tools/region-benchmark` measures HTTPS round trip, Data API reads and writes, auth sign-in, Realtime broadcast round trip, optional direct Postgres and optional API deployment; reports p50/p95/p99.
+- Runbook: `docs/ops/region-benchmark.md`. It must run from a Kenyan network (Safaricom 4G at minimum, peak hours), so it cannot run from the engineering cloud container. Needs Supabase organisation access and a tester in Kenya (A-6).
+- Local development continues on Supabase local / Postgres with synthetic data only.
+
+## 9.7 Results and recommendation
+*Pending the benchmark run.* Record here: date, networks and device, the comparison table from `pnpm compare`, project refs, deletion time and who confirmed deletion, then the recommendation combining measured performance with the data-protection review (§9.3–9.5). The permanent production project is created only after this section and the legal review are complete.

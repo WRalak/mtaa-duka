@@ -20,8 +20,22 @@ describe('approvals.escalate', () => {
   it('escalates only past-due pending requests and never approves them', async () => {
     const maker = randomUUID();
     await createAuthUser(db, maker);
-    const due = await createApproval(db, { action: 'hold.release', payload: { hold: 'H-311' }, reason: 'r', requestedBy: maker, requesterRole: 'ops_manager', dueInSeconds: 0 });
-    const notDue = await createApproval(db, { action: 'hold.release', payload: { hold: 'H-315' }, reason: 'r', requestedBy: maker, requesterRole: 'ops_manager', dueInSeconds: 3600 });
+    const due = await createApproval(db, {
+      action: 'hold.release',
+      payload: { hold: 'H-311' },
+      reason: 'r',
+      requestedBy: maker,
+      requesterRole: 'ops_manager',
+      dueInSeconds: 0,
+    });
+    const notDue = await createApproval(db, {
+      action: 'hold.release',
+      payload: { hold: 'H-315' },
+      reason: 'r',
+      requestedBy: maker,
+      requesterRole: 'ops_manager',
+      dueInSeconds: 3600,
+    });
     const { escalated } = await runEscalateApprovals(db);
     expect(escalated).toEqual([due.ref]);
     expect((await getApproval(db, due.ref))?.status).toBe('escalated');
@@ -40,14 +54,20 @@ describe('approvals.escalate', () => {
     const job = await q.add(JOBS.escalateOverdue, {});
     const result = await job.waitUntilFinished(events, 10_000);
     expect(result).toHaveProperty('escalated');
-    await w.close(); await events.close(); await q.obliterate({ force: true }); await q.close(); await connection.quit();
+    await w.close();
+    await events.close();
+    await q.obliterate({ force: true });
+    await q.close();
+    await connection.quit();
   });
 });
 
 describe('no automatic money movement (D-5, D-16, D-18)', () => {
   it('no worker source touches holds, payouts or float', () => {
     const dir = join(import.meta.dirname, '..', 'src');
-    const files = readdirSync(dir, { recursive: true }).filter((f) => String(f).endsWith('.ts')).map((f) => readFileSync(join(dir, String(f)), 'utf8'));
+    const files = readdirSync(dir, { recursive: true })
+      .filter((f) => String(f).endsWith('.ts'))
+      .map((f) => readFileSync(join(dir, String(f)), 'utf8'));
     // Comments may mention them; code must not.
     const code = files.map((s) => s.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')).join('\n');
     expect(code).not.toMatch(/fund_holds|release_hold|payouts|float_transfers|b2c/i);

@@ -13,11 +13,24 @@ const config: ExpoConfig = {
   userInterfaceStyle: 'light',
   android: {
     package: 'ke.mtaani.customer',
-    permissions: ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "CAMERA"],
-    blockedPermissions: ["android.permission.ACCESS_BACKGROUND_LOCATION"],
+    permissions: ['ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION', 'CAMERA'],
+    blockedPermissions: ['android.permission.ACCESS_BACKGROUND_LOCATION'],
   },
   ios: { bundleIdentifier: 'ke.mtaani.customer', supportsTablet: false },
-  plugins: ['expo-router', 'expo-font', ['expo-splash-screen', { backgroundColor: '#F7F5EF' }], ...([["expo-location", {"locationWhenInUsePermission": "Mtaani uses your location to show shops near you and guide your rider to the gate."}]] as [string, Record<string, unknown>][])],
+  plugins: [
+    'expo-router',
+    'expo-font',
+    ['expo-splash-screen', { backgroundColor: '#F7F5EF' }],
+    ...([
+      [
+        'expo-location',
+        {
+          locationWhenInUsePermission:
+            'Mtaani uses your location to show shops near you and guide your rider to the gate.',
+        },
+      ],
+    ] as [string, Record<string, unknown>][]),
+  ],
   experiments: { typedRoutes: true },
   extra: { appEnv: env, apiUrl: process.env.EXPO_PUBLIC_API_URL ?? null },
 };

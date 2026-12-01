@@ -26,11 +26,23 @@ export const typeScale = {
   caption: { size: 13, lineHeight: 18, weight: 400 },
   small: { size: 12, lineHeight: 16, weight: 400 },
   overline: { size: 11, lineHeight: 14, weight: 700, letterSpacing: 0.88, uppercase: true },
-} as const satisfies Record<string, { size: number; lineHeight: number; weight: FontWeight; letterSpacing?: number; uppercase?: boolean }>;
+} as const satisfies Record<
+  string,
+  { size: number; lineHeight: number; weight: FontWeight; letterSpacing?: number; uppercase?: boolean }
+>;
 
 export type TypeVariant = keyof typeof typeScale;
 
-const order: TypeVariant[] = ['overline', 'small', 'caption', 'body', 'subhead', 'heading', 'title', 'display'];
+const order: TypeVariant[] = [
+  'overline',
+  'small',
+  'caption',
+  'body',
+  'subhead',
+  'heading',
+  'title',
+  'display',
+];
 
 /** Rider app: "bumps every step up one size for reading on a moving bike". */
 export function riderVariant(v: TypeVariant): TypeVariant {

@@ -18,8 +18,19 @@ export type IconName = keyof typeof icons;
 
 export function Icon({ name, color, size = 22 }: { name: IconName; color: string; size?: number }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-      {(icons[name] as Shape[]).map((s, i) => ('d' in s ? <Path key={i} d={s.d} /> : <Circle key={i} cx={s.cx} cy={s.cy} r={s.r} />))}
+    <Svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {(icons[name] as Shape[]).map((s, i) =>
+        'd' in s ? <Path key={i} d={s.d} /> : <Circle key={i} cx={s.cx} cy={s.cy} r={s.r} />,
+      )}
     </Svg>
   );
 }

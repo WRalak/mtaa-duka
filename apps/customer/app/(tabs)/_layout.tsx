@@ -14,10 +14,25 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: ({ color }) => <Icon name="home" color={String(color)} /> }} />
-      <Tabs.Screen name="orders" options={{ title: 'Orders', tabBarIcon: ({ color }) => <Icon name="receipt" color={String(color)} /> }} />
-      <Tabs.Screen name="help" options={{ title: 'Help', tabBarIcon: ({ color }) => <Icon name="chat" color={String(color)} /> }} />
-      <Tabs.Screen name="me" options={{ title: 'Me', tabBarIcon: ({ color }) => <Icon name="person" color={String(color)} /> }} />
+      <Tabs.Screen
+        name="index"
+        options={{ title: 'Home', tabBarIcon: ({ color }) => <Icon name="home" color={String(color)} /> }}
+      />
+      <Tabs.Screen
+        name="orders"
+        options={{
+          title: 'Orders',
+          tabBarIcon: ({ color }) => <Icon name="receipt" color={String(color)} />,
+        }}
+      />
+      <Tabs.Screen
+        name="help"
+        options={{ title: 'Help', tabBarIcon: ({ color }) => <Icon name="chat" color={String(color)} /> }}
+      />
+      <Tabs.Screen
+        name="me"
+        options={{ title: 'Me', tabBarIcon: ({ color }) => <Icon name="person" color={String(color)} /> }}
+      />
     </Tabs>
   );
 }

@@ -43,7 +43,14 @@ export function canTransition(from: OrderStatus, to: OrderStatus, actor: Actor):
   return transitions.some((t) => t.from === from && t.to === to && t.actors.includes(actor));
 }
 
-export function assertTransition(from: OrderStatus, to: OrderStatus, actor: Actor, reasonCode?: string | null): void {
-  if (!canTransition(from, to, actor)) throw new TransitionError(`${actor} cannot move an order from ${from} to ${to}`);
-  if (statesNeedingReason.includes(to) && !reasonCode) throw new TransitionError(`moving to ${to} needs a reason code`);
+export function assertTransition(
+  from: OrderStatus,
+  to: OrderStatus,
+  actor: Actor,
+  reasonCode?: string | null,
+): void {
+  if (!canTransition(from, to, actor))
+    throw new TransitionError(`${actor} cannot move an order from ${from} to ${to}`);
+  if (statesNeedingReason.includes(to) && !reasonCode)
+    throw new TransitionError(`moving to ${to} needs a reason code`);
 }

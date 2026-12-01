@@ -10,8 +10,17 @@ export async function currentPaymentsMode(db: Db) {
     getConfig<string | null>(db, 'payments.legal_signoff_ref'),
     getConfig<string | null>(db, 'payments.safaricom_signoff_ref'),
   ]);
-  const effective = effectivePaymentsMode({ mode: mode.value, legalSignoffRef: legal.value, safaricomSignoffRef: saf.value });
-  return { mode: effective, movesRealMoney: movesRealMoney(effective), legalSignoff: Boolean(legal.value), safaricomSignoff: Boolean(saf.value) };
+  const effective = effectivePaymentsMode({
+    mode: mode.value,
+    legalSignoffRef: legal.value,
+    safaricomSignoffRef: saf.value,
+  });
+  return {
+    mode: effective,
+    movesRealMoney: movesRealMoney(effective),
+    legalSignoff: Boolean(legal.value),
+    safaricomSignoff: Boolean(saf.value),
+  };
 }
 
 export function paymentsAdminRouter(db: Db): Router {

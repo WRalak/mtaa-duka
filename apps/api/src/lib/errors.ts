@@ -1,10 +1,24 @@
 import type { ErrorCode } from '@mtaani/schemas';
 
 const statusByCode: Record<ErrorCode, number> = {
-  VALIDATION_FAILED: 400, UNAUTHENTICATED: 401, MFA_REQUIRED: 403, FORBIDDEN: 403, NOT_FOUND: 404, RATE_LIMITED: 429,
-  CONFLICT: 409, IDEMPOTENCY_KEY_REQUIRED: 400, IDEMPOTENCY_KEY_REUSED: 409, IDEMPOTENCY_IN_PROGRESS: 409,
-  APPROVAL_REQUIRED: 409, SELF_APPROVAL_FORBIDDEN: 403, ROLE_NOT_ALLOWED: 403, APPROVAL_NOT_PENDING: 409,
-  PAYMENTS_DISABLED: 503, FEATURE_DISABLED: 503, SERVICE_UNAVAILABLE: 503, INTERNAL: 500,
+  VALIDATION_FAILED: 400,
+  UNAUTHENTICATED: 401,
+  MFA_REQUIRED: 403,
+  FORBIDDEN: 403,
+  NOT_FOUND: 404,
+  RATE_LIMITED: 429,
+  CONFLICT: 409,
+  IDEMPOTENCY_KEY_REQUIRED: 400,
+  IDEMPOTENCY_KEY_REUSED: 409,
+  IDEMPOTENCY_IN_PROGRESS: 409,
+  APPROVAL_REQUIRED: 409,
+  SELF_APPROVAL_FORBIDDEN: 403,
+  ROLE_NOT_ALLOWED: 403,
+  APPROVAL_NOT_PENDING: 409,
+  PAYMENTS_DISABLED: 503,
+  FEATURE_DISABLED: 503,
+  SERVICE_UNAVAILABLE: 503,
+  INTERNAL: 500,
 };
 
 /** Plain-language default messages. Clients rely on `code`; messages may be shown to staff. */
@@ -22,7 +36,11 @@ const defaultMessage: Partial<Record<ErrorCode, string>> = {
 
 export class AppError extends Error {
   readonly status: number;
-  constructor(readonly code: ErrorCode, message?: string, readonly details?: Record<string, unknown>) {
+  constructor(
+    readonly code: ErrorCode,
+    message?: string,
+    readonly details?: Record<string, unknown>,
+  ) {
     super(message ?? defaultMessage[code] ?? code);
     this.status = statusByCode[code];
   }

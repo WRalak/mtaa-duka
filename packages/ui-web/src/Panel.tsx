@@ -1,6 +1,14 @@
 import { formatKsh } from '@mtaani/domain';
 
-export function Panel({ title, aside, children }: { title: string; aside?: React.ReactNode; children: React.ReactNode }) {
+export function Panel({
+  title,
+  aside,
+  children,
+}: {
+  title: string;
+  aside?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
     <section className="flex min-w-0 flex-col rounded-[14px] border border-line bg-white">
       <header className="flex items-center gap-3 border-b border-line-2 px-[18px] py-3.5">
@@ -12,7 +20,15 @@ export function Panel({ title, aside, children }: { title: string; aside?: React
   );
 }
 
-export function KpiCard({ label, value, note }: { label: string; value: React.ReactNode; note?: React.ReactNode }) {
+export function KpiCard({
+  label,
+  value,
+  note,
+}: {
+  label: string;
+  value: React.ReactNode;
+  note?: React.ReactNode;
+}) {
   return (
     <div className="flex flex-col gap-1.5 rounded-[14px] border border-line bg-white p-4">
       <span className="text-[13px] text-ink-3">{label}</span>

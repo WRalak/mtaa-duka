@@ -1,6 +1,8 @@
 # 3 · Database requirements
 
-Updated 2026-12-01 for the approved decisions (`00-decisions-log.md`): flat 8% commission with half-up rounding per shop (D-2, D-3), restricted automatic holds and no automatic release (D-4, D-5), maker-checker (D-6), B2C float monitoring and reconciliation (D-10). Section numbers below keep the original 2.x numbering.
+**Built in Phase 0** (`supabase/migrations/20261201000100_foundation.sql`, tested in `packages/db`): profiles, user_roles, staff_members, consents, config_values (immutable once published), approval_requests (maker ≠ checker CHECK, escalation), audit_log (append-only, hash-chained, A18 filter indexes), idempotency_keys; RLS on every table. Pilot config seeded by `20261201000200_pilot_config_seed.sql`. Everything else below is built in its slice.
+
+Updated 2026-12-01 for the approved decisions (`00-decision-register.md`): flat 8% commission with half-up rounding per shop (D-2, D-3), restricted automatic holds and no automatic release (D-4, D-5), maker-checker (D-6), B2C float monitoring and reconciliation (D-10). Section numbers below keep the original 2.x numbering.
 
 Postgres 15 on Supabase, extensions: `postgis`, `pgcrypto`, `citext`, `pg_partman` (pings), `pgtap` (tests). All money is **`bigint` in cents** (`*_minor`), currency fixed `KES`; M-Pesa amounts are whole shillings, so payable, commission and payout amounts are whole shillings: commission is rounded **half up to the nearest KSh, per shop allocation** (D-3), enforced by `CHECK (amount_minor % 100 = 0)` on those columns. All timestamps `timestamptz`; business-day logic in `Africa/Nairobi`. Primary keys `uuid` (v7 where available). Human references are separate sequences: `MT-48213` (order), `SUP-77105`, `DSP-0412`, `PAY-20931`, `FR-1182`, `REV-1182`, `R-2291`.
 
@@ -121,11 +123,12 @@ erDiagram
 | Code | Type | Owner | Meaning |
 |---|---|---|---|
 | `mpesa_collection` | asset | platform | Paybill/Till balance at Safaricom |
-| `mpesa_disbursement` | asset | platform | B2C utility account float |
+| `b2c_float` | asset | platform | B2C utility account float |
+| `bank_settlement` | asset | platform | Mtaani bank account that receives Paybill settlements and funds B2C top-ups (route to confirm, S-1/S-2) |
 | `payout_in_transit` | asset | platform | B2C sent, result pending |
 | `customer_escrow` | liability | order | Money held for an order until delivery confirmation |
 | `customer_refund_payable` | liability | customer | Refunds approved, not yet paid out |
-| `unmatched_receipts` | liability | platform | Suspense: unmatched / mismatched / duplicate receipts |
+| `unapplied_receipts` | liability | platform | Suspense: unmatched / mismatched / duplicate receipts |
 | `shop_payable` | liability | shop | Owed to a shop (may go debit = shop owes Mtaani after a shop-liable refund) |
 | `rider_payable` | liability | rider | Owed to a rider |
 | `rev_commission` | revenue | platform | Commission on goods (rate per category) |
@@ -142,19 +145,20 @@ erDiagram
 | Rule | Debit | Credit | Example (MT-48213, KSh) |
 |---|---|---|---|
 | `payment_received` | mpesa_collection | customer_escrow[order] | 3,150 |
-| `payment_unmatched` | mpesa_collection | unmatched_receipts | 1,050 (mismatch) |
-| `unmatched_applied` / `unmatched_refunded` | unmatched_receipts | customer_escrow / customer_refund_payable | |
+| `payment_unmatched` | mpesa_collection | unapplied_receipts | 1,050 (mismatch) |
+| `unmatched_applied` / `unmatched_refunded` | unapplied_receipts | customer_escrow / customer_refund_payable | |
 | `item_refund_pre_delivery` | customer_escrow | customer_refund_payable | 750 (C25) |
 | `escrow_release_on_delivery` | customer_escrow 3,150 | shop_payable[MW] 166, [KM] 754, [JB] 690, [PG] 1,058 · rev_commission 232 (flat 8%, half up per shop) · rev_service_fee 30 · rev_delivery_fee 220 | totals must equal escrow |
 | `rider_pay_accrued` | exp_rider_pay | rider_payable[KO] | 190 |
 | `refund_shop_liable` | shop_payable[X] (refund − commission reversal) + rev_commission (reversal = old − recalculated commission) | customer_refund_payable | 111 + 9 → 120 (S15 sample; liability rule B-6 open) |
 | `refund_platform_liable` | exp_goodwill_refunds | customer_refund_payable | |
-| `refund_paid` | customer_refund_payable | mpesa_disbursement | |
+| `refund_paid` | customer_refund_payable | b2c_float | |
 | `payout_initiated` | shop_payable / rider_payable | payout_in_transit | 3,864 |
-| `payout_succeeded` | payout_in_transit | mpesa_disbursement | |
+| `payout_succeeded` | payout_in_transit | b2c_float | |
 | `payout_failed` | payout_in_transit | shop_payable / rider_payable | (reverses initiation) |
-| `mpesa_charge` | exp_mpesa_charges | mpesa_disbursement | |
-| `treasury_float_move` | mpesa_disbursement | mpesa_collection | only from a completed `float_transfers` request (Finance + second approver, Safaricom reference, balance check) |
+| `mpesa_charge` | exp_mpesa_charges | b2c_float | |
+| `paybill_settlement` | bank_settlement | mpesa_collection | per bank statement line, after reconciliation |
+| `float_topup_confirmed` | b2c_float | bank_settlement | only from a completed `float_transfers` request (Finance + second approver, Safaricom reference, balance check) |
 | `manual_adjustment` | any | any | requires `approval_id`; original kept |
 
 The **order money record** (A08) is a query over `journal_lines` joined to `order_approvals` and `mpesa_transactions`: asked, received, goods per shop, delivery fee, service fee, commission, owed per shop/rider, refunds, outstanding.
@@ -178,11 +182,13 @@ The **order money record** (A08) is a query over `journal_lines` joined to `orde
 | `refund_requests` | `id`, `order_id`, `customer_id`, `reason` (`missing/damaged/wrong_item/short_weight/not_supplied/not_received`), `evidence_paths`, `status` (`submitted/awaiting_shop/shop_agreed/contested/decided/paid/declined`), `shop_response`, `liability` (`shop/platform/split`), `decided_by`, `approval_id`, `amount_minor` | amount > role limit ⇒ approval_id NOT NULL |
 | `refund_lines` | `refund_id`, `allocation_line_id`, `qty`, `amount_minor` | ≤ supplied |
 | `payout_destinations` | `payee_type`, `payee_id`, `kind` (`mpesa_phone/till/paybill`), `value_enc`, `value_masked`, `status` (`pending_owner_otp/pending_staff_check/verified/rejected`), `verified_by`, `verified_at`, `replaced_at` | one `verified` active per payee |
-| `fund_holds` | `ref` H-, `amount_minor`, `subject_type` (`payout/refund/unmatched_receipt/settlement_batch`), `subject_id`, `account_type`, `account_id`, `transaction_ref`, `trigger` (`critical_alert/payout_detail_change/payment_integrity/settlement_integrity/manual`), `reason`, `risk_alert_id`, `case_id`, `initiated_by_policy`, `initiated_by_user`, `placement_approval_id`, `status` (`held/release_requested/released/kept/converted_to_refund/converted_to_loss`), `outcome`, `placed_at`, `resolved_at`, `resolution_approval_id` | CHECK `trigger='manual'` ⇒ `initiated_by_user` and `placement_approval_id` NOT NULL; CHECK system triggers ⇒ `initiated_by_policy` and (`risk_alert_id` or `transaction_ref`) NOT NULL; CHECK `status` in (released, converted_*) ⇒ `resolution_approval_id` NOT NULL. **No job or trigger ever releases a hold** (D-5). |
+| `fund_holds` | `ref` H-, `amount_minor`, `subject_type` (`payout/refund/unmatched_receipt/settlement_batch`), `subject_id`, `account_type`, `account_id`, `transaction_ref`, `trigger` (`payment_integrity_failure/account_compromise/payout_destination_compromise/coordinated_fraud/legal_instruction/manual`, D-16), `reason`, `risk_alert_id`, `case_id`, `initiated_by_policy`, `initiated_by_user`, `placement_approval_id`, `status` (`held/release_requested/released/kept/converted_to_refund/converted_to_loss`), `outcome`, `placed_at`, `resolved_at`, `resolution_approval_id` | CHECK `trigger='manual'` ⇒ `initiated_by_user` and `placement_approval_id` NOT NULL; CHECK automatic triggers ⇒ `risk_rule_ref`, `initiated_by_policy` and ≥ 1 verified row in `fund_hold_evidence` (checked by trigger) and (`transaction_ref` NOT NULL or `account_wide_justification` NOT NULL); CHECK `status` in (released, converted_*) ⇒ `resolution_approval_id` NOT NULL. **No job or trigger ever releases a hold** (D-5). |
+| `fund_hold_evidence` | `hold_id`, `kind` (provider_record_conflict, duplicate_processing, unauthorised_access, account_takeover, impersonation, payout_destination_changed, shared_identity, linked_transactions, legal_instruction_document), `verified`, `verified_by`, `ref`, `at` | append-only; mirrors `packages/domain/holds.ts` |
 | `fund_hold_events` | `hold_id`, `event`, `actor_id`/`policy`, `note`, `at` | append-only timeline (A21) |
-| `float_transfers` | `ref` FLT-, `amount_minor`, `reason`, `requested_by`, `approval_id`, `executed_by`, `safaricom_reference`, `status` (`requested/approved/executed/confirmed/rejected`), `balance_before_minor`, `balance_after_minor`, `journal_entry_id` | executed only after approval; confirmed only after a balance snapshot shows the increase |
-| `b2c_balance_snapshots` | `taken_at`, `source` (`daraja_account_balance`), `balance_minor`, `ledger_balance_minor`, `difference_minor` | difference ≠ 0 raises an integrity alert and holds the next batch (D-4c) |
-| `reconciliation_runs` / `reconciliation_items` | run per stream (STK, B2C payouts, B2C refunds, float); item: external ref, internal ref, status (`matched/unmatched/mismatch/pending`), resolution, `approval_id` | A20 |
+| `float_transfers` | `ref` FLT-, `amount_minor`, `source_account` (bank settlement), `destination_account` (B2C float), `evidence_paths`, `reason`, `requested_by`, `approval_id`, `executed_by`, `safaricom_reference`, `status` (`requested/approved/executed/confirmed/rejected`), `balance_before_minor`, `balance_after_minor`, `journal_entry_id` | executed only after approval; confirmed only after a balance snapshot shows the increase |
+| `b2c_balance_snapshots` | `taken_at`, `source` (`daraja_account_balance`), `balance_minor`, `ledger_balance_minor`, `difference_minor` | difference ≠ 0 raises an integrity alert and pauses the next batch for Finance review; it becomes a hold only on verified provider-record conflict (D-16 condition 1) |
+| `statement_imports` | `source` (paybill/b2c/bank), `period`, `file_path`, `imported_by`, `line_count`, `checksum` | one per file; duplicate checksum refused |
+| `reconciliation_runs` / `reconciliation_items` | run per source (callbacks, Paybill statement, bank settlement, B2C statement, float, ledger); item status (`matched/unmatched/duplicated/delayed/failed`); item: external ref, internal ref, status (`matched/unmatched/mismatch/pending`), resolution, `approval_id` | A20 |
 | `payout_batches` | `id`, `payee_type`, `scheduled_for`, `status`, `totals` | |
 | `payouts` | `id`, `batch_id`, `payee`, `destination_id`, `amount_minor`, `fee_minor`, `status` (`eligible/held/initiated/succeeded/failed/retrying`), `originator_conversation_id` UNIQUE, `conversation_id`, `receipt_number`, `eligibility jsonb` (snapshot of each check), `attempts` | |
 
@@ -206,7 +212,7 @@ The **order money record** (A08) is a query over `journal_lines` joined to `orde
 | `config_values` | `key`, `scope_type` (`global/neighbourhood/category`), `scope_id`, `value jsonb`, `version`, `status` (`draft/pending_approval/published/superseded`), `label` (`pilot`), `effective_from`, `approval_id` | published rows immutable |
 | `notifications` / `notification_deliveries` / `idempotency_keys` / `sms_messages` | inbox; per-channel delivery status; idempotency cache (key, user, route, request_hash, response, expires_at) | |
 
-**Seeded pilot config keys** (all labelled `pilot · not final`, values from designs Z1/A13/A15): `fees.delivery.base=13000`, `fees.delivery.per_extra_pickup=3000`, `fees.delivery.per_km_over=2000` (A13 shows a pending change to 2500), `fees.delivery.free_km=2`, `fees.service=3000`, `commission.rate_bp=800` **global, flat 8% (D-2)** — per-category commission is not implemented, `timeouts.request_window_s=600`, `timeouts.claim_hold_s=180`, `timeouts.quote_valid_s=900`, `timeouts.payment_s=600`, `timeouts.shop_confirm_paid_s=120`, `timeouts.job_offer_s=30`, `timeouts.rider_search_s=1200`, `timeouts.post_payment_choice_s=300`, `delivery.code_attempts=3`, `delivery.arrive_radius_m=150`, `matching.shop_radius_m=2000`, `orders.max_shops=4`, `payouts.shop_time=21:00`, `payouts.rider_time=22:00`, `payouts.min_minor=10000`, `refunds.limits` per role (A15: 200000 without 2nd approver), `holds.auto_triggers=[critical_alert, payout_detail_change, payment_integrity, settlement_integrity]` (D-4; not editable to include High), `float.low_balance_minor` (N-4), `approvals.due_s` (N-3).
+**Seeded pilot config keys** (all labelled `pilot · not final`, values from designs Z1/A13/A15): `fees.delivery.base=13000`, `fees.delivery.per_extra_pickup=3000`, `fees.delivery.per_km_over=2000` (A13 shows a pending change to 2500), `fees.delivery.free_km=2`, `fees.service=3000`, `commission.rate_bp=800` **global, flat 8% (D-2)** — per-category commission is not implemented, `timeouts.request_window_s=600`, `timeouts.claim_hold_s=180`, `timeouts.quote_valid_s=900`, `timeouts.payment_s=600`, `timeouts.shop_confirm_paid_s=120`, `timeouts.job_offer_s=30`, `timeouts.rider_search_s=1200`, `timeouts.post_payment_choice_s=300`, `delivery.code_attempts=3`, `delivery.arrive_radius_m=150`, `matching.shop_radius_m=2000`, `orders.max_shops=4`, `payouts.shop_time=21:00`, `payouts.rider_time=22:00`, `payouts.min_minor=10000`, `refunds.limits` per role (A15: 200000 without 2nd approver), `holds.auto_triggers=[critical_alert, payout_detail_change, payment_integrity, settlement_integrity]` (D-4; not editable to include High), `float.thresholds` (D-18: warning 30% / critical 15% of 7-day forecast, 48 h cover), `payments.mode` + sign-off refs (D-17), `approvals.due_s` (N-3).
 
 ## 2.11 RLS approach
 

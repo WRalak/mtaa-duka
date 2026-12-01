@@ -32,10 +32,16 @@ export function assessFloat(input: FloatInput, t: FloatThresholds = pilotFloatTh
   const shortfall48hKsh = Math.max(0, approvedNext48hKsh - balanceKsh);
   const reasons: string[] = [];
   if (shortfall48hKsh > 0) reasons.push('cannot cover the next 48 hours of approved payouts');
-  if (coverPctOf7d !== null && coverPctOf7d < t.criticalPctOf7d) reasons.push(`below ${t.criticalPctOf7d}% of forecast 7-day payouts`);
+  if (coverPctOf7d !== null && coverPctOf7d < t.criticalPctOf7d)
+    reasons.push(`below ${t.criticalPctOf7d}% of forecast 7-day payouts`);
   if (reasons.length) return { level: 'critical', coverPctOf7d, shortfall48hKsh, reasons };
   if (coverPctOf7d !== null && coverPctOf7d < t.warningPctOf7d) {
-    return { level: 'warning', coverPctOf7d, shortfall48hKsh, reasons: [`below ${t.warningPctOf7d}% of forecast 7-day payouts`] };
+    return {
+      level: 'warning',
+      coverPctOf7d,
+      shortfall48hKsh,
+      reasons: [`below ${t.warningPctOf7d}% of forecast 7-day payouts`],
+    };
   }
   return { level: 'ok', coverPctOf7d, shortfall48hKsh, reasons };
 }

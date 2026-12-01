@@ -1,23 +1,39 @@
 # 8 · Implementation plan
 
-Status: **direction approved 2026-12-01** (`00-decisions-log.md`). **Full implementation has not started** and starts only on the owner's go-ahead once the gates below are cleared. Section numbers inside keep the original 1.x numbering.
+Status: **Phase 0 built (2026-12-01).** Feature slices start one at a time, each only after its screens are designed and approved (D-19). Production money movement stays off until the D-17 gate. Architecture as built: `11-technical-architecture.md`.
 
-## 8.0 Gates before implementation
+## 8.0 Gates
 
 | Gate | State | Blocks |
 |---|---|---|
-| Outstanding decisions documented (`10-open-decisions.md`) | Done | — |
-| Owner go-ahead to start Phase 0 | **Waiting** | everything |
-| Satoshi font files supplied (D-12) | **Waiting** | `packages/tokens` final typography; screens can be built with tokens but not visually signed off |
-| Hosting region review + legal/DPO review (D-13, `09-hosting-data-protection.md`) | **Waiting** | creating the **production** Supabase project; any real personal data |
-| Non-production latency test projects (N-11) | Needs approval | region measurement |
-| Business decisions per slice (B-*, N-*, L-*) | Partly open | the slice named against each decision |
+| Outstanding decisions documented | Done (`00-decision-register.md`, `10-open-decisions.md`) | — |
+| Phase 0 go-ahead | **Given** and Phase 0 built | — |
+| Slice designs approved (D-19) | Slice A list in `01-screen-register.md` §1.6 | each slice |
+| Satoshi files (A-1…A-3) | Waiting; development fallback in use (D-21) | typography sign-off only |
+| Region benchmark (D-20) + data-protection review (D-13) | Tool and runbook ready; needs Supabase access and a tester in Kenya (A-6) | production Supabase project; real personal data |
+| **Escrow/licensing legal assessment (L-1) + Safaricom arrangements (S-1…S-5)** | Open — **launch-blocking** | production payments, payouts and refunds (sandbox only until then) |
+| Business decisions per slice (B-*, N-*) | Partly open | the slice named against each |
 
-Until the hosting gate clears, development uses Supabase local (Docker) and synthetic data only.
+## 8.0.2 Phase 0 — delivered
+| Item | Where | Verified by |
+|---|---|---|
+| Monorepo, tooling, CI | root, `.github/workflows/ci.yml` | lint + typecheck + tests green locally |
+| Design tokens + central font config | `packages/tokens` | 39 tests incl. every colour/radius vs `mtaani.css` |
+| Shared schemas | `packages/schemas` | 11 tests (Kenyan phone normalisation, states) |
+| Business rules | `packages/domain` | 29 tests incl. property tests (commission), all state-machine pairs, maker-checker, D-16 evidence rules, D-18 thresholds, D-17 flag |
+| Database foundations | `supabase/migrations`, `packages/db` | 15 tests against Postgres 16 (append-only + tamper detection, DB-level maker-checker, config immutability, idempotency, RLS per role, RLS on every table) |
+| API foundations | `apps/api` | 16 Supertest tests (auth, MFA, RBAC, approvals over HTTP, idempotent replay, audit visibility, payments mode, log masking); production bundle smoke-tested |
+| Worker | `apps/worker` | 3 tests incl. BullMQ against Redis and a guard that no job moves money |
+| Admin shell | `apps/admin` | `next build` (29 routes); screenshot checked against A16 sidebar |
+| Mobile shells | `apps/customer`, `apps/shop`, `apps/rider` | typecheck + `expo export --platform android` for all three |
+| Typed API client | `packages/api-client` | generated; CI drift check |
+| Region benchmark | `tools/region-benchmark`, `docs/ops/region-benchmark.md` | 2 tests; to be run from Kenya |
+
+**Not in Phase 0 (moved to Slice A):** Supabase Auth hooks (custom claims, Africa's Talking SMS), staff sign-in/TOTP UI, profile endpoints beyond `/v1/me`. **Deviation noted:** `packages/types` was folded into `packages/schemas` (types are inferred from the Zod schemas, avoiding two sources). NativeWind is not used yet; RN components use StyleSheet + tokens — confirm before Slice C whether NativeWind is still wanted.
 
 ## 8.0.1 Changes from the first plan
 - Flat 8% commission with per-shop half-up rounding (D-2, D-3) in `packages/domain/money` and the escrow-release posting rule.
-- Holds: generic `fund_holds` with three automatic triggers and no automatic release (D-4, D-5); approvals framework with escalation (D-6) moves into Phase 0 because every slice uses it.
+- Holds: generic `fund_holds`; automatic holds only on verified evidence of the five D-16 conditions, never on a score; no automatic release (D-5, D-16); approvals framework with escalation (D-6) moves into Phase 0 because every slice uses it.
 - New admin screens built in the slices that own their workflows: A16 (Phase 0/A), A18 (A), A19 (B), A20 (D/G), A21 (D/G/H), A17 (H).
 - Providers fixed: Africa's Talking (SMS), Daraja Paybill + B2C, Google Maps behind a `MapsProvider` port (D-9–D-11).
 - Satoshi only; no fallback font without approval (D-12).
@@ -150,7 +166,7 @@ S16–S19, S23–S24, R17–R18, A08 (settlements, eligibility), A06 (payout cha
 
 ### Slice H — Fraud rules, alerts, cases
 A10–A12, **A17** (cases list), C37, A05/A06/A07 risk badges. Rules engine (versioned rules with thresholds in config), signals R-01…R-12 (`07-fraud-risk-workflows.md` §7.2), alert levels + score + reasons, triage, cases with evidence/timeline/notes/assignment/escalation, decision with 2nd approver for suspend/ban, user explanation, appeal, staff-action monitoring.
-**Acceptance:** each signal has a unit test with a fixture that fires and one that doesn't; no code path restricts an account or holds money without a human decision, except the three automatic hold triggers of D-4; a High alert never creates a hold (test); every decision visible in audit log.
+**Acceptance:** each signal has a unit test with a fixture that fires and one that doesn't; no code path restricts an account or holds money without a human decision, except automatic holds that pass `evaluateAutoHold` on verified D-16 evidence; a High alert or score alone never creates a hold (test); every decision visible in audit log.
 
 ### Slice I — Reports & pilot scorecard
 A02, A14, S16, R17 aggregates. Materialised views refreshed by worker; scheduled reports (email/PDF/CSV); PRD §9 scorecard.

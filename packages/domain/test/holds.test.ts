@@ -11,7 +11,8 @@ describe('automatic holds need verified evidence (D-16)', () => {
 
   it('unverified evidence does not count', () => {
     const r = evaluateAutoHold({
-      ...base, condition: 'payment_integrity_failure',
+      ...base,
+      condition: 'payment_integrity_failure',
       evidence: [{ kind: 'provider_record_conflict', verified: false, ref: 'P-3390' }],
     });
     expect(r.allowed).toBe(false);
@@ -19,7 +20,8 @@ describe('automatic holds need verified evidence (D-16)', () => {
 
   it('confirmed payment integrity failure holds only the transaction', () => {
     const r = evaluateAutoHold({
-      ...base, condition: 'payment_integrity_failure',
+      ...base,
+      condition: 'payment_integrity_failure',
       evidence: [{ kind: 'provider_record_conflict', verified: true, ref: 'statement:2026-11-30:line-41' }],
     });
     expect(r).toEqual({ allowed: true, scope: 'transaction', notify: ['fraud_investigator'] });
@@ -34,17 +36,32 @@ describe('automatic holds need verified evidence (D-16)', () => {
 
   it('a payout number change alone is not destination compromise', () => {
     const change = { kind: 'payout_destination_changed' as const, verified: true, ref: 'PD-0912' };
-    expect(evaluateAutoHold({ ...base, condition: 'payout_destination_compromise', evidence: [change] }).allowed).toBe(false);
+    expect(
+      evaluateAutoHold({ ...base, condition: 'payout_destination_compromise', evidence: [change] }).allowed,
+    ).toBe(false);
     const takeover = { kind: 'account_takeover' as const, verified: true, ref: 'case:FR-1201:ev-3' };
-    expect(evaluateAutoHold({ ...base, condition: 'payout_destination_compromise', evidence: [change, takeover] }).allowed).toBe(true);
+    expect(
+      evaluateAutoHold({ ...base, condition: 'payout_destination_compromise', evidence: [change, takeover] })
+        .allowed,
+    ).toBe(true);
   });
 
   it('account-wide holds need a stated necessity', () => {
     const ev = [{ kind: 'unauthorised_access' as const, verified: true, ref: 'auth:session:91' }];
-    expect(evaluateAutoHold({ riskRuleRef: 'R-11', transactionRef: null, condition: 'account_compromise', evidence: ev }).allowed).toBe(false);
     expect(
       evaluateAutoHold({
-        riskRuleRef: 'R-11', transactionRef: null, condition: 'account_compromise', evidence: ev,
+        riskRuleRef: 'R-11',
+        transactionRef: null,
+        condition: 'account_compromise',
+        evidence: ev,
+      }).allowed,
+    ).toBe(false);
+    expect(
+      evaluateAutoHold({
+        riskRuleRef: 'R-11',
+        transactionRef: null,
+        condition: 'account_compromise',
+        evidence: ev,
         accountWideJustification: 'Attacker controls the payout number and every pending payout.',
       }),
     ).toMatchObject({ allowed: true, scope: 'account' });
@@ -52,7 +69,14 @@ describe('automatic holds need verified evidence (D-16)', () => {
 
   it('requires a risk-rule reference', () => {
     const ev = [{ kind: 'legal_instruction_document' as const, verified: true, ref: 'doc:court-order-12' }];
-    expect(evaluateAutoHold({ riskRuleRef: '', transactionRef: 'P-1', condition: 'legal_instruction', evidence: ev }).allowed).toBe(false);
+    expect(
+      evaluateAutoHold({
+        riskRuleRef: '',
+        transactionRef: 'P-1',
+        condition: 'legal_instruction',
+        evidence: ev,
+      }).allowed,
+    ).toBe(false);
   });
 
   it('holds never release automatically', () => {

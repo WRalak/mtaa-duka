@@ -1,4 +1,11 @@
-import { colors, nativeFontFamily, riderVariant, typeScale, type ColorToken, type TypeVariant } from '@mtaani/tokens';
+import {
+  colors,
+  nativeFontFamily,
+  riderVariant,
+  typeScale,
+  type ColorToken,
+  type TypeVariant,
+} from '@mtaani/tokens';
 import { Text as RNText, type TextProps } from 'react-native';
 import { useAppVariant } from './AppVariant';
 
@@ -23,7 +30,9 @@ export function Text({ variant = 'body', color = 'ink', tabular, style, ...rest 
           color: colors[color],
           // With Satoshi loaded the family carries the weight; on the fallback we pass fontWeight instead.
           ...(family ? { fontFamily: family } : { fontWeight: String(v.weight) as '400' }),
-          ...('uppercase' in v && v.uppercase ? { textTransform: 'uppercase' as const, letterSpacing: v.letterSpacing } : {}),
+          ...('uppercase' in v && v.uppercase
+            ? { textTransform: 'uppercase' as const, letterSpacing: v.letterSpacing }
+            : {}),
           ...(tabular ? { fontVariant: ['tabular-nums' as const] } : {}),
         },
         style,

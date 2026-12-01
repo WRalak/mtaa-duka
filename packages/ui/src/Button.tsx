@@ -25,9 +25,19 @@ export interface ButtonProps {
 }
 
 /** Primary 52 px, rider 64 px, small 40 px (Components board). One primary per screen. */
-export function Button({ label, onPress, kind = 'primary', size = 'default', disabled, busy, busyLabel, accessibilityHint }: ButtonProps) {
+export function Button({
+  label,
+  onPress,
+  kind = 'primary',
+  size = 'default',
+  disabled,
+  busy,
+  busyLabel,
+  accessibilityHint,
+}: ButtonProps) {
   const app = useAppVariant();
-  const height = size === 'small' ? sizes.buttonSmall : app === 'rider' ? sizes.buttonRider : sizes.buttonPrimary;
+  const height =
+    size === 'small' ? sizes.buttonSmall : app === 'rider' ? sizes.buttonRider : sizes.buttonPrimary;
   const l = look[kind];
   const inactive = disabled || busy;
   return (
@@ -40,7 +50,12 @@ export function Button({ label, onPress, kind = 'primary', size = 'default', dis
       hitSlop={height < sizes.minTouch ? (sizes.minTouch - height) / 2 : 0}
       style={({ pressed }) => [
         styles.base,
-        { height, backgroundColor: inactive && kind === 'primary' ? colors.line : l.bg, borderColor: l.border ?? 'transparent', opacity: pressed ? 0.85 : 1 },
+        {
+          height,
+          backgroundColor: inactive && kind === 'primary' ? colors.line : l.bg,
+          borderColor: l.border ?? 'transparent',
+          opacity: pressed ? 0.85 : 1,
+        },
       ]}
     >
       <Text variant="subhead" color={inactive && kind === 'primary' ? 'ink3' : l.fg}>
@@ -51,5 +66,13 @@ export function Button({ label, onPress, kind = 'primary', size = 'default', dis
 }
 
 const styles = StyleSheet.create({
-  base: { borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18, width: '100%', minWidth: radii.xl },
+  base: {
+    borderRadius: 14,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 18,
+    width: '100%',
+    minWidth: radii.xl,
+  },
 });

@@ -1,17 +1,33 @@
 import { z } from 'zod';
 import { ApprovalAction, ApprovalStatus, AppRole, StaffRole } from './enums';
 
-export const HealthResponse = z.object({ status: z.enum(['ok', 'degraded']), checks: z.record(z.string(), z.enum(['ok', 'fail'])) });
+export const HealthResponse = z.object({
+  status: z.enum(['ok', 'degraded']),
+  checks: z.record(z.string(), z.enum(['ok', 'fail'])),
+});
 
 export const MeResponse = z.object({
   id: z.string(),
   roles: z.array(AppRole),
   staffRole: StaffRole.nullable(),
   aal: z.enum(['aal1', 'aal2']).nullable(),
-  profile: z.object({ fullName: z.string().nullable(), locale: z.enum(['en', 'sw']), phoneMasked: z.string().nullable() }).nullable(),
+  profile: z
+    .object({
+      fullName: z.string().nullable(),
+      locale: z.enum(['en', 'sw']),
+      phoneMasked: z.string().nullable(),
+    })
+    .nullable(),
 });
 
-export const ApprovalView = z.enum(['waiting_for_me', 'pending', 'escalated', 'approved', 'rejected', 'requested_by_me']);
+export const ApprovalView = z.enum([
+  'waiting_for_me',
+  'pending',
+  'escalated',
+  'approved',
+  'rejected',
+  'requested_by_me',
+]);
 
 export const ApprovalListQuery = z.object({
   view: ApprovalView.default('waiting_for_me'),
@@ -35,7 +51,9 @@ export const Approval = z.object({
 });
 export type Approval = z.infer<typeof Approval>;
 
-export const ApprovalDecisionBody = z.object({ note: z.string().trim().min(3, 'A decision note is required.').max(2000) });
+export const ApprovalDecisionBody = z.object({
+  note: z.string().trim().min(3, 'A decision note is required.').max(2000),
+});
 
 export const AuditQuery = z.object({
   from: z.iso.datetime().optional(),

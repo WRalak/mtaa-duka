@@ -14,8 +14,19 @@ const tones = {
 export function Badge({ label, tone = 'neutral' }: { label: string; tone?: keyof typeof tones }) {
   const t = tones[tone];
   return (
-    <View style={{ backgroundColor: t.bg, borderRadius: 999, paddingHorizontal: 10, height: 24, justifyContent: 'center', alignSelf: 'flex-start' }}>
-      <Text variant="small" color={t.fg} style={{ fontWeight: '700' }}>{label}</Text>
+    <View
+      style={{
+        backgroundColor: t.bg,
+        borderRadius: 999,
+        paddingHorizontal: 10,
+        height: 24,
+        justifyContent: 'center',
+        alignSelf: 'flex-start',
+      }}
+    >
+      <Text variant="small" color={t.fg} style={{ fontWeight: '700' }}>
+        {label}
+      </Text>
     </View>
   );
 }
@@ -24,7 +35,17 @@ export function Badge({ label, tone = 'neutral' }: { label: string; tone?: keyof
 export function RiskBadge({ level }: { level: RiskLevel }) {
   const r = risk[level];
   return (
-    <View accessibilityLabel={`${r.label} risk`} style={{ backgroundColor: r.bg, borderRadius: 999, paddingHorizontal: 10, height: 24, justifyContent: 'center', alignSelf: 'flex-start' }}>
+    <View
+      accessibilityLabel={`${r.label} risk`}
+      style={{
+        backgroundColor: r.bg,
+        borderRadius: 999,
+        paddingHorizontal: 10,
+        height: 24,
+        justifyContent: 'center',
+        alignSelf: 'flex-start',
+      }}
+    >
       <Text variant="small" style={{ color: r.fg, fontWeight: '700' }}>{`${r.shape} ${r.label}`}</Text>
     </View>
   );

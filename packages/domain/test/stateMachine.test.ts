@@ -7,10 +7,12 @@ const actors = ['system', 'customer', 'staff'] as const;
 
 describe('order state machine', () => {
   it('only allows listed transitions (every pair × actor checked)', () => {
-    for (const from of all) for (const to of all) for (const a of actors) {
-      const listed = transitions.some((t) => t.from === from && t.to === to && t.actors.includes(a));
-      expect(canTransition(from, to, a)).toBe(listed);
-    }
+    for (const from of all)
+      for (const to of all)
+        for (const a of actors) {
+          const listed = transitions.some((t) => t.from === from && t.to === to && t.actors.includes(a));
+          expect(canTransition(from, to, a)).toBe(listed);
+        }
   });
 
   it('terminal states have no exits', () => {
@@ -24,7 +26,9 @@ describe('order state machine', () => {
 
   it('cancelled and under_review need a reason code', () => {
     expect(() => assertTransition('waiting_for_shops', 'cancelled', 'customer')).toThrow(TransitionError);
-    expect(() => assertTransition('waiting_for_shops', 'cancelled', 'customer', 'customer_cancelled')).not.toThrow();
+    expect(() =>
+      assertTransition('waiting_for_shops', 'cancelled', 'customer', 'customer_cancelled'),
+    ).not.toThrow();
     expect(() => assertTransition('awaiting_payment', 'under_review', 'system')).toThrow(TransitionError);
   });
 

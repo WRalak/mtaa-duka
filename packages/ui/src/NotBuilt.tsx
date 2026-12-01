@@ -4,7 +4,10 @@ import { Screen, StateMessage } from './Surfaces';
 export function NotBuilt({ screen, title, slice }: { screen: string; title: string; slice: string }) {
   return (
     <Screen style={{ justifyContent: 'center' }}>
-      <StateMessage title={title} body={`Screen ${screen} is built in slice ${slice} from the approved design.`} />
+      <StateMessage
+        title={title}
+        body={`Screen ${screen} is built in slice ${slice} from the approved design.`}
+      />
     </Screen>
   );
 }

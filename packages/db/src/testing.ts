@@ -13,17 +13,25 @@ export async function resetTestDatabase(db: Db): Promise<void> {
   await db.query(`drop schema if exists public cascade; drop schema if exists app cascade; drop schema if exists auth cascade;
                   create schema public; grant all on schema public to public;`);
   await db.query(readFileSync(join(repoRoot, 'supabase', 'tests', 'supabase-shim.sql'), 'utf8'));
-  for (const f of readdirSync(migrationsDir).filter((x) => x.endsWith('.sql')).sort()) {
+  for (const f of readdirSync(migrationsDir)
+    .filter((x) => x.endsWith('.sql'))
+    .sort()) {
     await db.query(readFileSync(join(migrationsDir, f), 'utf8'));
   }
 }
 
 export function testDatabaseUrl(): string {
   const url = process.env.TEST_DATABASE_URL;
-  if (!url) throw new Error('TEST_DATABASE_URL is not set. Run `pnpm db:test:start` and export the printed variables.');
+  if (!url)
+    throw new Error(
+      'TEST_DATABASE_URL is not set. Run `pnpm db:test:start` and export the printed variables.',
+    );
   return url;
 }
 
 export async function createAuthUser(db: Db, id: string, email?: string): Promise<void> {
-  await db.query('insert into auth.users (id, email) values ($1, $2) on conflict do nothing', [id, email ?? null]);
+  await db.query('insert into auth.users (id, email) values ($1, $2) on conflict do nothing', [
+    id,
+    email ?? null,
+  ]);
 }

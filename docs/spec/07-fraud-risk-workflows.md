@@ -1,10 +1,10 @@
 # 7 · Fraud and risk workflows
 
-Applies PRD §5, D-4, D-5, D-6. Screens: A10 (overview), A17 (cases list), A11 (case), A12 (signals), A21 (holds), A16 (approvals), A18 (audit), C37 (explain), CP-11 (appeal, pending design).
+Applies PRD §5, D-4 (High → verification), D-5, D-6, D-16. Screens: A10 (overview), A17 (cases list), A11 (case), A12 (signals), A21 (holds), A16 (approvals), A18 (audit), C37 (explain), CP-11 (appeal, pending design).
 
 ## 7.1 Principles
 - A score is a reason to look, never proof. The UI never calls anyone a fraudster.
-- Only an authorised person can restrict accounts, approve refunds or hold settlements — **except** the three automatic hold triggers in D-4, which are temporary and always go to a person.
+- Only an authorised person can restrict accounts, approve refunds or hold settlements — **except** automatic holds backed by verified evidence of one of the five D-16 conditions. Those are temporary, notify fraud staff and always go to a person.
 - Held money is never released automatically (D-5).
 - Severe outcomes need a second approver; nobody approves their own action (D-6).
 - People get a fair way to explain (C37) and to appeal.
@@ -32,12 +32,17 @@ Rules are versioned; thresholds and points are config, edited with approval (scr
 |---|---|---|---|
 | ● Low | Nothing unusual | Record only | Not held |
 | ▲ Medium | Unusual, may be legitimate | Monitor; optional extra check | Not held |
-| ◆ High | Stronger reason for concern | **Extra verification or manual investigation**: refund/payout needs a person's decision before it is paid; alert must be triaged | **Not frozen** (D-4) |
-| ■ Critical | Money, account or delivery at serious risk | Urgent escalation; case opened automatically | **Automatic temporary hold** of the specific money at risk **if the risk is credible** (definition: N-1) |
+| ◆ High | Stronger reason for concern | **Extra verification, monitoring and manual review**: the related refund, payout or approval needs a staff decision that records the alert was reviewed | **Not held automatically** |
+| ■ Critical | Serious risk | Urgent escalation; case opened automatically | Held automatically **only** if a D-16 condition is verified (below) |
 
-Separately from risk levels, two non-score triggers also hold money automatically: **payout detail changes** (R-10, regardless of level) and **confirmed payment/settlement integrity problems** (R-08, R-09, ledger-vs-balance differences, unknown B2C results).
+**A score never holds money on its own (D-16).** An automatic temporary hold needs verified evidence of at least one of:
+1. **Payment-integrity failure** — a callback, transaction reference or settlement record conflicts with verified provider records (tampering, duplicate processing, unauthorised movement).
+2. **Account compromise** — evidence of unauthorised access to a shop, rider or staff account able to receive or move money.
+3. **Payout-destination compromise** — a payout account change *accompanied by* credible evidence of takeover, impersonation or unauthorised access. A change on its own is a verification step, not a hold (I-1).
+4. **Coordinated fraud** — multiple independent verified signals linking accounts, orders or transactions, backed by transaction or identity evidence.
+5. **Legal or regulatory instruction** to restrict funds or transactions.
 
-"High → extra verification" means, concretely: the action the alert relates to (refund approval, payout, verification approval) cannot complete without a staff decision that records the alert was reviewed. Funds stay where they are in the normal flow; nothing is moved to a hold.
+Implemented and tested in `packages/domain/holds.ts` (`evaluateAutoHold`): unverified evidence doesn't count; coordinated fraud needs ≥ 2 independent verified items; destination compromise needs the change plus takeover evidence; a risk-rule reference is mandatory; scope is the affected transaction unless account-wide necessity is stated; fraud investigators are notified.
 
 ## 7.4 Alert triage (A10)
 New alert → shown with score, level and reasons (each signal and its points) → staff **dismiss with reason** (feeds rule tuning) or **open/link a case** (A17). Critical alerts open a case automatically. Triage SLAs: N-3.
@@ -60,7 +65,12 @@ New alert → shown with score, level and reasons (each signal and its points) �
 The user is told the decision in plain language and how to appeal (window shown in A11: 14 days — confirm, N-9).
 
 ## 7.7 Holds (A21)
-Every hold stores: reason, related account, related transaction, risk event (alert/rule), initiating system policy or administrator, approving administrator (for manual holds and for releases), timestamps (placed, reviewed, released), and investigation outcome. Lifecycle: `held → release_requested → released | kept | converted_to_refund | converted_to_loss`. Each transition after `held` is a maker-checker action in A16. There is no timer that releases money; overdue reviews escalate instead.
+Every hold stores: reason, supporting evidence (kind, reference, who verified it), linked transaction or account, risk-rule reference, condition (1–5 or manual), initiating system or administrator, approving administrator (manual holds and every outcome), timestamps, and investigation outcome.
+- **Scope:** only the affected transaction or payout; the whole account only when necessary and justified in writing.
+- **Lifecycle:** `held → release_requested → released | kept | converted_to_refund | converted_to_loss`. Every step after `held` is a maker-checker action in A16.
+- **No expiry, no automatic release** (D-5). Overdue reviews escalate to a Super admin instead.
+- **Manual holds** by authorised staff (e.g. a High alert under investigation) need a second approver (I-3).
+- Full immutable trail in the audit log (A18).
 
 ## 7.8 Explain and appeal
 - **Explain (C37):** when a restriction or review affects a user, they see a neutral message, a reference (REV-) and a due date, and can send text and attachments. Shops and riders need the same (SP-5, RP-9 pending).
@@ -73,4 +83,4 @@ R-11 watches staff behaviour from the audit log. Alerts about a staff member are
 Payment mismatches, confirmed fraud losses, time to investigate, incorrect flags (dismissed / total), refund abuse — shown on A02 scorecard and A14.
 
 ## 7.11 Not decided
-N-1 definition of "credible risk" for Critical auto-holds; N-3 triage, case and approval SLAs and escalation chain; N-9 appeal window and reviewer rule; restriction durations; rule thresholds and points for the pilot.
+N-3 triage, case and approval SLAs and escalation chain; N-9 appeal window and reviewer rule; restriction durations; rule thresholds and points for the pilot.

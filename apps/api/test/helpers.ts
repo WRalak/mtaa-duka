@@ -10,12 +10,22 @@ import { createLogger } from '../src/lib/logger';
 export const SECRET = 'test-secret-test-secret-test-secret-123';
 
 export function testEnv() {
-  return loadEnv({ NODE_ENV: 'test', DATABASE_URL: testDatabaseUrl(), SUPABASE_JWT_SECRET: SECRET, LOG_LEVEL: 'info' });
+  return loadEnv({
+    NODE_ENV: 'test',
+    DATABASE_URL: testDatabaseUrl(),
+    SUPABASE_JWT_SECRET: SECRET,
+    LOG_LEVEL: 'info',
+  });
 }
 
 export function captureLogger() {
   const lines: string[] = [];
-  const stream = new Writable({ write(chunk, _e, cb) { lines.push(String(chunk)); cb(); } });
+  const stream = new Writable({
+    write(chunk, _e, cb) {
+      lines.push(String(chunk));
+      cb();
+    },
+  });
   return { logger: createLogger('info', stream), lines };
 }
 
@@ -37,7 +47,11 @@ export interface TokenOpts {
 }
 
 export async function token(o: TokenOpts = {}) {
-  return new SignJWT({ role: 'authenticated', aal: o.aal ?? 'aal1', app_metadata: { app_roles: o.roles ?? ['customer'], staff_role: o.staffRole ?? null } })
+  return new SignJWT({
+    role: 'authenticated',
+    aal: o.aal ?? 'aal1',
+    app_metadata: { app_roles: o.roles ?? ['customer'], staff_role: o.staffRole ?? null },
+  })
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject(o.sub ?? randomUUID())
     .setAudience('authenticated')

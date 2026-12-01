@@ -13,15 +13,21 @@ const Env = z
     SUPABASE_JWT_ISSUER: z.string().optional(),
     CORS_ORIGINS: z.string().default(''),
   })
-  .refine((e) => e.SUPABASE_JWT_SECRET || e.SUPABASE_JWKS_URL, { message: 'Set SUPABASE_JWT_SECRET or SUPABASE_JWKS_URL' })
-  .refine((e) => e.NODE_ENV !== 'production' || e.REDIS_URL, { message: 'REDIS_URL is required in production (rate limits)' });
+  .refine((e) => e.SUPABASE_JWT_SECRET || e.SUPABASE_JWKS_URL, {
+    message: 'Set SUPABASE_JWT_SECRET or SUPABASE_JWKS_URL',
+  })
+  .refine((e) => e.NODE_ENV !== 'production' || e.REDIS_URL, {
+    message: 'REDIS_URL is required in production (rate limits)',
+  });
 
 export type Env = z.infer<typeof Env>;
 
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
   const parsed = Env.safeParse(source);
   if (!parsed.success) {
-    throw new Error(`Invalid environment: ${parsed.error.issues.map((i) => `${i.path.join('.') || 'env'}: ${i.message}`).join('; ')}`);
+    throw new Error(
+      `Invalid environment: ${parsed.error.issues.map((i) => `${i.path.join('.') || 'env'}: ${i.message}`).join('; ')}`,
+    );
   }
   return parsed.data;
 }

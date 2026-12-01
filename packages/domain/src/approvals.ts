@@ -32,14 +32,16 @@ export interface Decider {
 }
 
 export type DecisionCheck =
-  | { ok: true }
-  | { ok: false; code: 'SELF_APPROVAL_FORBIDDEN' | 'ROLE_NOT_ALLOWED' | 'APPROVAL_NOT_PENDING' };
+  { ok: true } | { ok: false; code: 'SELF_APPROVAL_FORBIDDEN' | 'ROLE_NOT_ALLOWED' | 'APPROVAL_NOT_PENDING' };
 
 /** Rules for deciding (approve or reject) a request. Escalated requests go to Super admins only. */
 export function checkDecision(approval: ApprovalForDecision, decider: Decider): DecisionCheck {
-  if (approval.status !== 'pending' && approval.status !== 'escalated') return { ok: false, code: 'APPROVAL_NOT_PENDING' };
+  if (approval.status !== 'pending' && approval.status !== 'escalated')
+    return { ok: false, code: 'APPROVAL_NOT_PENDING' };
   if (approval.requestedBy === decider.userId) return { ok: false, code: 'SELF_APPROVAL_FORBIDDEN' };
-  const allowed: readonly StaffRole[] = approval.status === 'escalated' ? ['super_admin'] : checkerRoles[approval.action];
-  if (!decider.staffRole || !allowed.includes(decider.staffRole)) return { ok: false, code: 'ROLE_NOT_ALLOWED' };
+  const allowed: readonly StaffRole[] =
+    approval.status === 'escalated' ? ['super_admin'] : checkerRoles[approval.action];
+  if (!decider.staffRole || !allowed.includes(decider.staffRole))
+    return { ok: false, code: 'ROLE_NOT_ALLOWED' };
   return { ok: true };
 }

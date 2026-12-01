@@ -18,12 +18,22 @@ export function approvalsRouter(db: Db): Router {
     if (!row) throw new AppError('NOT_FOUND');
     res.json(strip(row));
   });
-  for (const [path, decision] of [['approve', 'approved'], ['reject', 'rejected']] as const) {
+  for (const [path, decision] of [
+    ['approve', 'approved'],
+    ['reject', 'rejected'],
+  ] as const) {
     r.post(`/:ref/${path}`, idempotent(db), async (req, res) => {
       const body = ApprovalDecisionBody.parse(req.body);
       const a = req.auth!;
       try {
-        const row = await decideApproval(db, String(req.params.ref), decision, { userId: a.userId, staffRole: a.staffRole }, body.note, req.id);
+        const row = await decideApproval(
+          db,
+          String(req.params.ref),
+          decision,
+          { userId: a.userId, staffRole: a.staffRole },
+          body.note,
+          req.id,
+        );
         res.json(strip(row));
       } catch (e) {
         if (e instanceof ApprovalDecisionError) throw new AppError(e.code);

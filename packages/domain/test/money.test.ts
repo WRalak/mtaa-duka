@@ -1,6 +1,12 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { allocationCommission, formatKsh, MoneyError, recalculateAfterReduction, roundHalfUpKsh } from '../src';
+import {
+  allocationCommission,
+  formatKsh,
+  MoneyError,
+  recalculateAfterReduction,
+  roundHalfUpKsh,
+} from '../src';
 
 describe('commission: flat 8%, half up, per shop (D-2, D-3)', () => {
   it('reproduces the MT-48213 money record on A08', () => {

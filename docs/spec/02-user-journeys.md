@@ -86,27 +86,26 @@ Rider submits documents (R01, R02) → A04 "Riders" → **A19**: per-document ap
 4. If not decided by its due time (N-3), it becomes **Escalated** and moves to a Super admin.
 5. Every step is in the audit log (A18).
 
-## J11 · Payout detail change (shop or rider)
-S23 (owner enters new number → code to owner's registered phone) → SYS places an **automatic hold** on the payee's next payout (D-4b) → S24 shows the pause → Ops calls the owner on the old number and records the result → Ops requests release in A21 → Finance approves in A16 → payout runs in the next settlement. "I didn't make this change" (S24) opens a case (A17) and keeps the hold.
+## J11 · Payout destination change (shop or rider)
+S23 (owner enters new number → code to owner's registered phone) → change goes to verification (A06, approval `payout_destination.verify`, maker-checker in A16) → until verified, payouts to that payee fail the "destination verified" settlement check and wait (S24) — **not a hold** (I-1) → once verified, the next settlement pays. If there is credible evidence of takeover, impersonation or unauthorised access, the affected payout is held automatically (D-16 condition 3) and a case opens. "I didn't make this change" (S24) opens a case.
 
 ## J12 · Hold and release (A21)
 | Trigger | Placed by | Then |
 |---|---|---|
-| Critical alert with credible risk (definition N-1) | System, automatically | Case opened/linked (A17); urgent escalation |
-| Payout detail change | System, automatically | J11 |
-| Payment/settlement integrity problem (amount mismatch, duplicate reference, ledger vs balance difference) | System, automatically | Finance investigates (A08/A20) |
-| Any other reason | Staff, with second approver (A16) | Case reference required |
-Release or any other outcome (refund, convert to loss, keep): requested by one authorised person, approved by another (A16). **Never automatic.** Hold record keeps reason, account/transaction, risk event, initiator, approver, timestamps, outcome.
+| Verified evidence of a D-16 condition (payment-integrity failure, account compromise, payout-destination compromise, coordinated fraud, legal instruction) | System, automatically, after `evaluateAutoHold` passes | Fraud staff notified; case opened/linked (A17); human review |
+| Any other reason (e.g. High alert under investigation) | Staff, with a second approver (A16) | Case reference required |
+A risk score alone never places a hold. Release or any other outcome is requested by one authorised person and approved by another (A16). **Never automatic, never on a timer.**
 
 ## J13 · Settlement run
 Daily schedule (shops then riders; times are config). For each payee: delivered/eligible orders → ledger payable → checks (eligible, amount matches ledger, payout details verified, no open dispute/risk review, no hold) → B2C → result callback → ledger. Failed/timeout → status query → retry. Ineligible payees are skipped with the reason recorded. Shown in A08 (operations), S18/S19 and R17 (payees).
 
-## J14 · B2C float replenishment and reconciliation (A20)
-1. Balance monitor polls Daraja account balance; compares with ledger; alerts below the low-balance level (N-4) and on any difference.
-2. Finance requests a top-up (amount, reason) → second approver in A16.
-3. Authorised signatory performs the transfer (method N-4) and enters the Safaricom reference.
-4. Balance check confirms the new balance → ledger treasury entry posted → request complete.
-5. Daily reconciliation compares Safaricom records with Mtaani records for STK collections, B2C payouts, B2C refunds and float moves; each difference is resolved with a new approved entry or linked to a case. Nothing is edited.
+## J14 · B2C float management and reconciliation (A20)
+1. Monitor: Daraja balance vs ledger; cover vs the 7-day forecast and the next 48 h of approved payouts → OK / Warning (< 30%) / Critical (< 15% or 48 h not covered).
+2. Finance operator requests a top-up with amount, source (bank settlement account), destination (B2C float), reason and evidence.
+3. A **separate** finance approver approves in A16.
+4. Authorised signatory makes the bank transfer through the agreed Safaricom/bank process and records the reference.
+5. Balance check confirms → ledger entry → complete. Nothing is automated.
+6. Daily statement imports (Paybill, B2C, bank) and reconciliation of callbacks, orders, statements, bank settlements, payouts and the ledger; unmatched, duplicated, delayed and failed items go to Finance. A payout counts only when result callback and statement agree.
 
 ## J15 · Fraud investigation
 Rule fires (score + reasons) → alert in A10 → triage: dismiss with reason or open case (A17) → evidence and signals (A11, A12) → contact people; affected user can explain (C37) → decision with proportionate outcome; suspend/ban need a second approver (A16) → user told and given appeal route (CP-11) → appeal reviewed by someone other than the original investigator (N-9) → rule tuned if false positive.

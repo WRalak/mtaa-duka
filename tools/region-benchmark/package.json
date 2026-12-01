@@ -1,0 +1,15 @@
+{
+  "name": "@mtaani/region-benchmark",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Compare temporary Supabase projects (Frankfurt vs Singapore) from a Kenyan network. Fake data only.",
+  "scripts": {
+    "bench": "tsx src/bench.ts",
+    "compare": "tsx src/compare.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": { "@supabase/supabase-js": "^2.120.0", "pg": "^8.23.1" },
+  "devDependencies": { "@mtaani/config": "workspace:*", "@types/node": "^22.0.0", "@types/pg": "^8.23.1", "tsx": "^4.23.15", "typescript": "5.9.3", "vitest": "^5.1.2" }
+}

@@ -13,11 +13,19 @@ const config: ExpoConfig = {
   userInterfaceStyle: 'light',
   android: {
     package: 'ke.mtaani.duka',
-    permissions: ["CAMERA", "POST_NOTIFICATIONS"],
-    blockedPermissions: ["android.permission.ACCESS_BACKGROUND_LOCATION", "android.permission.ACCESS_FINE_LOCATION"],
+    permissions: ['CAMERA', 'POST_NOTIFICATIONS'],
+    blockedPermissions: [
+      'android.permission.ACCESS_BACKGROUND_LOCATION',
+      'android.permission.ACCESS_FINE_LOCATION',
+    ],
   },
   ios: { bundleIdentifier: 'ke.mtaani.duka', supportsTablet: false },
-  plugins: ['expo-router', 'expo-font', ['expo-splash-screen', { backgroundColor: '#F7F5EF' }], ...([["expo-notifications", {"sounds": []}]] as [string, Record<string, unknown>][])],
+  plugins: [
+    'expo-router',
+    'expo-font',
+    ['expo-splash-screen', { backgroundColor: '#F7F5EF' }],
+    ...([['expo-notifications', { sounds: [] }]] as [string, Record<string, unknown>][]),
+  ],
   experiments: { typedRoutes: true },
   extra: { appEnv: env, apiUrl: process.env.EXPO_PUBLIC_API_URL ?? null },
 };

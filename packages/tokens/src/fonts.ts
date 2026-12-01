@@ -4,7 +4,8 @@ import { satoshiFiles, type FontWeight } from './typography';
 export type FontStatus = 'ready' | 'awaiting-files';
 
 /** Centralised font state. Screens never reference font files directly. */
-export const fontStatus: FontStatus = Object.keys(manifest).length === Object.keys(satoshiFiles).length ? 'ready' : 'awaiting-files';
+export const fontStatus: FontStatus =
+  Object.keys(manifest).length === Object.keys(satoshiFiles).length ? 'ready' : 'awaiting-files';
 
 /**
  * Family name to use for a given weight on native platforms.

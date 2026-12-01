@@ -8,7 +8,9 @@ const env = loadEnv();
 const logger = createLogger(env.LOG_LEVEL);
 const db = createPool(env.DATABASE_URL);
 const redis = env.REDIS_URL ? new Redis(env.REDIS_URL, { maxRetriesPerRequest: 2 }) : undefined;
-const server = createApp({ env, db, logger, redis }).listen(env.PORT, () => logger.info({ port: env.PORT }, 'api listening'));
+const server = createApp({ env, db, logger, redis }).listen(env.PORT, () =>
+  logger.info({ port: env.PORT }, 'api listening'),
+);
 
 for (const sig of ['SIGINT', 'SIGTERM'] as const) {
   process.on(sig, () => {

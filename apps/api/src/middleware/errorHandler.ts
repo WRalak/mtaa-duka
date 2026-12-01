@@ -13,11 +13,24 @@ export function errorHandler(logger: Logger): ErrorRequestHandler {
       e = new AppError('VALIDATION_FAILED', 'Some details are missing or not valid.', {
         issues: err.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
       });
-    } else if (err?.type === 'entity.parse.failed') e = new AppError('VALIDATION_FAILED', 'The request body is not valid JSON.');
+    } else if (err?.type === 'entity.parse.failed')
+      e = new AppError('VALIDATION_FAILED', 'The request body is not valid JSON.');
     else {
-      logger.error({ requestId: req.id, err: { message: err?.message, stack: err?.stack } }, 'unhandled error');
+      logger.error(
+        { requestId: req.id, err: { message: err?.message, stack: err?.stack } },
+        'unhandled error',
+      );
       e = new AppError('INTERNAL');
     }
-    res.status(e.status).json({ error: { code: e.code, message: e.message, requestId: req.id, ...(e.details ? { details: e.details } : {}) } });
+    res
+      .status(e.status)
+      .json({
+        error: {
+          code: e.code,
+          message: e.message,
+          requestId: req.id,
+          ...(e.details ? { details: e.details } : {}),
+        },
+      });
   };
 }

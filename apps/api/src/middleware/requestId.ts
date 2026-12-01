@@ -11,10 +11,17 @@ export function requestContext(logger: Logger): RequestHandler {
     res.setHeader('x-request-id', req.id);
     const started = process.hrtime.bigint();
     res.on('finish', () => {
-      logger.info({
-        requestId: req.id, method: req.method, path: req.path, status: res.statusCode,
-        ms: Number(process.hrtime.bigint() - started) / 1e6, userId: req.auth?.userId,
-      }, 'request');
+      logger.info(
+        {
+          requestId: req.id,
+          method: req.method,
+          path: req.path,
+          status: res.statusCode,
+          ms: Number(process.hrtime.bigint() - started) / 1e6,
+          userId: req.auth?.userId,
+        },
+        'request',
+      );
     });
     next();
   };

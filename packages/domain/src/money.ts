@@ -46,9 +46,14 @@ export interface CommissionRecalculation {
  * Recalculate a shop sub-order's commission after a refund or eligible adjustment reduces its subtotal.
  * Whether the shop is liable at all is business decision B-6; this only computes the amounts.
  */
-export function recalculateAfterReduction(eligibleSubtotal: number, reduction: number, rateBp: number): CommissionRecalculation {
+export function recalculateAfterReduction(
+  eligibleSubtotal: number,
+  reduction: number,
+  rateBp: number,
+): CommissionRecalculation {
   assertWholeKsh(reduction, 'reduction');
-  if (reduction < 0 || reduction > eligibleSubtotal) throw new MoneyError('reduction must be between 0 and the subtotal');
+  if (reduction < 0 || reduction > eligibleSubtotal)
+    throw new MoneyError('reduction must be between 0 and the subtotal');
   const before = allocationCommission(eligibleSubtotal, rateBp);
   const after = allocationCommission(eligibleSubtotal - reduction, rateBp);
   const commissionReversal = before.commission - after.commission;

@@ -1,6 +1,6 @@
 # Mtaani designs (exported)
 
-Source of truth for **appearance and UX**. Exported on 2026-12-01 from the two claude.ai design canvases (product design canvas now at version 45, including the approved-decision updates listed in `docs/spec/00-decisions-log.md`):
+Source of truth for **appearance and UX**. Exported on 2026-12-01 from the two claude.ai design canvases (product design canvas now at version 45, including the approved-decision updates listed in `docs/spec/00-decision-register.md`):
 
 | Folder | Source canvas | Contents |
 |---|---|---|

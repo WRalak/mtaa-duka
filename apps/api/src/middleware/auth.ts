@@ -17,8 +17,13 @@ export function authenticate(env: Env): RequestHandler {
     const token = header.slice(7);
     let payload: JWTPayload;
     try {
-      const opts = { audience: 'authenticated', ...(env.SUPABASE_JWT_ISSUER ? { issuer: env.SUPABASE_JWT_ISSUER } : {}) };
-      payload = secret ? (await jwtVerify(token, secret, opts)).payload : (await jwtVerify(token, jwks!, opts)).payload;
+      const opts = {
+        audience: 'authenticated',
+        ...(env.SUPABASE_JWT_ISSUER ? { issuer: env.SUPABASE_JWT_ISSUER } : {}),
+      };
+      payload = secret
+        ? (await jwtVerify(token, secret, opts)).payload
+        : (await jwtVerify(token, jwks!, opts)).payload;
     } catch {
       return next(new AppError('UNAUTHENTICATED'));
     }

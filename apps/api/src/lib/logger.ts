@@ -14,7 +14,9 @@ export function maskDeep(value: unknown): unknown {
   if (typeof value === 'string') return maskPhones(value);
   if (Array.isArray(value)) return value.map(maskDeep);
   if (value && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value as Record<string, unknown>).map(([k, v]) => [k, maskDeep(v)]));
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>).map(([k, v]) => [k, maskDeep(v)]),
+    );
   }
   return value;
 }
@@ -24,11 +26,17 @@ export function createLogger(level: string, destination?: pino.DestinationStream
     {
       level,
       base: { service: 'mtaani-api' },
-      redact: { paths: ['req.headers.authorization', 'req.headers.cookie', '*.password', '*.pin', '*.token'], censor: '[redacted]' },
+      redact: {
+        paths: ['req.headers.authorization', 'req.headers.cookie', '*.password', '*.pin', '*.token'],
+        censor: '[redacted]',
+      },
       formatters: { log: (obj) => maskDeep(obj) as Record<string, unknown> },
       hooks: {
         logMethod(args, method) {
-          method.apply(this, args.map((a) => (typeof a === 'string' ? maskPhones(a) : a)) as Parameters<typeof method>);
+          method.apply(
+            this,
+            args.map((a) => (typeof a === 'string' ? maskPhones(a) : a)) as Parameters<typeof method>,
+          );
         },
       },
     },

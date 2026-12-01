@@ -18,7 +18,9 @@ describe('errors and health', () => {
   it('unknown routes return the standard error envelope with a request id', async () => {
     const res = await request(ctx.app).get('/nope').set('x-request-id', 'req_test_12345');
     expect(res.status).toBe(404);
-    expect(res.body).toEqual({ error: { code: 'NOT_FOUND', message: expect.any(String), requestId: 'req_test_12345' } });
+    expect(res.body).toEqual({
+      error: { code: 'NOT_FOUND', message: expect.any(String), requestId: 'req_test_12345' },
+    });
   });
   it('readiness checks the database', async () => {
     const res = await request(ctx.app).get('/health/ready');
@@ -27,7 +29,11 @@ describe('errors and health', () => {
   });
   it('rejects malformed JSON as a validation error', async () => {
     const t = await token();
-    const res = await request(ctx.app).get('/v1/me').set('authorization', `Bearer ${t}`).set('content-type', 'application/json').send('{bad');
+    const res = await request(ctx.app)
+      .get('/v1/me')
+      .set('authorization', `Bearer ${t}`)
+      .set('content-type', 'application/json')
+      .send('{bad');
     expect(res.body.error.code).toBe('VALIDATION_FAILED');
   });
 });
@@ -44,16 +50,28 @@ describe('authentication', () => {
   it('/v1/me reads the profile through RLS and masks the phone', async () => {
     const id = randomUUID();
     await createAuthUser(db, id);
-    await db.query(`insert into public.profiles (id, phone_e164, full_name) values ($1, '+254712345678', 'Wanjiru')`, [id]);
-    const res = await request(ctx.app).get('/v1/me').set('authorization', `Bearer ${await token({ sub: id })}`);
+    await db.query(
+      `insert into public.profiles (id, phone_e164, full_name) values ($1, '+254712345678', 'Wanjiru')`,
+      [id],
+    );
+    const res = await request(ctx.app)
+      .get('/v1/me')
+      .set('authorization', `Bearer ${await token({ sub: id })}`);
     expect(res.status).toBe(200);
-    expect(res.body).toMatchObject({ id, roles: ['customer'], staffRole: null, profile: { fullName: 'Wanjiru', phoneMasked: '+254 7•• ••• 678' } });
+    expect(res.body).toMatchObject({
+      id,
+      roles: ['customer'],
+      staffRole: null,
+      profile: { fullName: 'Wanjiru', phoneMasked: '+254 7•• ••• 678' },
+    });
   });
 });
 
 describe('staff access (RBAC + MFA)', () => {
   it('customers cannot reach admin routes', async () => {
-    const res = await request(ctx.app).get('/v1/admin/approvals').set('authorization', `Bearer ${await token()}`);
+    const res = await request(ctx.app)
+      .get('/v1/admin/approvals')
+      .set('authorization', `Bearer ${await token()}`);
     expect(res.body.error.code).toBe('FORBIDDEN');
   });
   it('staff without a second factor are told to complete MFA', async () => {
@@ -70,47 +88,72 @@ describe('approvals inbox (A16) — maker-checker over HTTP', () => {
     const checker = await staffUser(db, 'finance_manager');
     const ops = await staffUser(db, 'ops_manager');
     const apr = await createApproval(db, {
-      action: 'float.topup', payload: { amountKsh: 400000 }, reason: 'Float below 48 h need', requestedBy: maker.id, requesterRole: 'finance_manager', dueInSeconds: 3600,
+      action: 'float.topup',
+      payload: { amountKsh: 400000 },
+      reason: 'Float below 48 h need',
+      requestedBy: maker.id,
+      requesterRole: 'finance_manager',
+      dueInSeconds: 3600,
     });
     return { maker, checker, ops, apr };
   }
 
   it('lists the request for a different finance approver but not for the maker', async () => {
     const { maker, checker, apr } = await seed();
-    const forChecker = await request(ctx.app).get('/v1/admin/approvals').set('authorization', `Bearer ${checker.token}`);
+    const forChecker = await request(ctx.app)
+      .get('/v1/admin/approvals')
+      .set('authorization', `Bearer ${checker.token}`);
     expect(forChecker.body.items.map((i: { ref: string }) => i.ref)).toEqual([apr.ref]);
-    const forMaker = await request(ctx.app).get('/v1/admin/approvals').set('authorization', `Bearer ${maker.token}`);
+    const forMaker = await request(ctx.app)
+      .get('/v1/admin/approvals')
+      .set('authorization', `Bearer ${maker.token}`);
     expect(forMaker.body.items).toEqual([]);
   });
 
   it('the maker cannot approve their own request', async () => {
     const { maker, apr } = await seed();
-    const res = await request(ctx.app).post(`/v1/admin/approvals/${apr.ref}/approve`)
-      .set('authorization', `Bearer ${maker.token}`).set('idempotency-key', 'k-self-approve-1').send({ note: 'looks fine' });
+    const res = await request(ctx.app)
+      .post(`/v1/admin/approvals/${apr.ref}/approve`)
+      .set('authorization', `Bearer ${maker.token}`)
+      .set('idempotency-key', 'k-self-approve-1')
+      .send({ note: 'looks fine' });
     expect(res.status).toBe(403);
     expect(res.body.error.code).toBe('SELF_APPROVAL_FORBIDDEN');
   });
 
   it('roles outside the policy cannot decide', async () => {
     const { ops, apr } = await seed();
-    const res = await request(ctx.app).post(`/v1/admin/approvals/${apr.ref}/approve`)
-      .set('authorization', `Bearer ${ops.token}`).set('idempotency-key', 'k-ops-approve-1').send({ note: 'looks fine' });
+    const res = await request(ctx.app)
+      .post(`/v1/admin/approvals/${apr.ref}/approve`)
+      .set('authorization', `Bearer ${ops.token}`)
+      .set('idempotency-key', 'k-ops-approve-1')
+      .send({ note: 'looks fine' });
     expect(res.body.error.code).toBe('ROLE_NOT_ALLOWED');
   });
 
   it('needs an Idempotency-Key and a decision note', async () => {
     const { checker, apr } = await seed();
-    const noKey = await request(ctx.app).post(`/v1/admin/approvals/${apr.ref}/approve`).set('authorization', `Bearer ${checker.token}`).send({ note: 'ok fine' });
+    const noKey = await request(ctx.app)
+      .post(`/v1/admin/approvals/${apr.ref}/approve`)
+      .set('authorization', `Bearer ${checker.token}`)
+      .send({ note: 'ok fine' });
     expect(noKey.body.error.code).toBe('IDEMPOTENCY_KEY_REQUIRED');
-    const noNote = await request(ctx.app).post(`/v1/admin/approvals/${apr.ref}/approve`)
-      .set('authorization', `Bearer ${checker.token}`).set('idempotency-key', 'k-no-note-1').send({ note: '' });
+    const noNote = await request(ctx.app)
+      .post(`/v1/admin/approvals/${apr.ref}/approve`)
+      .set('authorization', `Bearer ${checker.token}`)
+      .set('idempotency-key', 'k-no-note-1')
+      .send({ note: '' });
     expect(noNote.body.error.code).toBe('VALIDATION_FAILED');
   });
 
   it('approves once; a retry with the same key replays; a different body with the same key is refused', async () => {
     const { checker, apr } = await seed();
-    const send = (note: string) => request(ctx.app).post(`/v1/admin/approvals/${apr.ref}/approve`)
-      .set('authorization', `Bearer ${checker.token}`).set('idempotency-key', 'k-approve-001').send({ note });
+    const send = (note: string) =>
+      request(ctx.app)
+        .post(`/v1/admin/approvals/${apr.ref}/approve`)
+        .set('authorization', `Bearer ${checker.token}`)
+        .set('idempotency-key', 'k-approve-001')
+        .send({ note });
     const first = await send('Forecast checked');
     expect(first.status).toBe(200);
     expect(first.body.status).toBe('approved');
@@ -119,8 +162,11 @@ describe('approvals inbox (A16) — maker-checker over HTTP', () => {
     expect(replay.body).toEqual(first.body);
     const reused = await send('Different note');
     expect(reused.body.error.code).toBe('IDEMPOTENCY_KEY_REUSED');
-    const again = await request(ctx.app).post(`/v1/admin/approvals/${apr.ref}/reject`)
-      .set('authorization', `Bearer ${checker.token}`).set('idempotency-key', 'k-reject-002').send({ note: 'changed my mind' });
+    const again = await request(ctx.app)
+      .post(`/v1/admin/approvals/${apr.ref}/reject`)
+      .set('authorization', `Bearer ${checker.token}`)
+      .set('idempotency-key', 'k-reject-002')
+      .send({ note: 'changed my mind' });
     expect(again.body.error.code).toBe('APPROVAL_NOT_PENDING');
   });
 });
@@ -129,19 +175,46 @@ describe('audit log (A18)', () => {
   it('super admins see all entries; other staff see only their own; viewing is audited', async () => {
     const sa = await staffUser(db, 'super_admin');
     const fin = await staffUser(db, 'finance_manager');
-    await recordAudit(db, { actorId: fin.id, actorKind: 'staff', action: 'ledger.adjustment.posted', actionGroup: 'money', transactionRef: 'JE-1' });
-    await recordAudit(db, { actorId: sa.id, actorKind: 'staff', action: 'staff.invited', actionGroup: 'staff' });
-    const all = await request(ctx.app).get('/v1/admin/audit?limit=50').set('authorization', `Bearer ${sa.token}`);
-    expect(all.body.items.map((i: { action: string }) => i.action)).toEqual(expect.arrayContaining(['ledger.adjustment.posted', 'staff.invited']));
-    const own = await request(ctx.app).get('/v1/admin/audit?limit=50').set('authorization', `Bearer ${fin.token}`);
+    await recordAudit(db, {
+      actorId: fin.id,
+      actorKind: 'staff',
+      action: 'ledger.adjustment.posted',
+      actionGroup: 'money',
+      transactionRef: 'JE-1',
+    });
+    await recordAudit(db, {
+      actorId: sa.id,
+      actorKind: 'staff',
+      action: 'staff.invited',
+      actionGroup: 'staff',
+    });
+    const all = await request(ctx.app)
+      .get('/v1/admin/audit?limit=50')
+      .set('authorization', `Bearer ${sa.token}`);
+    expect(all.body.items.map((i: { action: string }) => i.action)).toEqual(
+      expect.arrayContaining(['ledger.adjustment.posted', 'staff.invited']),
+    );
+    const own = await request(ctx.app)
+      .get('/v1/admin/audit?limit=50')
+      .set('authorization', `Bearer ${fin.token}`);
     expect(own.body.items.every((i: { actorId: string }) => i.actorId === fin.id)).toBe(true);
-    const views = await request(ctx.app).get('/v1/admin/audit?action=audit.viewed').set('authorization', `Bearer ${sa.token}`);
+    const views = await request(ctx.app)
+      .get('/v1/admin/audit?action=audit.viewed')
+      .set('authorization', `Bearer ${sa.token}`);
     expect(views.body.items.length).toBeGreaterThanOrEqual(2);
   });
   it('filters by transaction', async () => {
     const sa = await staffUser(db, 'super_admin');
-    await recordAudit(db, { actorId: null, actorKind: 'system', action: 'hold.placed', actionGroup: 'holds_and_approvals', transactionRef: 'H-320' });
-    const res = await request(ctx.app).get('/v1/admin/audit?transaction=H-320').set('authorization', `Bearer ${sa.token}`);
+    await recordAudit(db, {
+      actorId: null,
+      actorKind: 'system',
+      action: 'hold.placed',
+      actionGroup: 'holds_and_approvals',
+      transactionRef: 'H-320',
+    });
+    const res = await request(ctx.app)
+      .get('/v1/admin/audit?transaction=H-320')
+      .set('authorization', `Bearer ${sa.token}`);
     expect(res.body.items).toHaveLength(1);
   });
 });
@@ -149,8 +222,15 @@ describe('audit log (A18)', () => {
 describe('payments flag (D-17)', () => {
   it('is sandbox and never moves real money until sign-off', async () => {
     const fin = await staffUser(db, 'finance_manager');
-    const res = await request(ctx.app).get('/v1/admin/payments/mode').set('authorization', `Bearer ${fin.token}`);
-    expect(res.body).toEqual({ mode: 'sandbox', movesRealMoney: false, legalSignoff: false, safaricomSignoff: false });
+    const res = await request(ctx.app)
+      .get('/v1/admin/payments/mode')
+      .set('authorization', `Bearer ${fin.token}`);
+    expect(res.body).toEqual({
+      mode: 'sandbox',
+      movesRealMoney: false,
+      legalSignoff: false,
+      safaricomSignoff: false,
+    });
   });
 });
 

@@ -6,18 +6,24 @@ import { z } from 'zod';
 import { runEscalateApprovals } from './jobs/escalateApprovals';
 import { JOBS, QUEUES } from './queues';
 
-const env = z.object({
-  DATABASE_URL: z.string().url(),
-  REDIS_URL: z.string().url(),
-  LOG_LEVEL: z.string().default('info'),
-}).parse(process.env);
+const env = z
+  .object({
+    DATABASE_URL: z.string().url(),
+    REDIS_URL: z.string().url(),
+    LOG_LEVEL: z.string().default('info'),
+  })
+  .parse(process.env);
 
 const logger = pino({ level: env.LOG_LEVEL, base: { service: 'mtaani-worker' } });
 const db = createPool(env.DATABASE_URL);
 const connection = new Redis(env.REDIS_URL, { maxRetriesPerRequest: null });
 
 const approvals = new Queue(QUEUES.approvals, { connection });
-await approvals.upsertJobScheduler('escalate-every-minute', { every: 60_000 }, { name: JOBS.escalateOverdue });
+await approvals.upsertJobScheduler(
+  'escalate-every-minute',
+  { every: 60_000 },
+  { name: JOBS.escalateOverdue },
+);
 
 const worker = new Worker(
   QUEUES.approvals,

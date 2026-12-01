@@ -23,17 +23,29 @@ const cols = `id, ref, action, status, reason, required_roles, requested_by, cre
 
 function map(r: Record<string, unknown>): ApprovalRow {
   return {
-    id: r.id as string, ref: r.ref as string, action: r.action as ApprovalAction, status: r.status as ApprovalStatus,
-    reason: r.reason as string, requiredRoles: parseArray(r.required_roles) as StaffRole[], requestedBy: r.requested_by as string,
-    requestedAt: (r.created_at as Date).toISOString(), dueAt: (r.due_at as Date).toISOString(),
-    decidedBy: (r.decided_by as string) ?? null, decisionNote: (r.decision_note as string) ?? null,
-    decidedAt: r.decided_at ? (r.decided_at as Date).toISOString() : null, payload: r.payload as Record<string, unknown>,
+    id: r.id as string,
+    ref: r.ref as string,
+    action: r.action as ApprovalAction,
+    status: r.status as ApprovalStatus,
+    reason: r.reason as string,
+    requiredRoles: parseArray(r.required_roles) as StaffRole[],
+    requestedBy: r.requested_by as string,
+    requestedAt: (r.created_at as Date).toISOString(),
+    dueAt: (r.due_at as Date).toISOString(),
+    decidedBy: (r.decided_by as string) ?? null,
+    decisionNote: (r.decision_note as string) ?? null,
+    decidedAt: r.decided_at ? (r.decided_at as Date).toISOString() : null,
+    payload: r.payload as Record<string, unknown>,
   };
 }
 
 function parseArray(v: unknown): string[] {
   if (Array.isArray(v)) return v as string[];
-  if (typeof v === 'string') return v.replace(/^\{|\}$/g, '').split(',').filter(Boolean);
+  if (typeof v === 'string')
+    return v
+      .replace(/^\{|\}$/g, '')
+      .split(',')
+      .filter(Boolean);
   return [];
 }
 
@@ -56,17 +68,30 @@ export async function createApproval(db: Db, a: CreateApproval): Promise<Approva
     );
     const row = map(res.rows[0]);
     await recordAudit(tx, {
-      actorId: a.requestedBy, actorKind: 'staff', actorRole: a.requesterRole, action: `approval.requested`,
-      actionGroup: 'holds_and_approvals', transactionType: 'approval', transactionRef: row.ref, after: { action: a.action, payload: a.payload },
-      approvalRef: row.ref, requestId: a.requestId ?? null,
+      actorId: a.requestedBy,
+      actorKind: 'staff',
+      actorRole: a.requesterRole,
+      action: `approval.requested`,
+      actionGroup: 'holds_and_approvals',
+      transactionType: 'approval',
+      transactionRef: row.ref,
+      after: { action: a.action, payload: a.payload },
+      approvalRef: row.ref,
+      requestId: a.requestId ?? null,
     });
     return row;
   });
 }
 
-export type ApprovalView = 'waiting_for_me' | 'pending' | 'escalated' | 'approved' | 'rejected' | 'requested_by_me';
+export type ApprovalView =
+  'waiting_for_me' | 'pending' | 'escalated' | 'approved' | 'rejected' | 'requested_by_me';
 
-export async function listApprovals(q: Queryable, view: ApprovalView, me: { userId: string; staffRole: StaffRole | null }, limit = 50) {
+export async function listApprovals(
+  q: Queryable,
+  view: ApprovalView,
+  me: { userId: string; staffRole: StaffRole | null },
+  limit = 50,
+) {
   let where: string;
   const args: unknown[] = [];
   switch (view) {
@@ -84,7 +109,10 @@ export async function listApprovals(q: Queryable, view: ApprovalView, me: { user
       where = 'status = $1::public.approval_status';
   }
   args.push(limit);
-  const res = await q.query(`select ${cols} from public.approval_requests where ${where} order by created_at desc limit $${args.length}`, args);
+  const res = await q.query(
+    `select ${cols} from public.approval_requests where ${where} order by created_at desc limit $${args.length}`,
+    args,
+  );
   return res.rows.map(map);
 }
 
@@ -94,7 +122,9 @@ export async function getApproval(q: Queryable, ref: string): Promise<ApprovalRo
 }
 
 export class ApprovalDecisionError extends Error {
-  constructor(public code: 'SELF_APPROVAL_FORBIDDEN' | 'ROLE_NOT_ALLOWED' | 'APPROVAL_NOT_PENDING' | 'NOT_FOUND') {
+  constructor(
+    public code: 'SELF_APPROVAL_FORBIDDEN' | 'ROLE_NOT_ALLOWED' | 'APPROVAL_NOT_PENDING' | 'NOT_FOUND',
+  ) {
     super(code);
   }
 }
@@ -113,7 +143,9 @@ export async function decideApproval(
   requestId?: string,
 ): Promise<ApprovalRow> {
   return withTx(db, async (tx) => {
-    const res = await tx.query(`select ${cols} from public.approval_requests where ref = $1 for update`, [ref]);
+    const res = await tx.query(`select ${cols} from public.approval_requests where ref = $1 for update`, [
+      ref,
+    ]);
     if (!res.rows[0]) throw new ApprovalDecisionError('NOT_FOUND');
     const current = map(res.rows[0]);
     const check = checkDecision(current, decider);
@@ -125,9 +157,17 @@ export async function decideApproval(
     );
     const row = map(upd.rows[0]);
     await recordAudit(tx, {
-      actorId: decider.userId, actorKind: 'staff', actorRole: decider.staffRole, action: `approval.${decision}`,
-      actionGroup: 'holds_and_approvals', transactionType: 'approval', transactionRef: ref,
-      before: { status: current.status }, after: { status: decision, note }, approvalRef: ref, requestId: requestId ?? null,
+      actorId: decider.userId,
+      actorKind: 'staff',
+      actorRole: decider.staffRole,
+      action: `approval.${decision}`,
+      actionGroup: 'holds_and_approvals',
+      transactionType: 'approval',
+      transactionRef: ref,
+      before: { status: current.status },
+      after: { status: decision, note },
+      approvalRef: ref,
+      requestId: requestId ?? null,
     });
     return row;
   });
@@ -143,8 +183,14 @@ export async function escalateOverdue(db: Db, now = new Date()): Promise<string[
     );
     for (const { ref } of res.rows) {
       await recordAudit(tx, {
-        actorId: null, actorKind: 'system', action: 'approval.escalated', actionGroup: 'holds_and_approvals',
-        transactionType: 'approval', transactionRef: ref, after: { status: 'escalated', to: 'super_admin' }, approvalRef: ref,
+        actorId: null,
+        actorKind: 'system',
+        action: 'approval.escalated',
+        actionGroup: 'holds_and_approvals',
+        transactionType: 'approval',
+        transactionRef: ref,
+        after: { status: 'escalated', to: 'super_admin' },
+        approvalRef: ref,
       });
     }
     return res.rows.map((r) => r.ref);

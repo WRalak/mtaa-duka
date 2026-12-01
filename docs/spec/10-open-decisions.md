@@ -1,9 +1,9 @@
 # 10 · Unresolved decisions
 
-Everything still undecided, kept separate from the approved direction (`00-decisions-log.md`). Nothing here has been assumed in the specs or designs; where a screen shows a value, it is marked "pilot · not final" or "policy not decided". IDs are stable.
+Everything still undecided, kept separate from the approved direction (`00-decision-register.md`). Legal/Safaricom items (L-*, S-*) and owner inputs (A-*) are tracked in the register §0.3–0.4; interpretations to confirm are in §0.5. Nothing here has been assumed in the specs or designs; where a screen shows a value, it is marked "pilot · not final" or "policy not decided". IDs are stable.
 
 ## 10.1 Resolved (see decisions log)
-B-3 (commission part) → D-2 · B-4 → D-3 · B-12 → D-4/D-5 · B-11 (principle) → D-6 · T-1 → D-9 · T-3, T-4 → D-10 · T-5 → D-11 · T-9 → D-12 (files awaited) · T-2 → D-13 (review in progress).
+B-3 (commission part) → D-2 · B-4 → D-3 · B-12 → D-4/D-5/D-16 · B-11 (principle) → D-6 · T-1 → D-9 · T-3, T-4 → D-10 · T-5 → D-11 · T-9 → D-12/D-21 (files awaited, A-1) · T-2 → D-13 (review in progress) · **N-1 → D-16** · **N-4 thresholds and approval process → D-18** (route and statement channels now S-1…S-3) · **N-11 → D-20** · **N-12 → D-19** · B-8 payout method part → D-10.
 
 ## 10.2 Business decisions still open
 
@@ -33,17 +33,16 @@ B-3 (commission part) → D-2 · B-4 → D-3 · B-12 → D-4/D-5 · B-11 (princi
 
 | ID | Decision | Why it is needed | Recommendation | Blocks |
 |---|---|---|---|---|
-| N-1 | **What makes a Critical alert "credible"** for an automatic hold (D-4a) | D-4 limits auto-holds to credible Critical risk but doesn't define the test | Score ≥ Critical threshold **and** at least one factual (non-statistical) signal, e.g. shared device confirmed, duplicate receipt, code entered > X km from pin | H |
 | N-2 | Who may request and approve each hold release, float top-up and ledger correction | A16/A21/A20 show Finance manager or Super admin | As in `06` §6.10 | D, G, H |
 | N-3 | SLAs: alert triage, case decision, approval due times; escalation chain when overdue | D-5 forbids auto-release, so overdue items must escalate | Approvals 4 h, Critical cases 72 h; overdue → Super admin (escalate, never release) | A, H |
-| N-4 | B2C float: low-balance alert level, top-up amounts, who the portal signatories are, how float is moved (organisation portal transfer vs API), how Safaricom statements are obtained for reconciliation | D-10 requires monitoring, reconciliation and admin-controlled replenishment | Portal transfer by named signatories + daily statement export; alert at 1.5× typical nightly payout | D, G |
+| N-4 | Float operations still open: who the bank signatories are, and the top-up amount policy | D-18 sets thresholds and approvals; route needs S-1/S-2 | Name signatories (A-7) | D, G |
 | N-5 | Negative shop balances after shop-liable refunds: carry to next settlement? limit? | S15 says "comes from your next payout" | Carry forward; flag if unpaid after N settlements | F, G |
 | N-9 | Appeal window (A11 shows 14 days) and who reviews appeals | Fairness requirement | 14 days; reviewer ≠ original investigator | H |
 | N-10 | Accept component-library states (skeleton/empty/error/success) for screens without a designed state | Only 6 state screens designed | Accept; copy reviewed per screen | all |
-| N-11 | Permission to create **non-production** Supabase projects in Frankfurt and Singapore with synthetic data for latency tests | D-13 measurement | Approve, delete after test | hosting decision |
-| N-12 | Whether pending mobile screens (`01-screen-register.md` §1.5) must be designed before Phase 0 starts, or before their slice | Process | Before their slice | — |
 
 ## 10.4 Legal and regulatory (for counsel / DPO)
+
+See the decision register §0.3 for the full L-* and S-* list. **L-1 is launch-blocking** (D-17).
 
 | ID | Question | Why |
 |---|---|---|
@@ -69,3 +68,10 @@ B-3 (commission part) → D-2 · B-4 → D-3 · B-12 → D-4/D-5 · B-11 (princi
 | T-15 | Admin hardening beyond TOTP (IP allowlist, device trust) | TOTP + rate limits for pilot |
 | T-16 | Google Maps: which APIs (Geocoding, Directions, Distance Matrix, Maps SDK), billing caps, key restrictions | Server-side keys for geocoding/distance; restricted Android keys for SDK; budget alerts |
 | T-17 | Satoshi font files (owner to supply) | — |
+
+## 10.6 New questions from Phase 0
+| ID | Question | Recommendation |
+|---|---|---|
+| N-13 | Keep NativeWind for the mobile apps? Phase 0 components use StyleSheet + tokens | Decide before Slice C; StyleSheet is working and simpler |
+| N-14 | Confirm interpretations I-1…I-3 in the register §0.5 (payout change and amount mismatch are not holds) | Confirm |
+| N-15 | Two finance-authorised people are needed for float top-ups (separate approver); is a Super admin an acceptable fallback approver? | No — keep two finance people (A-7) |

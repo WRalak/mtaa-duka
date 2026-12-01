@@ -12,8 +12,14 @@ export function auditRouter(db: Db): Router {
     const items = await queryAudit(db, { ...q, actor: seesAll ? q.actor : a.userId });
     // Reading the audit log is itself a sensitive view.
     await recordAudit(db, {
-      actorId: a.userId, actorKind: 'staff', actorRole: a.staffRole, action: 'audit.viewed', actionGroup: 'sensitive_views',
-      after: { filters: q }, requestId: req.id, ip: req.ip ?? null,
+      actorId: a.userId,
+      actorKind: 'staff',
+      actorRole: a.staffRole,
+      action: 'audit.viewed',
+      actionGroup: 'sensitive_views',
+      after: { filters: q },
+      requestId: req.id,
+      ip: req.ip ?? null,
     });
     res.json({ items, nextCursor: items.length === q.limit ? items[items.length - 1]!.id : null });
   });

@@ -7,7 +7,13 @@ export type IdempotencyBegin =
   | { state: 'mismatch' };
 
 /** Reserve a key. Same key + same request → replay the stored response; different request → mismatch. */
-export async function beginIdempotent(q: Queryable, userId: string, route: string, key: string, requestHash: string): Promise<IdempotencyBegin> {
+export async function beginIdempotent(
+  q: Queryable,
+  userId: string,
+  route: string,
+  key: string,
+  requestHash: string,
+): Promise<IdempotencyBegin> {
   const ins = await q.query(
     `insert into public.idempotency_keys (user_id, route, key, request_hash) values ($1, $2, $3, $4)
      on conflict (user_id, route, key) do nothing returning key`,
@@ -25,7 +31,14 @@ export async function beginIdempotent(q: Queryable, userId: string, route: strin
   return { state: 'replay', status: row.response_status, body: row.response_body };
 }
 
-export async function completeIdempotent(q: Queryable, userId: string, route: string, key: string, status: number, body: unknown): Promise<void> {
+export async function completeIdempotent(
+  q: Queryable,
+  userId: string,
+  route: string,
+  key: string,
+  status: number,
+  body: unknown,
+): Promise<void> {
   await q.query(
     `update public.idempotency_keys set status = 'completed', response_status = $4, response_body = $5
       where user_id = $1 and route = $2 and key = $3`,
@@ -34,6 +47,14 @@ export async function completeIdempotent(q: Queryable, userId: string, route: st
 }
 
 /** A failed request releases its key so the client may retry with the same key. */
-export async function releaseIdempotent(q: Queryable, userId: string, route: string, key: string): Promise<void> {
-  await q.query(`delete from public.idempotency_keys where user_id = $1 and route = $2 and key = $3 and status = 'in_progress'`, [userId, route, key]);
+export async function releaseIdempotent(
+  q: Queryable,
+  userId: string,
+  route: string,
+  key: string,
+): Promise<void> {
+  await q.query(
+    `delete from public.idempotency_keys where user_id = $1 and route = $2 and key = $3 and status = 'in_progress'`,
+    [userId, route, key],
+  );
 }
