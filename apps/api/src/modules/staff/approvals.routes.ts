@@ -1,10 +1,11 @@
 import { Router } from 'express';
-import type { Db } from '../../lib/db';
+import type { AppDeps } from '../../lib/deps';
 import { idempotent } from '../../middleware/idempotency';
 import { approvalsController } from './approvals.controller';
 
-export function approvalsRoutes(db: Db): Router {
-  const c = approvalsController(db);
+export function approvalsRoutes(deps: AppDeps): Router {
+  const { db } = deps;
+  const c = approvalsController(deps);
   const r = Router();
   r.get('/', c.list);
   r.get('/:ref', c.get);

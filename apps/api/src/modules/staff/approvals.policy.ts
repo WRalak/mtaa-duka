@@ -18,6 +18,7 @@ export const checkerRoles: Record<ApprovalAction, readonly StaffRole[]> = {
   'verification.reject': ['verification', 'super_admin'],
   'staff.role_change': ['super_admin'],
   'account.restrict': ['super_admin', 'fraud_investigator'],
+  'staff.mfa_reset': ['super_admin'],
 };
 
 export interface ApprovalForDecision {

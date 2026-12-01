@@ -95,6 +95,26 @@ registry.registerPath({
   },
 });
 
+
+// ---------------------------------------------------------------- Slice A
+const sec = [{ [bearer.name]: [] }];
+const body = (schema: z.ZodType) => ({ content: { 'application/json': { schema } } });
+const Me = S.MeResponse.extend({ profile: S.MeResponse.shape.profile, refreshSession: z.boolean().optional() });
+registry.registerPath({ method: 'patch', path: '/v1/me', tags: ['account'], security: sec, request: { body: body(S.UpdateProfileBody) }, responses: { 200: json(Me), 400: err } });
+registry.registerPath({ method: 'post', path: '/v1/me/register', tags: ['account'], security: sec, request: { body: body(S.RegisterBody) }, responses: { 200: json(Me), 403: err, 409: err } });
+registry.registerPath({ method: 'post', path: '/v1/me/consents', tags: ['account'], security: sec, request: { body: body(S.ConsentBody) }, responses: { 204: { description: 'Recorded' } } });
+registry.registerPath({ method: 'post', path: '/v1/me/phone-change/check', tags: ['account'], security: sec, request: { body: body(S.PhoneChangeCheckBody) }, responses: { 200: json(z.object({ ok: z.boolean(), newPhoneMasked: z.string() })), 409: err } });
+registry.registerPath({ method: 'post', path: '/v1/me/phone-change/complete', tags: ['account'], security: sec, responses: { 200: json(z.object({ phoneMasked: z.string(), oldNumberNotified: z.boolean() })), 409: err } });
+registry.registerPath({ method: 'post', path: '/v1/staff/me/activate', tags: ['staff · self'], security: sec, responses: { 200: json(z.object({ refreshSession: z.boolean() })), 403: err } });
+registry.registerPath({ method: 'get', path: '/v1/staff/me/security', tags: ['staff · self (A26)'], security: sec, responses: { 200: json(S.SecurityView) } });
+registry.registerPath({ method: 'post', path: '/v1/staff/me/sessions/sign-out-others', tags: ['staff · self (A26)'], security: sec, responses: { 200: json(z.object({ ended: z.number() })) } });
+registry.registerPath({ method: 'delete', path: '/v1/staff/me/sessions/{id}', tags: ['staff · self (A26)'], security: sec, request: { params: z.object({ id: z.string() }) }, responses: { 200: json(z.object({ ended: z.number() })), 409: err } });
+registry.registerPath({ method: 'get', path: '/v1/admin/staff', tags: ['admin · staff (A15, A22)'], security: sec, responses: { 200: json(z.object({ items: z.array(S.StaffMember) })) } });
+registry.registerPath({ method: 'get', path: '/v1/admin/staff/invites', tags: ['admin · staff (A15, A22)'], security: sec, responses: { 200: json(z.object({ items: z.array(S.StaffMember) })) } });
+registry.registerPath({ method: 'post', path: '/v1/admin/staff/invites', tags: ['admin · staff (A15, A22)'], security: sec, request: { headers: z.object({ 'idempotency-key': z.string().min(8) }), body: body(S.StaffInviteBody) }, responses: { 201: json(S.StaffInviteResult), 202: json(S.StaffInviteResult), 409: err } });
+registry.registerPath({ method: 'delete', path: '/v1/admin/staff/invites/{userId}', tags: ['admin · staff (A15, A22)'], security: sec, request: { params: z.object({ userId: z.string() }) }, responses: { 204: { description: 'Revoked' } } });
+registry.registerPath({ method: 'post', path: '/v1/admin/staff/{userId}/mfa-reset', tags: ['admin · staff (A15, A22)'], security: sec, request: { params: z.object({ userId: z.string() }), headers: z.object({ 'idempotency-key': z.string().min(8) }), body: body(S.MfaResetBody) }, responses: { 202: json(z.object({ status: z.literal('approval_required'), approval: S.Approval })) } });
+
 export function openApiDocument() {
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({
     openapi: '3.1.0',

@@ -25,6 +25,10 @@ export type AppRole = (typeof APP_ROLES)[number];
 
 /** PRD §7 staff roles. */
 export const STAFF_ROLES = ['super_admin', 'ops_manager', 'finance_manager', 'fraud_investigator', 'customer_support', 'verification'] as const;
+
+/** Which app a person signed up in (drives the first role). */
+export const CLIENT_APPS = ['customer', 'shop', 'rider'] as const;
+export type ClientApp = (typeof CLIENT_APPS)[number];
 export type StaffRole = (typeof STAFF_ROLES)[number];
 
 export const RISK_LEVELS = ['low', 'medium', 'high', 'critical'] as const;
@@ -46,6 +50,7 @@ export type ApprovalStatus = (typeof APPROVAL_STATUSES)[number];
 export const APPROVAL_ACTIONS = [
   'refund.above_limit', 'hold.place', 'hold.release', 'hold.outcome', 'payout_destination.verify', 'float.topup',
   'case.decision', 'config.publish', 'ledger.adjustment', 'verification.reject', 'staff.role_change', 'account.restrict',
+  'staff.mfa_reset',
 ] as const;
 export type ApprovalAction = (typeof APPROVAL_ACTIONS)[number];
 
@@ -58,5 +63,6 @@ export const ERROR_CODES = [
   'IDEMPOTENCY_KEY_REQUIRED', 'IDEMPOTENCY_KEY_REUSED', 'IDEMPOTENCY_IN_PROGRESS',
   'APPROVAL_REQUIRED', 'SELF_APPROVAL_FORBIDDEN', 'ROLE_NOT_ALLOWED', 'APPROVAL_NOT_PENDING',
   'PAYMENTS_DISABLED', 'FEATURE_DISABLED', 'SERVICE_UNAVAILABLE', 'INTERNAL',
+  'PHONE_IN_USE', 'PHONE_UNCHANGED', 'ACTIVE_ORDERS', 'NOT_INVITED', 'ALREADY_STAFF',
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];

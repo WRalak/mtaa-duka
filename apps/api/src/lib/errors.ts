@@ -19,6 +19,11 @@ const statusByCode: Record<ErrorCode, number> = {
   FEATURE_DISABLED: 503,
   SERVICE_UNAVAILABLE: 503,
   INTERNAL: 500,
+  PHONE_IN_USE: 409,
+  PHONE_UNCHANGED: 409,
+  ACTIVE_ORDERS: 409,
+  NOT_INVITED: 403,
+  ALREADY_STAFF: 409,
 };
 
 /** Plain-language default messages. Clients rely on `code`; messages may be shown to staff. */
@@ -32,6 +37,11 @@ const defaultMessage: Partial<Record<ErrorCode, string>> = {
   ROLE_NOT_ALLOWED: 'Your role can’t decide this request.',
   APPROVAL_NOT_PENDING: 'This request has already been decided.',
   INTERNAL: 'Something went wrong on our side. Please try again.',
+  PHONE_IN_USE: 'That number already has a Mtaani account. Use another number or contact support.',
+  PHONE_UNCHANGED: 'That is already your number.',
+  ACTIVE_ORDERS: 'You can change your number once your current order is finished.',
+  NOT_INVITED: 'This account has no pending staff invitation.',
+  ALREADY_STAFF: 'This email already belongs to a staff member.',
 };
 
 export class AppError extends Error {

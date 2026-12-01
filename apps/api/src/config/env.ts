@@ -15,6 +15,12 @@ const Env = z
     /** Server-only Supabase admin access (Auth admin, Storage). Required from Slice A. */
     SUPABASE_URL: z.string().url().optional(),
     SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
+    /** Where staff land from invite and reset emails (A23, A25). */
+    ADMIN_URL: z.string().url().default('http://localhost:3000'),
+    /** Africa's Talking (D-9). Without these, SMS sends fail with SERVICE_UNAVAILABLE. */
+    AT_USERNAME: z.string().optional(),
+    AT_API_KEY: z.string().optional(),
+    AT_SENDER_ID: z.string().optional(),
   })
   .refine((e) => e.SUPABASE_JWT_SECRET || e.SUPABASE_JWKS_URL, {
     message: 'Set SUPABASE_JWT_SECRET or SUPABASE_JWKS_URL',

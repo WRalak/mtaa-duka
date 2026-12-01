@@ -1,16 +1,14 @@
-import { maskPhone } from '@mtaani/utils';
+import { ConsentBody, PhoneChangeCheckBody, RegisterBody, UpdateProfileBody } from '@mtaani/schemas';
 import type { RequestHandler } from 'express';
-import type { Db } from '../../lib/db';
-import { findOwnProfile } from './users.repository';
+import type { AppDeps } from '../../lib/deps';
+import * as svc from './users.service';
 
-export function usersController(db: Db) {
-  const me: RequestHandler = async (req, res) => {
-    const a = req.auth!;
-    const profile = await findOwnProfile(db, a.claims, a.userId);
-    res.json({
-      id: a.userId, roles: a.appRoles, staffRole: a.staffRole, aal: a.aal,
-      profile: profile ? { fullName: profile.full_name, locale: profile.locale, phoneMasked: maskPhone(profile.phone_e164) } : null,
-    });
-  };
-  return { me };
+export function usersController(deps: AppDeps) {
+  const me: RequestHandler = async (req, res) => { res.json(await svc.me(deps, req.auth!)); };
+  const register: RequestHandler = async (req, res) => { res.json(await svc.register(deps, req.auth!, RegisterBody.parse(req.body), req.ip ?? null, req.id)); };
+  const update: RequestHandler = async (req, res) => { res.json(await svc.updateProfile(deps, req.auth!, UpdateProfileBody.parse(req.body))); };
+  const consent: RequestHandler = async (req, res) => { await svc.addConsent(deps, req.auth!, ConsentBody.parse(req.body), req.ip ?? null); res.status(204).end(); };
+  const phoneCheck: RequestHandler = async (req, res) => { res.json(await svc.checkPhoneChange(deps, req.auth!, PhoneChangeCheckBody.parse(req.body).newPhone)); };
+  const phoneComplete: RequestHandler = async (req, res) => { res.json(await svc.completePhoneChange(deps, req.auth!, req.id)); };
+  return { me, register, update, consent, phoneCheck, phoneComplete };
 }

@@ -6,11 +6,25 @@ major_version = 16
 
 [auth]
 enable_signup = true
+# N-18 (pilot assumption): staff passwords at least 12 characters with letters and digits.
+minimum_password_length = 12
+password_requirements = "letters_digits"
 
 [auth.sms]
 enable_signup = true
 enable_confirmations = true
-# Africa's Talking via the Send SMS auth hook (D-9) — wired in Slice A.
+# 6-digit codes; Supabase rate limits plus the API's own limits apply (C04: 3 tries, 10-minute cool-down).
+otp_length = 6
+otp_expiry = 600
+max_frequency = "60s"
+
+[auth.email]
+# N-17/N-18 (pilot assumption): invite and password-reset links share one expiry in Supabase; 24 h is used.
+otp_expiry = 86400
+
+[auth.sessions]
+# A01: session ends after 30 minutes without activity.
+inactivity_timeout = "30m"
 
 [auth.mfa.totp]
 enroll_enabled = true
@@ -19,3 +33,14 @@ verify_enabled = true
 [db.seed]
 enabled = true
 sql_paths = ["./seed/seed.sql"]
+
+# Slice A: roles in access tokens (supabase/migrations/0004_auth.sql)
+[auth.hook.custom_access_token]
+enabled = true
+uri = "pg-functions://postgres/public/custom_access_token_hook"
+
+# Slice A: phone OTP SMS through Africa's Talking (D-9), via the Edge Function in supabase/functions/send-sms
+[auth.hook.send_sms]
+enabled = true
+uri = "http://host.docker.internal:54321/functions/v1/send-sms"
+secrets = "env(SEND_SMS_HOOK_SECRET)"

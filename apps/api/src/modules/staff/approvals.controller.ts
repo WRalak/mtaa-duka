@@ -1,6 +1,7 @@
 import { ApprovalDecisionBody, ApprovalListQuery } from '@mtaani/schemas';
 import type { RequestHandler } from 'express';
-import type { Db } from '../../lib/db';
+import type { AppDeps } from '../../lib/deps';
+import { executors } from './approval-executors';
 import { AppError } from '../../lib/errors';
 import { ApprovalDecisionError, decideApproval, getApproval, listApprovals, type ApprovalRow } from './approvals.service';
 
@@ -9,7 +10,8 @@ function view({ id: _id, ...rest }: ApprovalRow) {
 }
 
 /** A16 Approvals inbox. */
-export function approvalsController(db: Db) {
+export function approvalsController(deps: AppDeps) {
+  const { db } = deps;
   const list: RequestHandler = async (req, res) => {
     const q = ApprovalListQuery.parse(req.query);
     const a = req.auth!;
@@ -25,7 +27,9 @@ export function approvalsController(db: Db) {
     const body = ApprovalDecisionBody.parse(req.body);
     const a = req.auth!;
     try {
-      res.json(view(await decideApproval(db, String(req.params.ref), decision, { userId: a.userId, staffRole: a.staffRole }, body.note, req.id)));
+      const run = (tx: Parameters<NonNullable<Parameters<typeof decideApproval>[6]>>[0], row: ApprovalRow) =>
+        executors[row.action]?.(tx, row, { deps, decidedBy: a.userId, requestId: req.id }) ?? Promise.resolve();
+      res.json(view(await decideApproval(db, String(req.params.ref), decision, { userId: a.userId, staffRole: a.staffRole }, body.note, req.id, run)));
     } catch (e) {
       if (e instanceof ApprovalDecisionError) throw new AppError(e.code);
       throw e;

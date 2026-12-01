@@ -1,5 +1,5 @@
 import type { ApprovalAction, StaffRole } from '@mtaani/types';
-import { withTx, type Db } from '../../lib/db';
+import { withTx, type Db, type Queryable } from '../../lib/db';
 import { recordAudit } from '../audit/audit.repository';
 import { checkDecision, checkerRoles } from './approvals.policy';
 import { escalateOverdue, findApproval, insertApproval, listApprovals, setDecision, type ApprovalRow, type ApprovalView } from './approvals.repository';
@@ -38,6 +38,7 @@ export async function requestApproval(db: Db, a: CreateApproval): Promise<Approv
  */
 export async function decideApproval(
   db: Db, ref: string, decision: 'approved' | 'rejected', decider: { userId: string; staffRole: StaffRole | null }, note: string, requestId?: string,
+  execute?: (tx: Queryable, approval: ApprovalRow) => Promise<void>,
 ): Promise<ApprovalRow> {
   return withTx(db, async (tx) => {
     const current = await findApproval(tx, ref, { forUpdate: true });
@@ -45,6 +46,8 @@ export async function decideApproval(
     const check = checkDecision(current, decider);
     if (!check.ok) throw new ApprovalDecisionError(check.code);
     const row = await setDecision(tx, ref, decision, decider.userId, note);
+    // Approval and the action it authorises commit together, or not at all.
+    if (decision === 'approved' && execute) await execute(tx, row);
     await recordAudit(tx, {
       actorId: decider.userId, actorKind: 'staff', actorRole: decider.staffRole, action: `approval.${decision}`, actionGroup: 'holds_and_approvals',
       transactionType: 'approval', transactionRef: ref, before: { status: current.status }, after: { status: decision, note }, approvalRef: ref, requestId: requestId ?? null,
