@@ -1,0 +1,29 @@
+import createClient, { type Middleware } from 'openapi-fetch';
+import type { paths } from './schema';
+
+export type { paths } from './schema';
+
+export interface ClientOptions {
+  baseUrl: string;
+  /** Returns the current Supabase access token (refreshed by the Supabase client). */
+  getAccessToken: () => Promise<string | null>;
+}
+
+/** Typed client generated from openapi/openapi.json. Regenerate with `pnpm openapi`. */
+export function createMtaaniClient({ baseUrl, getAccessToken }: ClientOptions) {
+  const client = createClient<paths>({ baseUrl });
+  const auth: Middleware = {
+    async onRequest({ request }) {
+      const t = await getAccessToken();
+      if (t) request.headers.set('authorization', `Bearer ${t}`);
+      return request;
+    },
+  };
+  client.use(auth);
+  return client;
+}
+
+/** New idempotency key for a money, claim or payout action. Generate once per user intent and reuse on retry. */
+export function newIdempotencyKey(): string {
+  return globalThis.crypto.randomUUID();
+}

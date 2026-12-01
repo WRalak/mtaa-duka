@@ -1,0 +1,5 @@
+design/
+docs/
+pnpm-lock.yaml
+packages/api-client/src/schema.d.ts
+openapi/

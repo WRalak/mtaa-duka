@@ -1,0 +1,17 @@
+# Supabase CLI project config (local development). Production is NOT created yet (decision D-13).
+project_id = "mtaani"
+
+[db]
+major_version = 16
+
+[auth]
+enable_signup = true
+
+[auth.sms]
+enable_signup = true
+enable_confirmations = true
+# Africa's Talking via the Send SMS auth hook (D-9) — wired in Slice A.
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
