@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin 01 — Login</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div style="min-height:900px;display:flex;flex-wrap:wrap;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A;background:#F7F5EF">
+  <div style="flex:1 1 420px;background:#06382A;color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+    <div class="row" style="gap:12px"><svg width="44" height="44" viewBox="0 0 48 48" role="img" aria-label="Mtaani"><rect width="48" height="48" rx="14" fill="#0A6B4B"/><path d="M11 18l3-7h20l3 7" fill="none" stroke="#fff" stroke-width="3"/><path d="M11 18a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0" fill="none" stroke="#fff" stroke-width="3"/><path d="M14 25v12M24 25v12M34 25v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="25" r="3.2" fill="#F5B700"/></svg><b style="font-size:22px">mtaani <span style="font-weight:500;color:#BFE0CF">ops</span></b></div>
+    <div class="col12" style="max-width:460px">
+      <h1 style="margin:0;font-size:40px;line-height:46px;font-weight:800;letter-spacing:-.02em">Run every neighbourhood from one place.</h1>
+      <p style="margin:0;font-size:17px;line-height:26px;color:#BFE0CF">Orders, shops, riders, money and risk — starting with the Kileleshwa pilot.</p>
+    </div>
+    <p style="margin:0;font-size:13px;color:#8FB3A2">Authorised Mtaani staff only. All activity is recorded in the audit log.</p>
+  </div>
+  <div style="flex:1 1 480px;display:flex;align-items:center;justify-content:center;padding:48px 24px">
+    <div style="width:100%;max-width:440px;display:flex;flex-direction:column;gap:20px">
+<span class="bdg nu" style="align-self:flex-start">Step 1 of 2 · Create password</span>
+      <div class="col4"><h2 style="margin:0;font-size:28px;font-weight:800">Welcome to Mtaani Ops</h2><span class="s">Njeri Mwangi invited you as <b style="color:#12201A">Customer support</b> · Kileleshwa pilot.</span></div>
+      <div class="fld"><label for="e23">Work email</label><input id="e23" readonly="readonly" class="in" style="height:48px;background:#FAF9F5" value="grace.w@mtaani.co.ke"></div>
+      <div class="fld"><label for="p23">Create a password</label><input id="p23" readonly="readonly" type="password" class="in f" style="height:48px" value="••••••••••••••"></div>
+      <div class="col4"><div class="row" style="gap:8px"><span class="okc">✓</span><span class="s">At least <span style="display:inline-block;border:1.5px dashed #8A5A00;background:#FFFBEB;color:#8A5A00;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700">[N-18 · minimum length]</span> characters</span></div><div class="row" style="gap:8px"><span class="okc">✓</span><span class="s">Not a password known from data leaks</span></div><div class="row" style="gap:8px"><span style="color:#B42318">×</span><span class="s">Doesn’t contain your name or email</span></div></div>
+      <div class="fld"><label for="c23">Type it again</label><input id="c23" readonly="readonly" type="password" class="in" style="height:48px" value="••••••••••••••"></div>
+      <a class="btn" href="F-A24.dc.html" style="height:48px">Continue to authenticator setup</a>
+      <div class="toast" style="background:#FDE8E6;color:#B42318"><b>×</b><span><b>This invite link has expired or was already used.</b> Ask a Super admin to send a new one.</span></div>
+      <div class="btw xs"><span>Invite links work once and expire after <span style="display:inline-block;border:1.5px dashed #8A5A00;background:#FFFBEB;color:#8A5A00;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700">[N-17 · invite expiry]</span></span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

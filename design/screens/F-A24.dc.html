@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin 01 — Login</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div style="min-height:900px;display:flex;flex-wrap:wrap;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A;background:#F7F5EF">
+  <div style="flex:1 1 420px;background:#06382A;color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+    <div class="row" style="gap:12px"><svg width="44" height="44" viewBox="0 0 48 48" role="img" aria-label="Mtaani"><rect width="48" height="48" rx="14" fill="#0A6B4B"/><path d="M11 18l3-7h20l3 7" fill="none" stroke="#fff" stroke-width="3"/><path d="M11 18a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0a3.25 3.25 0 0 0 6.5 0" fill="none" stroke="#fff" stroke-width="3"/><path d="M14 25v12M24 25v12M34 25v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="25" r="3.2" fill="#F5B700"/></svg><b style="font-size:22px">mtaani <span style="font-weight:500;color:#BFE0CF">ops</span></b></div>
+    <div class="col12" style="max-width:460px">
+      <h1 style="margin:0;font-size:40px;line-height:46px;font-weight:800;letter-spacing:-.02em">Run every neighbourhood from one place.</h1>
+      <p style="margin:0;font-size:17px;line-height:26px;color:#BFE0CF">Orders, shops, riders, money and risk — starting with the Kileleshwa pilot.</p>
+    </div>
+    <p style="margin:0;font-size:13px;color:#8FB3A2">Authorised Mtaani staff only. All activity is recorded in the audit log.</p>
+  </div>
+  <div style="flex:1 1 480px;display:flex;align-items:center;justify-content:center;padding:48px 24px">
+    <div style="width:100%;max-width:440px;display:flex;flex-direction:column;gap:20px">
+<span class="bdg nu" style="align-self:flex-start">Step 2 of 2 · Authenticator</span>
+      <div class="col4"><h2 style="margin:0;font-size:28px;font-weight:800">Set up your authenticator</h2><span class="s">Required for every sign-in to Mtaani Ops.</span></div>
+      <div class="row" style="gap:16px;align-items:flex-start"><div style="width:168px;height:168px;border-radius:12px;background:#fff;border:1px solid #E3DFD4;display:flex;align-items:center;justify-content:center;flex:none"><span class="xs" style="text-align:center">QR code<br>(generated per user)</span></div>
+        <div class="col" style="gap:10px">
+          <div class="rowt" style="gap:8px"><span class="num" style="margin:0">1</span><span class="s" style="color:#34433C">Install an authenticator app on your work phone, such as Google Authenticator or Microsoft Authenticator.</span></div>
+          <div class="rowt" style="gap:8px"><span class="num" style="margin:0">2</span><span class="s" style="color:#34433C">Scan the QR code with the app.</span></div>
+          <div class="rowt" style="gap:8px"><span class="num" style="margin:0">3</span><span class="s" style="color:#34433C">Type the 6-digit code it shows.</span></div>
+        </div></div>
+      <div class="xs">Can’t scan? Enter this key in the app: <b style="color:#12201A;letter-spacing:.08em;font-family:ui-monospace,monospace">JBSW Y3DP EHPK 3PXP</b> (example)</div>
+      <div class="fld"><label>Code from the app</label><div class="otp"><span style="width:48px;height:52px">2</span><span style="width:48px;height:52px">8</span><span style="width:48px;height:52px">4</span><span style="width:48px;height:52px">0</span><span style="width:48px;height:52px" class="f"></span><span style="width:48px;height:52px"></span></div></div>
+      <a class="btn" href="F-A02.dc.html" style="height:48px">Verify and finish</a>
+      <div class="toast" style="background:#E6EFFA;color:#1D5FA8"><b>i</b><span>Lost this phone later? A Super admin resets your authenticator after checking who you are. <span style="display:inline-block;border:1.5px dashed #8A5A00;background:#FFFBEB;color:#8A5A00;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700">[N-19 · does a reset need a second approver?]</span></span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
