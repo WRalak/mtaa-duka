@@ -1,6 +1,8 @@
-# 2 · Database schema (proposal)
+# 3 · Database requirements
 
-Postgres 15 on Supabase, extensions: `postgis`, `pgcrypto`, `citext`, `pg_partman` (pings), `pgtap` (tests). All money is **`bigint` in cents** (`*_minor`), currency fixed `KES`; M-Pesa amounts are whole shillings, so payable/payout amounts are rounded per rule B-4. All timestamps `timestamptz`; business-day logic in `Africa/Nairobi`. Primary keys `uuid` (v7 where available). Human references are separate sequences: `MT-48213` (order), `SUP-77105`, `DSP-0412`, `PAY-20931`, `FR-1182`, `REV-1182`, `R-2291`.
+Updated 2026-12-01 for the approved decisions (`00-decisions-log.md`): flat 8% commission with half-up rounding per shop (D-2, D-3), restricted automatic holds and no automatic release (D-4, D-5), maker-checker (D-6), B2C float monitoring and reconciliation (D-10). Section numbers below keep the original 2.x numbering.
+
+Postgres 15 on Supabase, extensions: `postgis`, `pgcrypto`, `citext`, `pg_partman` (pings), `pgtap` (tests). All money is **`bigint` in cents** (`*_minor`), currency fixed `KES`; M-Pesa amounts are whole shillings, so payable, commission and payout amounts are whole shillings: commission is rounded **half up to the nearest KSh, per shop allocation** (D-3), enforced by `CHECK (amount_minor % 100 = 0)` on those columns. All timestamps `timestamptz`; business-day logic in `Africa/Nairobi`. Primary keys `uuid` (v7 where available). Human references are separate sequences: `MT-48213` (order), `SUP-77105`, `DSP-0412`, `PAY-20931`, `FR-1182`, `REV-1182`, `R-2291`.
 
 ## 2.1 ERD (core)
 
@@ -73,7 +75,7 @@ erDiagram
 | `riders` | `user_id`, `status`, `vehicle_reg`, `vehicle_model`, `zone_id`, `emergency_contact`, `rating`, `acceptance_rate`, `completion_rate` | |
 | `rider_shifts` | `rider_id`, `online_at`, `offline_at` | |
 | `verification_applications` | `id`, `subject_type` (shop/rider), `subject_id`, `status`, `assigned_to`, `submitted_at`, `decided_at`, `sla_due_at` | A04 queue |
-| `verification_documents` | `application_id`, `doc_type` (`national_id_front/back, selfie_with_id, business_permit, kra_pin, driving_licence, insurance_sticker, bike_plate_photo, good_conduct, logbook_or_owner_letter`), `storage_path`, `status`, `reason`, `expires_on`, `required` | per-doc status (rule 18) |
+| `verification_documents` | `application_id`, `doc_type` (`national_id_front/back, selfie_with_id, business_permit, kra_pin, driving_licence, insurance_sticker, bike_plate_photo, good_conduct, logbook_or_owner_letter`), `storage_path`, `status` (`uploaded/in_review/approved/rejected/expired`), `reason_shown_to_applicant`, `reviewed_by`, `expires_on`, `requirement` (`required/optional/undecided` from config, B-13) | per-doc status (rule 18); rider approval blocked unless every `required` doc is approved (A19) |
 | `verification_checks` | `application_id`, `check` (`id_format_age`, `selfie_match`, `mpesa_name_match`, `linked_device_phone_id`, `pin_in_live_zone`, `permit_readable`), `result`, `detail`, `provider` | "inform, not decide" |
 | `verification_decisions` | `application_id`, `decision`, `note`, `decided_by`, `second_reviewer`, `at` | reject requires second reviewer |
 
@@ -88,7 +90,8 @@ erDiagram
 | `item_offers` | `order_item_id`, `shop_id`, `round`, `offered_at`, `seen_at`, `outcome` (`claimed/rejected/missed/taken_by_other`) | S06 "Missed"; matching audit |
 | `item_claims` | `id`, `order_item_id`, `shop_id`, `status` (`held/quoted/pending_customer/accepted/expired/released/declined_by_customer/superseded/sold_out`), `unit_price_minor`, `line_total_minor`, `is_substitute`, `sub_name`, `sub_qty`, `sub_unit`, `sub_note`, `hold_expires_at`, `quote_expires_at`, `customer_decision_at` | **`CREATE UNIQUE INDEX one_active_claim ON item_claims(order_item_id) WHERE status IN ('held','quoted','pending_customer','accepted')`**; CHECK substitute accepted ⇒ customer_decision_at not null |
 | `order_approvals` | `id`, `order_id`, `version`, `lines jsonb`, `items_total_minor`, `delivery_fee_minor`, `service_fee_minor`, `total_minor`, `fee_config_version`, `content_hash`, `approved_at`, `expires_at` | payment intent must reference the latest approval |
-| `shop_allocations` | `id`, `order_id`, `shop_id`, `status` (`awaiting_confirm/confirmed/packing/ready/handed_over/partially_supplied/cancelled/delivered`), `goods_total_minor`, `commission_rate_bp`, `commission_minor`, `owed_minor`, `bag_label`, `pickup_code_hash`, `confirm_due_at` | UNIQUE(order_id, shop_id) |
+| `shop_allocations` | `id`, `order_id`, `shop_id`, `status` (`awaiting_confirm/confirmed/packing/ready/handed_over/partially_supplied/cancelled/delivered`), `eligible_subtotal_minor`, `commission_rate_bp` (snapshot), `commission_config_version`, `commission_minor`, `owed_minor`, `bag_label`, `pickup_code_hash`, `confirm_due_at` | UNIQUE(order_id, shop_id); `commission_minor = round_half_up_ksh(eligible_subtotal × rate)` checked by trigger; whole-shilling CHECKs |
+| `allocation_commission_history` | `allocation_id`, `reason` (`release/refund/adjustment`), `subtotal_before/after`, `commission_before/after`, `journal_entry_id`, `at` | append-only; makes every recalculation traceable (D-2) |
 | `allocation_lines` | `allocation_id`, `item_claim_id`, `qty_accepted`, `qty_supplied`, `price_minor` | qty_supplied ≤ qty_accepted |
 | `ratings` | `order_id`, `rater_id`, `target_type`, `target_id`, `score`, `tags text[]`, `comment` | UNIQUE per order/target |
 | `shopping_list_drafts` | `user_id`, `device_id`, `lines jsonb`, `updated_at` | only client-writable table besides profile prefs (own rows) |
@@ -142,16 +145,16 @@ erDiagram
 | `payment_unmatched` | mpesa_collection | unmatched_receipts | 1,050 (mismatch) |
 | `unmatched_applied` / `unmatched_refunded` | unmatched_receipts | customer_escrow / customer_refund_payable | |
 | `item_refund_pre_delivery` | customer_escrow | customer_refund_payable | 750 (C25) |
-| `escrow_release_on_delivery` | customer_escrow 3,150 | shop_payable[MW] 166, [KM] 754, [JB] 690, [PG] 1,058 (or per-category rate) · rev_commission 232 · rev_service_fee 30 · rev_delivery_fee 220 | totals must equal escrow |
+| `escrow_release_on_delivery` | customer_escrow 3,150 | shop_payable[MW] 166, [KM] 754, [JB] 690, [PG] 1,058 · rev_commission 232 (flat 8%, half up per shop) · rev_service_fee 30 · rev_delivery_fee 220 | totals must equal escrow |
 | `rider_pay_accrued` | exp_rider_pay | rider_payable[KO] | 190 |
-| `refund_shop_liable` | shop_payable[X] (net) + rev_commission (commission reversal) | customer_refund_payable | 110 + 10 → 120 (S15) |
+| `refund_shop_liable` | shop_payable[X] (refund − commission reversal) + rev_commission (reversal = old − recalculated commission) | customer_refund_payable | 111 + 9 → 120 (S15 sample; liability rule B-6 open) |
 | `refund_platform_liable` | exp_goodwill_refunds | customer_refund_payable | |
 | `refund_paid` | customer_refund_payable | mpesa_disbursement | |
 | `payout_initiated` | shop_payable / rider_payable | payout_in_transit | 3,864 |
 | `payout_succeeded` | payout_in_transit | mpesa_disbursement | |
 | `payout_failed` | payout_in_transit | shop_payable / rider_payable | (reverses initiation) |
 | `mpesa_charge` | exp_mpesa_charges | mpesa_disbursement | |
-| `treasury_float_move` | mpesa_disbursement | mpesa_collection | manual, Finance + 2nd approver |
+| `treasury_float_move` | mpesa_disbursement | mpesa_collection | only from a completed `float_transfers` request (Finance + second approver, Safaricom reference, balance check) |
 | `manual_adjustment` | any | any | requires `approval_id`; original kept |
 
 The **order money record** (A08) is a query over `journal_lines` joined to `order_approvals` and `mpesa_transactions`: asked, received, goods per shop, delivery fee, service fee, commission, owed per shop/rider, refunds, outstanding.
@@ -175,7 +178,11 @@ The **order money record** (A08) is a query over `journal_lines` joined to `orde
 | `refund_requests` | `id`, `order_id`, `customer_id`, `reason` (`missing/damaged/wrong_item/short_weight/not_supplied/not_received`), `evidence_paths`, `status` (`submitted/awaiting_shop/shop_agreed/contested/decided/paid/declined`), `shop_response`, `liability` (`shop/platform/split`), `decided_by`, `approval_id`, `amount_minor` | amount > role limit ⇒ approval_id NOT NULL |
 | `refund_lines` | `refund_id`, `allocation_line_id`, `qty`, `amount_minor` | ≤ supplied |
 | `payout_destinations` | `payee_type`, `payee_id`, `kind` (`mpesa_phone/till/paybill`), `value_enc`, `value_masked`, `status` (`pending_owner_otp/pending_staff_check/verified/rejected`), `verified_by`, `verified_at`, `replaced_at` | one `verified` active per payee |
-| `payout_holds` | `payee_type`, `payee_id`, `reason` (`destination_changed/open_dispute/risk_review/manual`), `case_id`, `placed_by` (user or `system:policy`), `approved_by`, `released_at` | |
+| `fund_holds` | `ref` H-, `amount_minor`, `subject_type` (`payout/refund/unmatched_receipt/settlement_batch`), `subject_id`, `account_type`, `account_id`, `transaction_ref`, `trigger` (`critical_alert/payout_detail_change/payment_integrity/settlement_integrity/manual`), `reason`, `risk_alert_id`, `case_id`, `initiated_by_policy`, `initiated_by_user`, `placement_approval_id`, `status` (`held/release_requested/released/kept/converted_to_refund/converted_to_loss`), `outcome`, `placed_at`, `resolved_at`, `resolution_approval_id` | CHECK `trigger='manual'` ⇒ `initiated_by_user` and `placement_approval_id` NOT NULL; CHECK system triggers ⇒ `initiated_by_policy` and (`risk_alert_id` or `transaction_ref`) NOT NULL; CHECK `status` in (released, converted_*) ⇒ `resolution_approval_id` NOT NULL. **No job or trigger ever releases a hold** (D-5). |
+| `fund_hold_events` | `hold_id`, `event`, `actor_id`/`policy`, `note`, `at` | append-only timeline (A21) |
+| `float_transfers` | `ref` FLT-, `amount_minor`, `reason`, `requested_by`, `approval_id`, `executed_by`, `safaricom_reference`, `status` (`requested/approved/executed/confirmed/rejected`), `balance_before_minor`, `balance_after_minor`, `journal_entry_id` | executed only after approval; confirmed only after a balance snapshot shows the increase |
+| `b2c_balance_snapshots` | `taken_at`, `source` (`daraja_account_balance`), `balance_minor`, `ledger_balance_minor`, `difference_minor` | difference ≠ 0 raises an integrity alert and holds the next batch (D-4c) |
+| `reconciliation_runs` / `reconciliation_items` | run per stream (STK, B2C payouts, B2C refunds, float); item: external ref, internal ref, status (`matched/unmatched/mismatch/pending`), resolution, `approval_id` | A20 |
 | `payout_batches` | `id`, `payee_type`, `scheduled_for`, `status`, `totals` | |
 | `payouts` | `id`, `batch_id`, `payee`, `destination_id`, `amount_minor`, `fee_minor`, `status` (`eligible/held/initiated/succeeded/failed/retrying`), `originator_conversation_id` UNIQUE, `conversation_id`, `receipt_number`, `eligibility jsonb` (snapshot of each check), `attempts` | |
 
@@ -188,18 +195,18 @@ The **order money record** (A08) is a query over `journal_lines` joined to `orde
 | `disputes` | `ref` DSP-, `support_case_id`, `refund_id`, `raised_by`, `status`, `decision` | |
 | `risk_rules` | `code` (R-01…), `version`, `enabled`, `params jsonb`, `level_thresholds` | edits audited + approval |
 | `risk_signals` | `id`, `rule_code`, `subject_type`, `subject_id`, `facts jsonb`, `weight`, `at` | |
-| `risk_alerts` | `id`, `level` (`low/medium/high/critical`), `score`, `reasons jsonb`, `subjects`, `status` (`new/triaged/dismissed/in_case`), `auto_action` | |
+| `risk_alerts` | `id`, `level` (`low/medium/high/critical`), `score`, `reasons jsonb`, `subjects`, `status` (`new/triaged/dismissed/in_case`), `required_response` (`record/monitor/verify/hold`), `hold_id` | `hold_id` only allowed when level = critical and the credible-risk test passed (N-1) | |
 | `investigation_cases` | `ref` FR-, `title`, `level`, `status`, `investigator_id`, `reviewer_id`, `due_at`, `summary` | |
 | `case_evidence` / `case_events` / `case_notes` | evidence (source, description, weight `strong/moderate/context`), timeline, notes | append-only events |
 | `case_decisions` | `case_id`, `outcome` (`no_fraud/warning/restrict_refunds_90d/suspend/ban_recover`), `subjects`, `reason`, `decided_by`, `second_approver`, `approved_at` | CHECK severe outcomes ⇒ second_approver ≠ decided_by |
 | `account_restrictions` | `subject_type/id`, `kind` (`refunds_manual_review/block_new_orders/suspend_jobs/suspend_account`), `reason`, `case_id`, `imposed_by`, `approved_by`, `expires_at`, `lifted_at` | user-visible (C37) |
 | `explanations` / `appeals` | `ref` REV-, `subject`, `text`, `attachments`, `status`, `due_at`, `outcome` | |
-| `approval_requests` | `id`, `action` (e.g. `refund.above_limit`, `case.suspend`, `config.publish`, `staff.role_change`, `payout.hold`, `ledger.adjustment`), `payload jsonb`, `requested_by`, `status`, `decided_by`, `decided_at` | CHECK decided_by ≠ requested_by |
-| `audit_log` | `id bigserial`, `at`, `actor_id`, `actor_role`, `action`, `target_type`, `target_id`, `before jsonb`, `after jsonb`, `ip inet`, `user_agent`, `request_id`, `prev_hash`, `hash` | append-only; hash chain for tamper-evidence; also logs *views* of sensitive data (full phone reveal) |
+| `approval_requests` | `ref` APR-, `action` (`refund.above_limit`, `hold.place`, `hold.release`, `case.decision`, `config.publish`, `ledger.adjustment`, `float.topup`, `verification.reject`, `staff.role_change`, `account.restrict`), `payload jsonb`, `payload_hash`, `reason`, `required_role`, `requested_by`, `status` (`pending/approved/rejected/escalated/cancelled`), `due_at`, `escalated_at`, `escalated_to_role`, `decided_by`, `decision_note`, `decided_at` | CHECK `decided_by <> requested_by` (D-6); decision note NOT NULL when decided; execution is atomic with approval (same tx) |
+| `audit_log` | `id bigserial`, `at`, `actor_id` (null = system), `actor_kind` (`staff/system/user`), `actor_role`, `action`, `action_group`, `account_type`, `account_id`, `transaction_type`, `transaction_ref`, `before jsonb`, `after jsonb`, `approval_id`, `ip inet`, `user_agent`, `request_id`, `prev_hash`, `hash` | append-only; hash chain; logs views of sensitive data. Indexes for A18 filters: `(at)`, `(actor_id, at)`, `(action, at)`, `(action_group, at)`, `(account_type, account_id, at)`, `(transaction_ref)` |
 | `config_values` | `key`, `scope_type` (`global/neighbourhood/category`), `scope_id`, `value jsonb`, `version`, `status` (`draft/pending_approval/published/superseded`), `label` (`pilot`), `effective_from`, `approval_id` | published rows immutable |
 | `notifications` / `notification_deliveries` / `idempotency_keys` / `sms_messages` | inbox; per-channel delivery status; idempotency cache (key, user, route, request_hash, response, expires_at) | |
 
-**Seeded pilot config keys** (all labelled `pilot · not final`, values from designs Z1/A13/A15): `fees.delivery.base=13000`, `fees.delivery.per_extra_pickup=3000`, `fees.delivery.per_km_over=2000` (A13 shows a pending change to 2500), `fees.delivery.free_km=2`, `fees.service=3000`, `commission.rate_bp` per category (A08: 800 mboga/butchery/dry goods, 500 gas/water, 1000 electronics/hardware — conflicts with Z1 flat 8%, see B-3), `timeouts.request_window_s=600`, `timeouts.claim_hold_s=180`, `timeouts.quote_valid_s=900`, `timeouts.payment_s=600`, `timeouts.shop_confirm_paid_s=120`, `timeouts.job_offer_s=30`, `timeouts.rider_search_s=1200`, `timeouts.post_payment_choice_s=300`, `delivery.code_attempts=3`, `delivery.arrive_radius_m=150`, `matching.shop_radius_m=2000`, `orders.max_shops=4`, `payouts.shop_time=21:00`, `payouts.rider_time=22:00`, `payouts.min_minor=10000`, `refunds.limits` per role (A15: 200000 without 2nd approver), `risk.auto_hold_level`.
+**Seeded pilot config keys** (all labelled `pilot · not final`, values from designs Z1/A13/A15): `fees.delivery.base=13000`, `fees.delivery.per_extra_pickup=3000`, `fees.delivery.per_km_over=2000` (A13 shows a pending change to 2500), `fees.delivery.free_km=2`, `fees.service=3000`, `commission.rate_bp=800` **global, flat 8% (D-2)** — per-category commission is not implemented, `timeouts.request_window_s=600`, `timeouts.claim_hold_s=180`, `timeouts.quote_valid_s=900`, `timeouts.payment_s=600`, `timeouts.shop_confirm_paid_s=120`, `timeouts.job_offer_s=30`, `timeouts.rider_search_s=1200`, `timeouts.post_payment_choice_s=300`, `delivery.code_attempts=3`, `delivery.arrive_radius_m=150`, `matching.shop_radius_m=2000`, `orders.max_shops=4`, `payouts.shop_time=21:00`, `payouts.rider_time=22:00`, `payouts.min_minor=10000`, `refunds.limits` per role (A15: 200000 without 2nd approver), `holds.auto_triggers=[critical_alert, payout_detail_change, payment_integrity, settlement_integrity]` (D-4; not editable to include High), `float.low_balance_minor` (N-4), `approvals.due_s` (N-3).
 
 ## 2.11 RLS approach
 

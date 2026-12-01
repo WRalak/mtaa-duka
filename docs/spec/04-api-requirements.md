@@ -1,4 +1,6 @@
-# 3 · API contract outline & realtime/event design
+# 4 · API requirements (contract outline, realtime and events)
+
+Updated 2026-12-01 for the approved decisions (`00-decisions-log.md`). Section numbers keep the original 3.x numbering. New in this version: approvals with escalation (D-6), holds without automatic release (D-4, D-5), B2C float and reconciliation (D-10), audit filters and rider verification (D-7).
 
 Contract-first: `openapi/openapi.yaml` (OpenAPI 3.1) is generated from the Zod schemas in `packages/schemas` (zod-to-openapi) and checked into the repo; `packages/api-client` is generated from it; CI fails on drift.
 
@@ -7,7 +9,7 @@ Contract-first: `openapi/openapi.yaml` (OpenAPI 3.1) is generated from the Zod s
 - Base path `/v1`. JSON only. Money as integer **cents** plus a `display` string where shown (`"KSh 1,250"`); clients never compute totals.
 - Auth: `Authorization: Bearer <Supabase JWT>`. Staff routes (`/v1/admin/*`) require `aal = aal2` (TOTP) and a `staff_role`.
 - `Idempotency-Key` header **required** on: order create, claims, quotes submit, approve, payments, payment difference, job accept, delivery code, refund decisions, payouts/withdraw, ledger adjustments, config publish. Same key + different body → `409 IDEMPOTENCY_KEY_REUSED`.
-- Errors: `{ "error": { "code": "ITEM_ALREADY_CLAIMED", "message": "…plain language…", "requestId": "…", "details": {…} } }`. Stable codes (excerpt): `VALIDATION_FAILED, UNAUTHENTICATED, MFA_REQUIRED, FORBIDDEN, NOT_FOUND, RATE_LIMITED, OUTSIDE_COVERAGE, CATEGORY_NOT_AVAILABLE, ORDER_STATE_CONFLICT, ITEM_ALREADY_CLAIMED, CLAIM_EXPIRED, QUOTE_EXPIRED, APPROVAL_STALE, PAYMENT_IN_PROGRESS, PAYMENT_NOT_ALLOWED, CODE_INVALID, CODE_LOCKED, TOO_FAR_FROM_DROP, OFFER_EXPIRED, PAYOUT_INELIGIBLE, PAYOUT_ON_HOLD, APPROVAL_REQUIRED, SELF_APPROVAL_FORBIDDEN, LIMIT_EXCEEDED, IDEMPOTENCY_KEY_REUSED`.
+- Errors: `{ "error": { "code": "ITEM_ALREADY_CLAIMED", "message": "…plain language…", "requestId": "…", "details": {…} } }`. Stable codes (excerpt): `VALIDATION_FAILED, UNAUTHENTICATED, MFA_REQUIRED, FORBIDDEN, NOT_FOUND, RATE_LIMITED, OUTSIDE_COVERAGE, CATEGORY_NOT_AVAILABLE, ORDER_STATE_CONFLICT, ITEM_ALREADY_CLAIMED, CLAIM_EXPIRED, REQUIRED_DOCUMENTS_PENDING, ROLE_NOT_ALLOWED, HOLD_ACTIVE, QUOTE_EXPIRED, APPROVAL_STALE, PAYMENT_IN_PROGRESS, PAYMENT_NOT_ALLOWED, CODE_INVALID, CODE_LOCKED, TOO_FAR_FROM_DROP, OFFER_EXPIRED, PAYOUT_INELIGIBLE, PAYOUT_ON_HOLD, APPROVAL_REQUIRED, SELF_APPROVAL_FORBIDDEN, LIMIT_EXCEEDED, IDEMPOTENCY_KEY_REUSED`.
 - Pagination: cursor (`?cursor=&limit=`). Lists support `?status=` filters used by the design tabs.
 - Rate limits (Redis, per user + per IP): OTP send 3/10 min, STK 5/10 min/order, claim 30/min/shop, delivery code 3 per job (hard), staff login 5/15 min/IP.
 
@@ -118,25 +120,27 @@ Contract-first: `openapi/openapi.yaml` (OpenAPI 3.1) is generated from the Zod s
 |---|---|---|
 | Dashboard | `GET /v1/admin/metrics/overview?range=`, `GET …/needs-attention`, `GET …/scorecard` | STAFF |
 | Orders & live | `GET /v1/admin/orders`, `GET …/:id`, `GET …/:id/ledger` (money record), `GET /v1/admin/live` (+ socket `ops`), `POST …/:id/reassign-rider`, `POST …/:id/cancel-and-refund` | view: SA OPS SUP FIN FRA · actions: OPS SA (refund part per limit) |
-| Verification | `GET /v1/admin/verifications`, `GET …/:id`, `GET …/:id/documents/:docId/url` (audited), `POST …/:id/decision` (approve / ask_changes / reject `+2`) | VER SA |
+| Verification (A04, A19) | `GET /v1/admin/verifications?type=shop|rider`, `GET …/:id`, `GET …/:id/documents/:docId/url` (audited), `POST …/:id/documents/:docId/decision` (approve / reject + reason shown to applicant), `POST …/:id/decision` (approve — refused with `REQUIRED_DOCUMENTS_PENDING` unless every required document is approved / ask_changes / reject `+2`) | VER SA |
 | Customers | `GET /v1/admin/customers`, `GET …/:id`, `POST …/:id/reveal-phone` (audited), `POST …/:id/resend-otp`, `POST …/:id/move-number` (`+2` OPS), `POST …/:id/sign-out-all`, `POST …/:id/restrictions` (`+2`) | per A15 |
 | Shops / riders | `GET /v1/admin/shops[/:id]`, `POST …/:id/pause`, `POST …/:id/restrictions` (`+2`), `POST …/:id/payout-destination/:did/approve|reject`; same for `/riders` + `POST …/:id/suspend` (`+2`), `POST …/:id/request-document` | OPS SA (freeze/hold `+2` with FRA) |
 | Payments | `GET /v1/admin/mpesa/transactions`, `POST /v1/admin/mpesa/reconcile`, `POST /v1/admin/mpesa/unmatched/:id/resolve` | FIN SA |
 | Refunds | `GET /v1/admin/refunds`, `POST …/:id/decision` (shop pays / Mtaani pays / partial / decline; above limit `+2`) | SUP (≤ limit) FIN OPS SA |
 | Commission & fees | `GET/PUT /v1/admin/config/:key` (draft) → `POST /v1/admin/config/publish` (`+2` Finance) | FIN (SA with FIN) |
-| Settlements | `GET /v1/admin/settlements/batches`, `GET …/:id`, `POST …/run` , `POST …/payouts/:id/retry`, `POST /v1/admin/payout-holds` (`+2`), `DELETE …/:id` | run/retry: FIN SA · hold: SA FIN FRA `+2` |
+| Settlements | `GET /v1/admin/settlements/batches`, `GET …/:id` (per-payee eligibility checks), `POST …/run`, `POST …/payouts/:id/retry` | FIN SA |
+| Holds (A21) | `GET /v1/admin/holds?status=&trigger=&account=`, `GET …/:ref` (record + timeline), `POST /v1/admin/holds` (manual hold → approval `+2`, case ref required), `POST …/:ref/release-request` (→ approval `+2`), `POST …/:ref/outcome-request` (keep / convert to refund / convert to loss → approval `+2`). **No endpoint or job releases a hold without an approved request.** | request: OPS FRA FIN SA · approve: FIN SA (≠ requester) |
+| B2C float & reconciliation (A20) | `GET /v1/admin/float` (latest Daraja balance, ledger balance, difference, next-batch need, alert level), `POST /v1/admin/float/balance-check`, `POST /v1/admin/float/topups` (→ approval `+2`), `POST …/topups/:ref/executed` (Safaricom reference; signatory), `GET /v1/admin/reconciliation/runs`, `POST …/runs` (on demand), `POST …/items/:id/resolve` (→ approval `+2` when it posts to the ledger) | FIN SA |
 | Ledger | `GET /v1/admin/ledger/accounts`, `GET …/entries`, `POST /v1/admin/ledger/adjustments` (`+2`) | FIN SA |
 | Support & disputes | `GET /v1/admin/support/cases`, `PATCH …/:ref` (assign/status), `POST …/:ref/messages` (internal flag), `POST …/:ref/outcome`, `POST …/:ref/escalate` | SUP OPS SA |
-| Fraud & risk | `GET /v1/admin/risk/alerts`, `POST …/:id/dismiss`, `POST /v1/admin/risk/cases`, `GET/PATCH …/cases/:ref`, `POST …/evidence`, `POST …/notes`, `POST …/decision` (severe `+2`), `GET …/cases/:ref/graph`, `GET /v1/admin/risk/gps-anomalies`, `GET/PUT /v1/admin/risk/rules` (`+2`) | FRA SA (OPS read) |
+| Fraud & risk (A10–A12, A17) | `GET /v1/admin/risk/cases?view=open|unassigned|escalated|awaiting_approval|decided|appeals&level=&investigator=&due=`, `GET /v1/admin/risk/alerts`, `POST …/:id/dismiss`, `POST /v1/admin/risk/cases`, `GET/PATCH …/cases/:ref`, `POST …/evidence`, `POST …/notes`, `POST …/decision` (severe `+2`), `GET …/cases/:ref/graph`, `GET /v1/admin/risk/gps-anomalies`, `GET/PUT /v1/admin/risk/rules` (`+2`) | FRA SA (OPS read) |
 | Coverage & catalogue | `GET/POST/PATCH /v1/admin/neighbourhoods` (GeoJSON), `…/categories`, `…/common-items` (reorder), publish via config approval | OPS SA (fees `+` FIN) |
 | Reports | `GET /v1/admin/reports/:name?range=`, `POST /v1/admin/reports/schedules`, `GET /v1/admin/exports/:id` | per A15 "Export data" (masked for OPS/FRA) |
 | Staff & roles | `GET /v1/admin/staff`, `POST …/invite`, `PATCH …/:id/role` (`+2`), `POST …/:id/deactivate`, `GET /v1/admin/roles` | SA |
-| Approvals | `GET /v1/admin/approvals?mine=pending`, `POST …/:id/approve|reject` | whoever the action's policy names; never the requester |
-| Audit | `GET /v1/admin/audit?actor=&target=&action=&from=&to=`, export | SA (others: own actions) |
+| Approvals (A16) | `GET /v1/admin/approvals?view=waiting_for_me|pending|escalated|approved|rejected|requested_by_me&type=&requester=&from=&to=`, `GET …/:ref` (payload, checks, linked hold/case/order), `POST …/:ref/approve` and `…/reject` (decision note required; `SELF_APPROVAL_FORBIDDEN` if decider = requester; `ROLE_NOT_ALLOWED` if decider lacks `required_role`), `POST …/:ref/escalate`, `POST …/:ref/cancel` (requester only, while pending). Approve executes the action in the same transaction. | per action's `required_role`; never the requester |
+| Audit (A18) | `GET /v1/admin/audit?from=&to=&actor=&actorKind=&action=&actionGroup=&accountType=&accountId=&transaction=&cursor=`, `GET …/:id` (before/after, approval link, chain check), `POST /v1/admin/audit/exports` (masked CSV; export itself audited) | SA, FRA (all); other staff: own actions |
 
 ## 3.7 Webhooks (SYS)
 
-`POST /webhooks/daraja/:env/:secret/stk` · `…/b2c/result` · `…/b2c/timeout` · `…/txn-status/result` · (`…/c2b/validation`, `…/c2b/confirmation` only if manual Paybill payments are enabled — decision B-9). Each: IP allowlist → store raw → 200 immediately → enqueue `mpesa.process` (jobId = CheckoutRequestID/ConversationID → dedupe) → idempotent handler.
+`POST /webhooks/daraja/:env/:secret/stk` · `…/b2c/result` · `…/b2c/timeout` · `…/txn-status/result` · `…/balance/result` (Account Balance, D-10) · (`…/c2b/validation`, `…/c2b/confirmation` only if manual Paybill payments are enabled — decision B-9). Each: IP allowlist → store raw → 200 immediately → enqueue `mpesa.process` (jobId = CheckoutRequestID/ConversationID → dedupe) → idempotent handler.
 
 ## 3.8 Realtime & events
 
@@ -162,23 +166,23 @@ Contract-first: `openapi/openapi.yaml` (OpenAPI 3.1) is generated from the Zod s
 | `/track` `join {orderId}` → `rider:loc` | server → customer | only when order is `being_collected`/`on_the_way` and caller is the customer |
 | `/ops` `live:loc`, `live:job` | server → staff | A03 map; zone rooms |
 
-**BullMQ queues/jobs**: `requests.fanout`, `requests.window_close` (delayed), `claims.expire` (delayed, jobId=claimId), `claims.sweep` (repeat 30 s), `quotes.expire`, `payments.query` (delayed 45 s/2 m/5 m), `payments.expire`, `payments.reconcile` (daily), `allocations.confirm_timeout`, `jobs.offer_timeout` (delayed, jobId=offerId), `jobs.search_deadline`, `orders.post_payment_choice_timeout`, `ledger.release_escrow`, `settlements.run` (cron, config), `payouts.result_timeout`, `payouts.retry`, `refunds.disburse`, `risk.evaluate` (per event), `risk.batch` (hourly), `notify.push`, `notify.sms_fallback`, `reports.refresh`, `reports.scheduled`, `docs.expiry_reminders`, `privacy.export`, `privacy.delete`.
+**BullMQ queues/jobs**: `requests.fanout`, `requests.window_close` (delayed), `claims.expire` (delayed, jobId=claimId), `claims.sweep` (repeat 30 s), `quotes.expire`, `payments.query` (delayed 45 s/2 m/5 m), `payments.expire`, `payments.reconcile` (daily), `allocations.confirm_timeout`, `jobs.offer_timeout` (delayed, jobId=offerId), `jobs.search_deadline`, `orders.post_payment_choice_timeout`, `ledger.release_escrow`, `settlements.run` (cron, config), `payouts.result_timeout`, `payouts.retry`, `refunds.disburse`, `risk.evaluate` (per event), `risk.batch` (hourly), `notify.push`, `notify.sms_fallback`, `reports.refresh`, `reports.scheduled`, `approvals.escalate` (past due → escalated), `float.balance_check` (schedule + before each batch), `reconcile.stk`, `reconcile.b2c`, `reconcile.float`, `docs.expiry_reminders`, `privacy.export`, `privacy.delete`.
 
 ## 3.9 Risk rules (initial set, thresholds in `risk_rules.params`)
 
 | Code | Signal | Source |
 |---|---|---|
-| R-01 | Refund cluster (rate vs area, count in window) | refunds |
+| R-01 | Failed STK burst (attempts, distinct numbers, per device) | payment_intents |
 | R-02 | Shared device across accounts (≥ N accounts per fingerprint) | devices |
 | R-03 | Delivery code entered far from pin | delivery_attempts |
 | R-04 | GPS jump (implied speed) / mock location | rider_locations |
 | R-05 | Shop–rider pairing concentration | delivery_jobs |
 | R-06 | Quoted price ≫ area median (per common item/unit) | item_claims |
-| R-07 | Failed STK burst (attempts, distinct numbers, per device) | payment_intents |
+| R-07 | Refund cluster (rate vs area, count in window) — code used on A11 | refunds |
 | R-08 | Amount mismatch | mpesa_transactions |
 | R-09 | Duplicate receipt reference | mpesa_callbacks_raw |
 | R-10 | Payout destination changed shortly before settlement | payout_destinations |
 | R-11 | Unusual staff actions (refund volume vs own baseline, commission/payout edits, mass phone reveals) | audit_log |
 | R-12 | New account + high-value "not received" claim | refunds, profiles |
 
-Each alert stores `score` (0–100), `level` from thresholds, and `reasons[]` with each contributing signal and its points (A11 breakdown). Alerts never act on their own except under the approved automatic temporary-hold policy (decision B-12).
+Each alert stores `score` (0–100), `level` from thresholds, and `reasons[]` with each contributing signal and its points (A11 breakdown). Alerts never act on their own except the automatic temporary holds allowed by D-4 (Critical with credible risk, payout-detail change, payment/settlement integrity). High alerts set `required_response = verify`. See `07-fraud-risk-workflows.md`.

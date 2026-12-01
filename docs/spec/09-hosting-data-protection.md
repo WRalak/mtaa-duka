@@ -1,0 +1,64 @@
+# 9 · Hosting region review and data protection (D-13)
+
+**Status: for review. No production Supabase project will be created until this is decided.** This document is an engineering input to legal and data-protection advice, not legal advice. Statements about the law are marked for confirmation by counsel or the Data Protection Officer.
+
+## 9.1 What is being hosted
+| Component | Personal data | Notes |
+|---|---|---|
+| Supabase Postgres | Names, phone numbers, addresses and drop pins, order history, M-Pesa receipt data, payout numbers, ledger, support and fraud case records, audit logs, device fingerprints (hashed) | Main store |
+| Supabase Storage | National ID images, selfies, licences, permits, delivery and refund photos | Selfies used for identity matching may be **biometric data** → sensitive personal data under the KDPA (confirm) |
+| Supabase Auth | Phone numbers, staff emails, MFA factors | |
+| API, worker, Redis | All of the above in transit; rider live locations; queues | Co-locate with the database |
+| Third parties | Safaricom (payments), Africa's Talking (SMS, Kenyan), Google Maps (locations, addresses), Firebase Cloud Messaging (device tokens) | Each is a separate transfer/processing arrangement |
+
+## 9.2 Frankfurt vs Singapore
+Supabase offers both regions on AWS (`eu-central-1` Frankfurt, `ap-southeast-1` Singapore).
+
+| Criterion | Frankfurt (eu-central-1) | Singapore (ap-southeast-1) | How to confirm |
+|---|---|---|---|
+| **Latency from Kenya** | Kenyan international traffic mostly reaches Europe over the East African submarine cables via Marseille; Europe is usually the shorter path | Paths often go via Europe or India; expected to be longer and more variable | **Measure** before deciding: median and p95 round-trip from Safaricom and Airtel mobile data (Nairobi) to a test project in each region, over several days and peak hours (5–8 pm) |
+| **Performance impact** | Each API request makes several DB round trips; API and Redis must sit in the same region as the DB, so mobile → API latency is what users feel | Same | Run the C12/C16/C19 flows against a test API in each region on a throttled 3G profile |
+| **Availability** | AWS region with multiple availability zones; Supabase HA/read replicas depend on plan | Same | Confirm Supabase plan features (PITR, replicas, SLA) in writing |
+| **Data location** | EU (Germany) | Singapore | Project region fixed at creation; moving later is a migration |
+| **Backup location** | To be confirmed with Supabase (where daily backups and PITR WAL are stored) | Same | Written confirmation from Supabase |
+| **Processing arrangements** | Supabase DPA; subprocessors include AWS; EU data protection law applies to the provider's EU operations | Supabase DPA; Singapore PDPA applies locally | Review DPA, subprocessor list, breach-notice terms, audit rights |
+| **Kenyan law** | Neither region is in Kenya; the transfer rules apply either way (§9.3) | Same | Counsel |
+
+**Engineering recommendation (subject to measurement and legal review):** Frankfurt is likely to give lower and steadier latency from Kenya. The decision should be made on the measurements and on the legal review, not on this expectation.
+
+## 9.3 Kenya Data Protection Act 2019 — points for legal review
+| Topic | Why it matters for Mtaani | To confirm |
+|---|---|---|
+| Cross-border transfer conditions (Part VI, ss. 48–50; Data Protection (General) Regulations 2021) | All production data will be outside Kenya | Which transfer basis applies; whether proof of safeguards must be given to the Data Commissioner |
+| Sensitive personal data transfer (s. 49) | ID selfies used for matching may be biometric | Whether consent plus safeguards are required before transfer; consent wording in C03/S03/R02 |
+| Processing that must stay in Kenya (s. 50; General Regulations, processing for strategic interest) | Payments-related processing could fall in a prescribed category | Whether any Mtaani processing is caught |
+| Registration with the ODPC | Mtaani is a data controller (and processor for some flows) | Registration and fees; DPO appointment |
+| Data protection impact assessment (s. 31) | Large-scale location tracking, identity documents, fraud profiling | DPIA required before launch (outline §9.5) |
+| Automated decision-making | Risk scores — mitigated: humans decide (D-4, D-5) | Confirm the human-review design is sufficient |
+| Breach notification | Obligations to the ODPC and to affected people | Incident runbook timings |
+| Data subject rights | Access, correction, deletion, objection | CP-13 and AP-9 designs; retention exceptions for financial records (B-14) |
+
+Related regulatory questions outside data protection (L-1 payments/escrow licensing, L-4 tax) are in `10-open-decisions.md`.
+
+## 9.4 Safeguards to put in place (whichever region)
+- Signed DPAs with Supabase, Google (Maps Platform), Firebase and Africa's Talking, plus our terms with Safaricom; keep a register of subprocessors and transfer bases.
+- Encryption in transit (TLS) and at rest (provider); **field-level encryption** with keys we control for payout numbers and ID numbers; documents in private buckets with short signed URLs; every document view audited.
+- Data minimisation: hashed phone numbers in risk and analytics tables; masked numbers in shop/rider views and logs; GPS stored only as sampled points with a retention limit (B-14).
+- Access control: RLS, staff MFA, least-privilege roles, maker-checker, audit log with hash chain.
+- Retention schedule per data type (B-14), automated deletion jobs, legal holds for open cases.
+- Privacy notice naming the countries and recipients of transfers; consent capture where the KDPA requires it.
+- Transfer impact assessment per vendor; breach response plan with named owners.
+
+## 9.5 Documents to prepare (owners: DPO / counsel, with engineering input)
+1. Data inventory and data-flow map (this document §9.1 is the starting point).
+2. DPIA covering identity verification, rider tracking, fraud detection and payments.
+3. Transfer impact assessment for the chosen region and each vendor.
+4. Vendor agreements and subprocessor register.
+5. Privacy notice and Terms (B-18), consent texts.
+6. Retention schedule (B-14) and data-subject-request procedure.
+7. ODPC registration.
+
+## 9.6 What engineering will do meanwhile
+- Local development uses Supabase local (Docker); no real personal data.
+- A **non-production** Supabase project may be created in each candidate region only to run the latency tests, holding synthetic data, then deleted. **Approval needed** (N-11).
+- The code is region-agnostic: region is configuration; no feature depends on it.

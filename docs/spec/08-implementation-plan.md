@@ -1,6 +1,26 @@
-# 1 · Implementation plan
+# 8 · Implementation plan
 
-Status: **proposal, awaiting approval**. No application code has been written.
+Status: **direction approved 2026-12-01** (`00-decisions-log.md`). **Full implementation has not started** and starts only on the owner's go-ahead once the gates below are cleared. Section numbers inside keep the original 1.x numbering.
+
+## 8.0 Gates before implementation
+
+| Gate | State | Blocks |
+|---|---|---|
+| Outstanding decisions documented (`10-open-decisions.md`) | Done | — |
+| Owner go-ahead to start Phase 0 | **Waiting** | everything |
+| Satoshi font files supplied (D-12) | **Waiting** | `packages/tokens` final typography; screens can be built with tokens but not visually signed off |
+| Hosting region review + legal/DPO review (D-13, `09-hosting-data-protection.md`) | **Waiting** | creating the **production** Supabase project; any real personal data |
+| Non-production latency test projects (N-11) | Needs approval | region measurement |
+| Business decisions per slice (B-*, N-*, L-*) | Partly open | the slice named against each decision |
+
+Until the hosting gate clears, development uses Supabase local (Docker) and synthetic data only.
+
+## 8.0.1 Changes from the first plan
+- Flat 8% commission with per-shop half-up rounding (D-2, D-3) in `packages/domain/money` and the escrow-release posting rule.
+- Holds: generic `fund_holds` with three automatic triggers and no automatic release (D-4, D-5); approvals framework with escalation (D-6) moves into Phase 0 because every slice uses it.
+- New admin screens built in the slices that own their workflows: A16 (Phase 0/A), A18 (A), A19 (B), A20 (D/G), A21 (D/G/H), A17 (H).
+- Providers fixed: Africa's Talking (SMS), Daraja Paybill + B2C, Google Maps behind a `MapsProvider` port (D-9–D-11).
+- Satoshi only; no fallback font without approval (D-12).
 
 ## 1.1 Inputs reviewed
 
@@ -78,7 +98,7 @@ Three independent Expo apps, each with its own `app.config.ts`, icon/splash (cus
 | 10 | Escrow until delivery code (4 digits, 3 tries, near pin) | `delivery_code_hash`, `delivery_code_attempts <= 3` CHECK | `DeliveryService.verifyCode` (hash compare, distance to drop pin) | — | customer can read own code via API only |
 | 11 | Collection proof: pickup code, count, bag label | `pickups` requires both `shop_confirmed_at` and `rider_confirmed_at` | `PickupService` | — | — |
 | 12 | Double-entry ledger, append-only | deferred trigger SUM(lines)=0; UPDATE/DELETE blocked; `reverses_entry_id` for corrections | `LedgerService.post(rule, refs)` — only posting rules in packages/domain | — | staff read via API only |
-| 13 | Settlements + payout safety | `payout_holds`, `payouts.originator_id UNIQUE` | `SettlementService.checkEligibility` | `settlements.run` (cron 21:00/22:00 EAT, config), `payouts.result`, `payouts.retry` | payee reads own payouts |
+| 13 | Settlements + payout safety | `fund_holds` (no auto-release), `float_transfers`, `b2c_balance_snapshots`, `payouts.originator_id UNIQUE` | `SettlementService.checkEligibility` | `settlements.run` (cron 21:00/22:00 EAT, config), `payouts.result`, `payouts.retry` | payee reads own payouts |
 | 14 | Refunds per item, evidence, contest, staff decide | `refund_lines` ≤ supplied qty | `RefundService` | `refunds.disburse` (B2C) | customer/shop read own |
 | 15 | Risk rules, human-only decisions, explain, cases, 2nd approver, appeal | `case_decisions` CHECK approver2 ≠ approver1 for severe outcomes | `RiskService`, `CaseService` | `risk.evaluate` on domain events, `risk.batch` hourly | — |
 | 16 | Support cases | ref sequence `SUP-`/`DSP-` | `SupportService` | SLA timers | requester reads own |
@@ -92,29 +112,29 @@ Each slice is "done" only when: endpoints exist in `openapi.yaml`, Zod-validated
 
 ### Phase 0 — Foundations (no user-visible features)
 - Monorepo, tooling, CI (lint, typecheck, unit, integration with Supabase local, RLS pgTAP).
-- `packages/tokens` from `mtaani.css`; base `packages/ui` primitives + Storybook-style gallery screen per app; Satoshi bundled (pending T-9).
+- `packages/tokens` from `mtaani.css`; base `packages/ui` primitives + Storybook-style gallery screen per app; Satoshi bundled from the owner-supplied files (D-12; no substitute font).
 - API skeleton: request IDs, pino logging with PII masking (phones → `+254 7•• ••• 678`), central error handler with stable codes, Zod middleware, rate limiting (Redis), idempotency middleware, audit middleware, RBAC middleware, health/readiness.
 - BullMQ setup (queues, dead-letter, Bull Board behind staff auth), cron schedulers.
-- `config_values` + seeding of pilot values; `audit_log`; `approval_requests`.
+- `config_values` + seeding of pilot values; `audit_log` (hash chain, filter indexes); `approval_requests` with maker-checker CHECK, role routing and the `approvals.escalate` job; generic `requireApproval(action)` helper used by every later slice.
 - OpenAPI skeleton + client generation in CI (drift check).
-**Acceptance:** CI green; a request with a phone number in the body is logged masked; an UPDATE on `audit_log` fails; error responses match `{ error: { code, message, requestId } }`.
+**Acceptance:** CI green; a request with a phone number in the body is logged masked; an UPDATE on `audit_log` fails; an approval decided by its requester is refused by the DB; error responses match `{ error: { code, message, requestId } }`.
 
 ### Slice A — Auth & profiles (all roles)
 Customer/shop/rider: phone + 6-digit SMS OTP (C03–C04) via Supabase Auth + send-SMS hook to the chosen provider; 3 wrong codes → 10-min cool-down; voice fallback if provider supports it. Staff: email + password + mandatory TOTP (A01) using Supabase MFA (AAL2 required by API for all `/v1/admin`), 5 failures/IP → 15-min block, 30-min idle session. Custom access-token hook adds `app_roles`, `staff_role`, `shop_ids`.
-Screens: C01–C05, C38 (profile parts), S01 (entry), R01, A01, A15 (staff list/invite).
+Screens: C01–C05, C38 (profile parts), S01 (entry), R01, A01, A15 (staff list/invite), **A16** (approvals inbox shell), **A18** (audit log with all filters). SMS via Africa's Talking send-SMS hook.
 **Acceptance:** OTP lockout after 3 bad codes verified by test; staff without TOTP cannot reach any admin endpoint; role claims in JWT match DB; consent to Terms/Privacy recorded with version (C03).
 
 ### Slice B — Shop onboarding + admin verification (+ rider onboarding docs)
-S02–S03, R02, A04, A06 (documents tab), A07 (documents panel). Private storage with signed upload URLs; per-document status (`pending/approved/rejected/expired/needs_resubmission`) with reason; automated checks run only where a real provider is configured, otherwise shown as "check not available". Reject requires reason + 2nd reviewer. Coverage: shop pin must be in a live zone to receive requests.
-**Acceptance:** a shop cannot go online until approved; rejection without second reviewer is refused (409 `APPROVAL_REQUIRED`); documents unreadable by any non-verification role (RLS + storage policy tests).
+S02–S03, R02, A04, **A19** (rider verification), A06 (documents tab), A07 (documents panel). Private storage with signed upload URLs; per-document status (`pending/approved/rejected/expired/needs_resubmission`) with reason; automated checks run only where a real provider is configured, otherwise shown as "check not available". Reject requires reason + 2nd reviewer. Coverage: shop pin must be in a live zone to receive requests.
+**Acceptance:** a shop cannot go online until approved; a rider cannot be approved while any required document is not approved (A19); rejection without second reviewer is refused (409 `APPROVAL_REQUIRED`); documents unreadable by any non-verification role (RLS + storage policy tests).
 
 ### Slice C — Request → claim/quote → customer approval
 C06–C17, C29–C32 (non-payment parts), C39–C41, S04–S10, S25–S26, A13 (zones/categories/common items), A03 (read). List parser, coverage check + waitlist, fan-out, claim with hold timer, pricing, substitutes, quote validity, request window, early review, remove items, cancel, approval snapshot with fees from config.
 **Acceptance:** 50 concurrent shops claiming the same item → exactly one success, the rest get `ITEM_ALREADY_CLAIMED` (integration test against real Postgres); expired holds re-offered within 30 s even if the delayed job is lost; illegal transitions rejected by DB trigger; totals in C16 equal `FeeCalculator` output from the config snapshot.
 
 ### Slice D — M-Pesa payment + ledger
-C18–C22, A08 (transactions tab, order money record). STK Push, callback, STK Query, reconcile, mismatch handling, duplicates, timeouts, user cancel (1032), insufficient funds (1), payment window; ledger posting for payment received; escrow balance.
-**Acceptance:** replaying the same callback 10× posts one journal entry; callback with wrong amount → order `under_review`, alert `amount_mismatch`, nothing paid; duplicate receipt → alert `duplicate_reference`; lost callback recovered by query job; every journal entry balances (property test over random flows); Daraja sandbox end-to-end run documented.
+C18–C22, A08 (transactions tab, order money record), **A20** (reconciliation part), **A21** (integrity holds). STK Push, callback, STK Query, reconcile, mismatch handling, duplicates, timeouts, user cancel (1032), insufficient funds (1), payment window; ledger posting for payment received; escrow balance.
+**Acceptance:** replaying the same callback 10× posts one journal entry; callback with wrong amount → order `under_review`, alert `amount_mismatch`, nothing paid; duplicate receipt → alert `duplicate_reference`; lost callback recovered by query job; amount mismatch creates an integrity hold that only an approved request can resolve; commission per shop equals `roundHalfUpKsh(subtotal × 8%)` for every shop in property tests; every journal entry balances (property test over random flows); Daraja sandbox end-to-end run documented.
 
 ### Slice E — Rider assignment, collection, GPS, delivery code
 R03–R16, R21–R22, S11–S14, C23–C27, A03 (live map), A07. Job creation on payment, route ordering, offers with 30 s TTL, accept/skip, reassignment, no-rider timeout → cancel + refund, pickup code + bag label + count, sold-out after payment (C25/S11), arrival geofence, delivery code (3 attempts, distance check), failed delivery, escrow release postings.
@@ -125,12 +145,12 @@ C33–C35, C37, S15, A09, A05 (account help, restrictions), A08 (refund approval
 **Acceptance:** refund above the agent's limit requires Finance approval; shop-liable refund reduces next payout via ledger, never by editing past entries; every case has ref, owner, status, evidence, outcome.
 
 ### Slice G — Settlements + payout safety
-S16–S19, S23–S24, R17–R18, A08 (settlements, eligibility, holds), A06 (payout change approval). Daily batches, eligibility checks, minimum payout, B2C result/timeout handling, retries, payout-number change → owner OTP + pause + staff confirmation, "I didn't make this change".
-**Acceptance:** payee with open dispute/risk review/unverified destination is skipped with reason; amount paid always equals ledger payable; B2C result replay is idempotent; a destination change 19 min before payout pauses that payout (PRD §5 ex. 3).
+S16–S19, S23–S24, R17–R18, A08 (settlements, eligibility), A06 (payout change), **A20** (B2C balance monitoring, low-balance alerts, float top-up with second approver), **A21** (holds and release requests). Daily batches, eligibility checks, minimum payout, B2C result/timeout handling, retries, payout-number change → owner OTP + pause + staff confirmation, "I didn't make this change".
+**Acceptance:** payee with open dispute/risk review/unverified destination is skipped with reason; amount paid always equals ledger payable; B2C result replay is idempotent; a destination change 19 min before payout pauses that payout (PRD §5 ex. 3); **no code path releases a hold without an approved request (test asserts no scheduled job touches `fund_holds.status`)**; a settlement batch is held when the Daraja balance differs from the ledger.
 
 ### Slice H — Fraud rules, alerts, cases
-A10–A12, C37, A05/A06/A07 risk badges. Rules engine (versioned rules with thresholds in config), signals R-01…R-12 listed in `03-api-contract.md` §3.9, alert levels + score + reasons, triage, cases with evidence/timeline/notes/assignment/escalation, decision with 2nd approver for suspend/ban, user explanation, appeal, staff-action monitoring.
-**Acceptance:** each signal has a unit test with a fixture that fires and one that doesn't; no code path restricts an account or holds money without either a human decision or the explicitly approved automatic temporary hold policy (decision B-12); every decision visible in audit log.
+A10–A12, **A17** (cases list), C37, A05/A06/A07 risk badges. Rules engine (versioned rules with thresholds in config), signals R-01…R-12 (`07-fraud-risk-workflows.md` §7.2), alert levels + score + reasons, triage, cases with evidence/timeline/notes/assignment/escalation, decision with 2nd approver for suspend/ban, user explanation, appeal, staff-action monitoring.
+**Acceptance:** each signal has a unit test with a fixture that fires and one that doesn't; no code path restricts an account or holds money without a human decision, except the three automatic hold triggers of D-4; a High alert never creates a hold (test); every decision visible in audit log.
 
 ### Slice I — Reports & pilot scorecard
 A02, A14, S16, R17 aggregates. Materialised views refreshed by worker; scheduled reports (email/PDF/CSV); PRD §9 scorecard.

@@ -1,6 +1,6 @@
-# 4 · Screen → data → endpoint map (all 104)
+# 5 · Screen → data → endpoint map (all 110)
 
-Numbering follows `design/screens/F-*.dc.html`. "RT" = Supabase Realtime topic; "SIO" = Socket.IO; "Local" = on-device only. Slice letters refer to `01-implementation-plan.md` §1.6.
+Numbering follows `design/screens/F-*.dc.html`. "RT" = Supabase Realtime topic; "SIO" = Socket.IO; "Local" = on-device only. Slice letters refer to `08-implementation-plan.md` §8.6. Screen IDs follow `01-screen-register.md`.
 
 ## Customer app — Mtaani (C01–C41)
 
@@ -106,7 +106,7 @@ Numbering follows `design/screens/F-*.dc.html`. "RT" = Supabase Realtime topic; 
 | R21 | No jobs nearby | quiet zone, busier zone suggestion | `GET …/dashboard` (demand hint) | E |
 | R22 | Location is off | permission steps | Local permission check; blocks `PUT …/presence` | E |
 
-## Admin web — Mtaani Ops (A01–A15)
+## Admin web — Mtaani Ops (A01–A21)
 
 | ID | Page | Data | Endpoints & realtime | Slice |
 |---|---|---|---|---|
@@ -125,3 +125,9 @@ Numbering follows `design/screens/F-*.dc.html`. "RT" = Supabase Realtime topic; 
 | A13 | Neighbourhoods & categories | zone map editor, zone rules/fees, categories, common items, publish | `/v1/admin/neighbourhoods`, `…/categories`, `…/common-items`, `/v1/admin/config/*` | C |
 | A14 | Analytics & reports | business health KPIs, weekly charts, scheduled reports | `GET /v1/admin/reports/:name`, schedules, exports | I |
 | A15 | Staff, roles & settings | permission matrix, audit excerpt, platform settings, staff list | `GET /v1/admin/roles`, `GET /v1/admin/audit`, `/v1/admin/config/*`, `/v1/admin/staff/*` | A/I |
+| A16 | Approvals inbox | tabs (waiting for me / pending / escalated / approved / rejected / mine), request detail, checks, decision note | `GET /v1/admin/approvals?view=`, `GET …/:ref`, `POST …/approve|reject|escalate`; RT `staff:alerts` | A (framework), then every slice |
+| A17 | Investigation cases | case list with level, subjects, rule, investigator, money held, status, due; appeals | `GET /v1/admin/risk/cases?view=`; links to A11 | H |
+| A18 | Audit log | filters (date, administrator, action/group, account, transaction), entries, detail with before/after and chain check, export | `GET /v1/admin/audit`, `GET …/:id`, `POST /v1/admin/audit/exports` | A |
+| A19 | Rider verification | rider queue, documents with per-document status/expiry/reason, automated checks, decision | `GET /v1/admin/verifications?type=rider`, doc URLs, `POST …/documents/:docId/decision`, `POST …/decision` | B |
+| A20 | B2C float & reconciliation | Daraja vs ledger balance, need for tonight, alert level, top-up workflow, reconciliation by stream | `GET /v1/admin/float`, `POST …/balance-check`, `POST …/topups`, `POST …/topups/:ref/executed`, `/v1/admin/reconciliation/*` | D/G |
+| A21 | Funds on hold | hold register, KPIs, detail with all D-5 fields and timeline, release/outcome requests | `GET /v1/admin/holds`, `GET …/:ref`, `POST /v1/admin/holds`, `POST …/:ref/release-request`, `POST …/:ref/outcome-request` | D/G/H |
