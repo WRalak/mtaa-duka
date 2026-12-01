@@ -1,6 +1,6 @@
 # 3 · Database requirements
 
-**Built in Phase 0** (`supabase/migrations/20261201000100_foundation.sql`, tested in `packages/db`): profiles, user_roles, staff_members, consents, config_values (immutable once published), approval_requests (maker ≠ checker CHECK, escalation), audit_log (append-only, hash-chained, A18 filter indexes), idempotency_keys; RLS on every table. Pilot config seeded by `20261201000200_pilot_config_seed.sql`. Everything else below is built in its slice.
+**Built in Phase 0** (`supabase/migrations/20261201000100_foundation.sql`, tested in `apps/api/test/database.test.ts`): profiles, user_roles, staff_members, consents, config_values (immutable once published), approval_requests (maker ≠ checker CHECK, escalation), audit_log (append-only, hash-chained, A18 filter indexes), idempotency_keys; RLS on every table. Pilot config seeded by `20261201000200_pilot_config_seed.sql`. Everything else below is built in its slice.
 
 Updated 2026-12-01 for the approved decisions (`00-decision-register.md`): flat 8% commission with half-up rounding per shop (D-2, D-3), restricted automatic holds and no automatic release (D-4, D-5), maker-checker (D-6), B2C float monitoring and reconciliation (D-10). Section numbers below keep the original 2.x numbering.
 
@@ -140,7 +140,7 @@ erDiagram
 | `exp_fraud_losses` | expense | platform | Confirmed losses (written off by approved entry) |
 | `treasury_transfer` | equity/clearing | platform | Float moves between collection and disbursement |
 
-**Posting rules** (only these can post; each is a pure function in `packages/domain/ledger`):
+**Posting rules** (only these can post; each is a pure function in `apps/api/src/modules/ledger`):
 
 | Rule | Debit | Credit | Example (MT-48213, KSh) |
 |---|---|---|---|
@@ -183,7 +183,7 @@ The **order money record** (A08) is a query over `journal_lines` joined to `orde
 | `refund_lines` | `refund_id`, `allocation_line_id`, `qty`, `amount_minor` | ≤ supplied |
 | `payout_destinations` | `payee_type`, `payee_id`, `kind` (`mpesa_phone/till/paybill`), `value_enc`, `value_masked`, `status` (`pending_owner_otp/pending_staff_check/verified/rejected`), `verified_by`, `verified_at`, `replaced_at` | one `verified` active per payee |
 | `fund_holds` | `ref` H-, `amount_minor`, `subject_type` (`payout/refund/unmatched_receipt/settlement_batch`), `subject_id`, `account_type`, `account_id`, `transaction_ref`, `trigger` (`payment_integrity_failure/account_compromise/payout_destination_compromise/coordinated_fraud/legal_instruction/manual`, D-16), `reason`, `risk_alert_id`, `case_id`, `initiated_by_policy`, `initiated_by_user`, `placement_approval_id`, `status` (`held/release_requested/released/kept/converted_to_refund/converted_to_loss`), `outcome`, `placed_at`, `resolved_at`, `resolution_approval_id` | CHECK `trigger='manual'` ⇒ `initiated_by_user` and `placement_approval_id` NOT NULL; CHECK automatic triggers ⇒ `risk_rule_ref`, `initiated_by_policy` and ≥ 1 verified row in `fund_hold_evidence` (checked by trigger) and (`transaction_ref` NOT NULL or `account_wide_justification` NOT NULL); CHECK `status` in (released, converted_*) ⇒ `resolution_approval_id` NOT NULL. **No job or trigger ever releases a hold** (D-5). |
-| `fund_hold_evidence` | `hold_id`, `kind` (provider_record_conflict, duplicate_processing, unauthorised_access, account_takeover, impersonation, payout_destination_changed, shared_identity, linked_transactions, legal_instruction_document), `verified`, `verified_by`, `ref`, `at` | append-only; mirrors `packages/domain/holds.ts` |
+| `fund_hold_evidence` | `hold_id`, `kind` (provider_record_conflict, duplicate_processing, unauthorised_access, account_takeover, impersonation, payout_destination_changed, shared_identity, linked_transactions, legal_instruction_document), `verified`, `verified_by`, `ref`, `at` | append-only; mirrors `apps/api/src/modules/risk/auto-hold.policy.ts` |
 | `fund_hold_events` | `hold_id`, `event`, `actor_id`/`policy`, `note`, `at` | append-only timeline (A21) |
 | `float_transfers` | `ref` FLT-, `amount_minor`, `source_account` (bank settlement), `destination_account` (B2C float), `evidence_paths`, `reason`, `requested_by`, `approval_id`, `executed_by`, `safaricom_reference`, `status` (`requested/approved/executed/confirmed/rejected`), `balance_before_minor`, `balance_after_minor`, `journal_entry_id` | executed only after approval; confirmed only after a balance snapshot shows the increase |
 | `b2c_balance_snapshots` | `taken_at`, `source` (`daraja_account_balance`), `balance_minor`, `ledger_balance_minor`, `difference_minor` | difference ≠ 0 raises an integrity alert and pauses the next batch for Finance review; it becomes a hold only on verified provider-record conflict (D-16 condition 1) |

@@ -40,7 +40,7 @@ Resolution (refund, or apply to the order once the difference is paid — B-9) i
 - **Base:** each shop sub-order's **eligible goods subtotal** = Σ approved price × supplied quantity for lines the customer accepted and the shop supplied, minus refunded lines. Substitutes count at their approved price.
 - **Excluded:** delivery fee, distance charge, service fee.
 - **Rate:** `commission.rate_bp = 800` (8%), global, pilot. Changing it is a maker-checker config change; the rate in force is snapshotted on each allocation.
-- **Calculation:** per allocation, `commission = roundHalfUpKsh(subtotal × rate)` — never summed from per-line roundings. Implemented and tested in `packages/domain/money.ts`.
+- **Calculation:** per allocation, `commission = roundHalfUpKsh(subtotal × rate)` — never summed from per-line roundings. Implemented and tested in `apps/api/src/modules/ledger/commission.ts + packages/utils/src/money.ts`.
 - **Traceability:** each allocation stores subtotal, rate, commission and config version; every recalculation is recorded in `allocation_commission_history`.
 
 **Worked example — MT-48213 (matches A08):**
@@ -85,7 +85,7 @@ New number → code to the owner's registered phone → the change goes to **ver
 | Control | Detail |
 |---|---|
 | Inputs | Daraja Account Balance (B2C float); 7-day payout forecast from approved payables and recent volumes; approved payouts due in the next 48 h |
-| Levels | **Warning** below 30% of the 7-day forecast · **Critical** below 15%, or unable to cover the next 48 h of approved payouts. Config `float.thresholds`; implemented in `packages/domain/float.ts` |
+| Levels | **Warning** below 30% of the 7-day forecast · **Critical** below 15%, or unable to cover the next 48 h of approved payouts. Config `float.thresholds`; implemented in `apps/api/src/modules/settlements/float.service.ts` |
 | Monitoring | Balance snapshot on a schedule and before every batch; compared with the ledger `b2c_float` balance; any difference raises an integrity alert and pauses the batch for Finance |
 | Top-up request | Finance operator records amount, **source** (Mtaani bank settlement account), **destination** (B2C float), reason, **supporting evidence** (forecast, bank balance, A20 snapshot) |
 | Approval | A **separate** authorised finance approver approves in A16; the requester can never approve |

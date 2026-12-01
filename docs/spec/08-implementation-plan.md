@@ -20,8 +20,8 @@ Status: **Phase 0 built (2026-12-01).** Feature slices start one at a time, each
 | Monorepo, tooling, CI | root, `.github/workflows/ci.yml` | lint + typecheck + tests green locally |
 | Design tokens + central font config | `packages/tokens` | 39 tests incl. every colour/radius vs `mtaani.css` |
 | Shared schemas | `packages/schemas` | 11 tests (Kenyan phone normalisation, states) |
-| Business rules | `packages/domain` | 29 tests incl. property tests (commission), all state-machine pairs, maker-checker, D-16 evidence rules, D-18 thresholds, D-17 flag |
-| Database foundations | `supabase/migrations`, `packages/db` | 15 tests against Postgres 16 (append-only + tamper detection, DB-level maker-checker, config immutability, idempotency, RLS per role, RLS on every table) |
+| Business rules | `apps/api/src/modules/*` (was `packages/domain`) | 29 tests incl. property tests (commission), all state-machine pairs, maker-checker, D-16 evidence rules, D-18 thresholds, D-17 flag |
+| Database foundations | `supabase/migrations`, `apps/api/src/lib` + module repositories (was `packages/db`) | 15 tests against Postgres 16 (append-only + tamper detection, DB-level maker-checker, config immutability, idempotency, RLS per role, RLS on every table) |
 | API foundations | `apps/api` | 16 Supertest tests (auth, MFA, RBAC, approvals over HTTP, idempotent replay, audit visibility, payments mode, log masking); production bundle smoke-tested |
 | Worker | `apps/worker` | 3 tests incl. BullMQ against Redis and a guard that no job moves money |
 | Admin shell | `apps/admin` | `next build` (29 routes); screenshot checked against A16 sidebar |
@@ -34,7 +34,7 @@ Status: **Phase 0 built (2026-12-01).** Feature slices start one at a time, each
 **Not in Phase 0 (moved to Slice A):** Supabase Auth hooks (custom claims, Africa's Talking SMS), staff sign-in/TOTP UI, profile endpoints beyond `/v1/me`. **Deviation noted:** `packages/types` was folded into `packages/schemas` (types are inferred from the Zod schemas, avoiding two sources). NativeWind is now used (N-13 closed).
 
 ## 8.0.1 Changes from the first plan
-- Flat 8% commission with per-shop half-up rounding (D-2, D-3) in `packages/domain/money` and the escrow-release posting rule.
+- Flat 8% commission with per-shop half-up rounding (D-2, D-3) in `packages/utils/src/money.ts` and the escrow-release posting rule.
 - Holds: generic `fund_holds`; automatic holds only on verified evidence of the five D-16 conditions, never on a score; no automatic release (D-5, D-16); approvals framework with escalation (D-6) moves into Phase 0 because every slice uses it.
 - New admin screens built in the slices that own their workflows: A16 (Phase 0/A), A18 (A), A19 (B), A20 (D/G), A21 (D/G/H), A17 (H).
 - Providers fixed: Africa's Talking (SMS), Daraja Paybill + B2C, Google Maps behind a `MapsProvider` port (D-9–D-11).
@@ -104,7 +104,7 @@ Three independent Expo apps, each with its own `app.config.ts`, icon/splash (cus
 
 | # | Rule | DB constraint / trigger | API service | Worker | RLS |
 |---|---|---|---|---|---|
-| 1 | Free-text list → lines; categories per neighbourhood | `neighbourhood_categories.enabled` | `ListParser` (packages/domain, also runs offline on device), `OrderService.create` validates categories enabled | — | categories/common items readable by anyone |
+| 1 | Free-text list → lines; categories per neighbourhood | `neighbourhood_categories.enabled` | `ListParser` (`apps/api/src/modules/requests`, shared with the app via `packages/utils` so it also runs offline), `OrderService.create` validates categories enabled | — | categories/common items readable by anyone |
 | 2 | Coverage / waitlist | PostGIS `ST_Covers(boundary, point)` in `coverage_check()` SQL fn | `CoverageService` | notify waitlist when zone goes live | — |
 | 3 | Matching: category, open, online, radius | — | `MatchingService` (PostGIS `ST_DWithin`, opening hours in Africa/Nairobi, `shop_presence`) | `requests.fanout` job | — |
 | 4 | First shop to claim wins; expiry → re-offer | **partial unique index** `item_claims(order_item_id) WHERE status IN ('held','quoted','pending_customer','accepted')` + `SELECT … FOR UPDATE` on `order_items` | `ClaimService.claim` (one tx, per-item result) | `claims.expire` delayed job (jobId = claim id) + `claims.sweep` cron backstop every 30 s | shops cannot read other shops' claims |
@@ -181,7 +181,7 @@ Notifications (FCM + SMS fallback + in-app inbox: C36, S22) from Slice C onward 
 OWASP API Top 10 (BOLA on every `:id` route — ownership checked in service *and* RLS; broken auth; property-level authz via response Zod schemas per role; resource consumption limits; function-level authz via RBAC middleware; sensitive business flows rate-limited (OTP, STK, claims, code entry); SSRF none expected; misconfiguration; inventory = openapi.yaml; unsafe consumption of Daraja). Daraja callbacks: secret path token per environment, Safaricom IP allowlist, schema validation, never trust callback alone for amount (match against our intent), respond 200 quickly and process via queue. Secrets in the host's secret manager, never in the repo; Daraja security credential generated per environment. Storage: private buckets, signed URLs ≤ 5 min, MIME/size limits, EXIF stripping on delivery/refund photos.
 
 ## 1.8 Testing strategy
-Unit (Vitest) for packages/domain; integration (Vitest + Supertest + Supabase local Postgres) for every endpoint; pgTAP for RLS and constraints; required suites: **claim race**, **state machine (all legal/illegal pairs)**, **ledger balancing (property-based)**, **Daraja callback idempotency & mismatch**, **payout eligibility**, **RLS policies per role**. Playwright for admin critical paths (login+TOTP, verification decision, refund approval, case decision with 2nd approver). Maestro for mobile critical paths (customer order→pay in sandbox, shop claim→quote, rider accept→deliver).
+Unit (Vitest) for `packages/utils` and each API module's `__tests__`; integration (Vitest + Supertest + Supabase local Postgres) for every endpoint; pgTAP for RLS and constraints; required suites: **claim race**, **state machine (all legal/illegal pairs)**, **ledger balancing (property-based)**, **Daraja callback idempotency & mismatch**, **payout eligibility**, **RLS policies per role**. Playwright for admin critical paths (login+TOTP, verification decision, refund approval, case decision with 2nd approver). Maestro for mobile critical paths (customer order→pay in sandbox, shop claim→quote, rider accept→deliver).
 
 ## 1.9 Documentation deliverables
 `docs/setup.md` (pnpm, Supabase CLI local, Redis, env vars), `docs/env.md` (every variable, which app, secret or not), `docs/daraja-sandbox.md`, `docs/eas.md` (three apps × three profiles), `docs/deploy.md`, `docs/metrics.md`, `docs/runbooks/` (failed payouts, callback outage, stuck orders).
