@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const config: NextConfig = {
-  transpilePackages: ['@mtaani/ui-web', '@mtaani/tokens', '@mtaani/domain', '@mtaani/schemas'],
+  transpilePackages: ['@mtaani/tokens', '@mtaani/types', '@mtaani/utils'],
   poweredByHeader: false,
   async headers() {
     return [

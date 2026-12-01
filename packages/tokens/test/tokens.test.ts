@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { colors, cssVariables, fontStatus, nativeFontFamily, radii, riderVariant, risk } from '../src';
+import { colors, fontStatus, nativeFontFamily, radii, riderVariant, risk, tailwindPreset } from '../src';
 
 const css = readFileSync(join(import.meta.dirname, '../../../design/mtaani.css'), 'utf8');
 const root = css.match(/:root\{([^}]*)\}/)?.[1] ?? '';
@@ -71,14 +71,13 @@ describe('helpers', () => {
     expect(riderVariant('body')).toBe('subhead');
     expect(riderVariant('display')).toBe('display');
   });
-  it('css variables include risk colours', () => {
-    expect(cssVariables()['--color-risk-critical-bg']).toBe('#B42318');
-  });
-});
-
-describe('generated Tailwind theme', () => {
-  it('src/tokens.css is in sync with the tokens (run tokens:css if this fails)', async () => {
-    const { themeCss } = await import('../scripts/write-css');
-    expect(readFileSync(join(import.meta.dirname, '../src/tokens.css'), 'utf8')).toBe(themeCss());
+  it('Tailwind preset exposes token colours, radii and type scale', () => {
+    const ext = tailwindPreset.theme.extend;
+    expect(ext.colors['green-700']).toBe('#0A6B4B');
+    expect(ext.colors['ink-3']).toBe('#5B6A63');
+    expect(ext.colors['risk-critical-bg']).toBe('#B42318');
+    expect(ext.borderRadius.lg).toBe('16px');
+    expect(ext.fontSize.body).toEqual(['15px', { lineHeight: '22px', fontWeight: '400' }]);
+    expect(ext.fontFamily.sans[0]).toBe('Satoshi');
   });
 });

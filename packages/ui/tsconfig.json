@@ -1,1 +1,1 @@
-{ "extends": "@mtaani/config/tsconfig.base.json", "compilerOptions": { "jsx": "react-jsx", "lib": ["ES2023"], "types": [] }, "include": ["src"] }
+{ "extends": "@mtaani/config/tsconfig.base.json", "compilerOptions": { "jsx": "react-jsx", "lib": ["ES2023"], "types": [] }, "include": ["src", "nativewind-env.d.ts"] }

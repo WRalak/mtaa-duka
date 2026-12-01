@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { Writable } from 'node:stream';
-import { createPool, type Db } from '@mtaani/db';
-import { createAuthUser, resetTestDatabase, testDatabaseUrl } from '@mtaani/db/testing';
+import { createAuthUser, resetTestDatabase, testDatabaseUrl } from '@mtaani/supabase/testing';
 import { SignJWT } from 'jose';
 import { createApp } from '../src/app';
-import { loadEnv } from '../src/env';
+import { loadEnv } from '../src/config/env';
+import { createPool, type Db } from '../src/lib/db';
 import { createLogger } from '../src/lib/logger';
 
 export const SECRET = 'test-secret-test-secret-test-secret-123';

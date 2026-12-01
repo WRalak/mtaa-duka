@@ -1,4 +1,4 @@
-import type { AppRole, StaffRole } from '@mtaani/schemas';
+import type { AppRole, StaffRole } from '@mtaani/types';
 
 export interface AuthContext {
   userId: string;

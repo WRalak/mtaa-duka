@@ -1,18 +1,7 @@
+import { normaliseKenyanPhone } from '@mtaani/utils';
 import { z } from 'zod';
 
-/**
- * Kenyan mobile number. Accepts 07…, 01…, 7…, 1…, +2547…, 2547… with spaces/dashes (C03) and
- * normalises to E.164 (+2547XXXXXXXX / +2541XXXXXXXX).
- */
-export function normaliseKenyanPhone(input: string): string | null {
-  const digits = input.replace(/[\s-]/g, '').replace(/^\+/, '');
-  let local: string;
-  if (/^254[17]\d{8}$/.test(digits)) local = digits.slice(3);
-  else if (/^0[17]\d{8}$/.test(digits)) local = digits.slice(1);
-  else if (/^[17]\d{8}$/.test(digits)) local = digits;
-  else return null;
-  return `+254${local}`;
-}
+export { normaliseKenyanPhone };
 
 export const KenyanPhone = z.string().transform((v, ctx) => {
   const n = normaliseKenyanPhone(v);

@@ -1,0 +1,11 @@
+{
+  "name": "@mtaani/types",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json" },
+  "devDependencies": { "@mtaani/config": "workspace:*", "typescript": "5.9.3" }
+}

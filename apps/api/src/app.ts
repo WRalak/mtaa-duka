@@ -1,19 +1,14 @@
 import './lib/context';
-import type { Db } from '@mtaani/db';
 import express from 'express';
 import helmet from 'helmet';
 import type { Redis } from 'ioredis';
-import type { Env } from './env';
+import type { Env } from './config/env';
+import type { Db } from './lib/db';
 import type { Logger } from './lib/logger';
-import { authenticate, requireStaff } from './middleware/auth';
-import { errorHandler, notFound } from './middleware/errorHandler';
-import { rateLimit } from './middleware/rateLimit';
-import { requestContext } from './middleware/requestId';
-import { approvalsRouter } from './routes/admin/approvals';
-import { auditRouter } from './routes/admin/audit';
-import { paymentsAdminRouter } from './routes/admin/payments';
-import { healthRouter } from './routes/health';
-import { meRouter } from './routes/me';
+import { errorHandler, notFound } from './middleware/error-handler';
+import { requestContext } from './middleware/request-id';
+import { healthRoutes } from './modules/health/health.routes';
+import { v1Routes } from './routes';
 
 export interface AppDeps {
   env: Env;
@@ -22,6 +17,7 @@ export interface AppDeps {
   redis?: Redis;
 }
 
+/** Middleware order: security headers → request id + logging → JSON → health → /v1 (rate limit, auth, audit, modules) → 404 → errors. */
 export function createApp({ env, db, logger, redis }: AppDeps) {
   const app = express();
   app.disable('x-powered-by');
@@ -29,23 +25,8 @@ export function createApp({ env, db, logger, redis }: AppDeps) {
   app.use(helmet());
   app.use(requestContext(logger));
   app.use(express.json({ limit: '100kb' }));
-
-  app.use('/health', healthRouter(db, redis));
-
-  const v1 = express.Router();
-  v1.use(rateLimit({ name: 'v1-ip', points: 300, durationSec: 60, redis }));
-  v1.use(authenticate(env));
-  v1.use(rateLimit({ name: 'v1-user', points: 120, durationSec: 60, redis, key: 'user' }));
-  v1.use('/me', meRouter(db));
-
-  const admin = express.Router();
-  admin.use(requireStaff());
-  admin.use('/approvals', approvalsRouter(db));
-  admin.use('/audit', auditRouter(db));
-  admin.use('/payments', paymentsAdminRouter(db));
-  v1.use('/admin', admin);
-
-  app.use('/v1', v1);
+  app.use('/health', healthRoutes(db, redis));
+  app.use('/v1', v1Routes({ env, db, redis }));
   app.use(notFound);
   app.use(errorHandler(logger));
   return app;

@@ -9,7 +9,7 @@ export interface ClientOptions {
   getAccessToken: () => Promise<string | null>;
 }
 
-/** Typed client generated from openapi/openapi.json. Regenerate with `pnpm openapi`. */
+/** Typed client generated from apps/api/openapi/openapi.json. Regenerate with `pnpm openapi`. */
 export function createMtaaniClient({ baseUrl, getAccessToken }: ClientOptions) {
   const client = createClient<paths>({ baseUrl });
   const auth: Middleware = {

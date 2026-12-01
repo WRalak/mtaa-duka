@@ -1,4 +1,4 @@
-import type { ErrorCode } from '@mtaani/schemas';
+import type { ErrorCode } from '@mtaani/types';
 
 const statusByCode: Record<ErrorCode, number> = {
   VALIDATION_FAILED: 400,

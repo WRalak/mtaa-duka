@@ -1,1 +1,1 @@
-{ "extends": "@mtaani/config/tsconfig.node.json", "include": ["src", "test", "scripts"] }
+{ "extends": "@mtaani/config/tsconfig.node.json", "include": ["src", "test"] }

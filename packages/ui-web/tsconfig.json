@@ -1,1 +1,0 @@
-{ "extends": "@mtaani/config/tsconfig.react.json", "include": ["src"] }

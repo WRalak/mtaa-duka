@@ -2,14 +2,16 @@
   "name": "mtaani",
   "private": true,
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "lint": "eslint .",
     "test": "turbo run test --concurrency=1",
-    "db:test:start": "bash scripts/test-db.sh start",
-    "db:test:stop": "bash scripts/test-db.sh stop",
+    "db:test:start": "bash infra/scripts/test-db.sh start",
+    "db:test:stop": "bash infra/scripts/test-db.sh stop",
     "openapi": "pnpm --filter @mtaani/api openapi && pnpm --filter @mtaani/api-client generate",
     "format": "prettier --write ."
   },
@@ -21,6 +23,7 @@
     "turbo": "^2.11.13",
     "typescript": "5.9.3",
     "typescript-eslint": "^8.74.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "@mtaani/config": "workspace:*"
   }
 }

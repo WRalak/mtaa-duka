@@ -1,5 +1,5 @@
 'use client';
-import { Sidebar } from '@mtaani/ui-web';
+import { Sidebar } from './Sidebar';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 

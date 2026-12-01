@@ -1,23 +1,27 @@
-import { Badge, Button, Card, Chip, MoneyText, Screen, Skeleton, Text } from '@mtaani/ui';
-import { ScrollView } from 'react-native';
+import { Badge, Button, Card, Chip, MoneyText, Otp, PhoneInput, RiskBadge, Skeleton, Text, Toast } from '@mtaani/ui';
+import { ScrollView, View } from 'react-native';
 
 /** Component gallery for design review (development builds). Values are illustrative. */
 export default function DevGallery() {
   return (
-    <ScrollView>
-      <Screen>
-        <Text variant="title">Components</Text>
-        <Button label="Primary action" />
-        <Button label="Secondary" kind="secondary" />
-        <Button label="Send code" busy busyLabel="Waiting for shops…" />
-        <Card>
-          <Text variant="subhead">Card</Text>
-          <MoneyText ksh={3150} />
-          <Badge label="Paid" tone="ok" />
-        </Card>
-        <Chip label="Mboga" selected />
-        <Skeleton height={20} />
-      </Screen>
+    <ScrollView contentContainerClassName="gap-4 bg-bg p-5">
+      <Text variant="title">Components</Text>
+      <Button label="Primary action" />
+      <Button label="Secondary" kind="secondary" />
+      <Button label="Accept job" kind="amber" />
+      <Button label="Ghost" kind="ghost" />
+      <Button label="Send code" busy busyLabel="Waiting for shops…" />
+      <Button label="Small" size="small" />
+      <PhoneInput onChangeE164={() => undefined} />
+      <Otp onComplete={() => undefined} />
+      <Toast tone="err" title="Wrong code." body="2 tries left. Check the latest SMS from MTAANI." />
+      <Card>
+        <Text variant="subhead">Card</Text>
+        <MoneyText ksh={3150} />
+        <View className="flex-row gap-2"><Badge label="Paid" tone="ok" /><RiskBadge level="high" score={81} /></View>
+      </Card>
+      <View className="flex-row gap-2"><Chip label="Mboga" selected /><Chip label="Nyama" /></View>
+      <Skeleton height={20} />
     </ScrollView>
   );
 }

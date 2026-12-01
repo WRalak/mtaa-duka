@@ -8,21 +8,25 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@mtaani/domain": "workspace:*",
     "@mtaani/schemas": "workspace:*",
-    "@mtaani/tokens": "workspace:*"
+    "@mtaani/tokens": "workspace:*",
+    "@mtaani/types": "workspace:*",
+    "@mtaani/utils": "workspace:*"
   },
   "peerDependencies": {
     "react": "*",
     "react-native": "*",
-    "react-native-svg": "*"
+    "react-native-svg": "*",
+    "nativewind": "*"
   },
   "devDependencies": {
     "@mtaani/config": "workspace:*",
     "@types/react": "^19.0.0",
-    "typescript": "5.9.3",
+    "nativewind": "4.2.7",
     "react": "19.3.0",
     "react-native": "0.88.1",
-    "react-native-svg": "15.16.0"
+    "react-native-svg": "15.16.0",
+    "tailwindcss": "^3.4.19",
+    "typescript": "5.9.3"
   }
 }

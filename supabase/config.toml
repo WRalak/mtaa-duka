@@ -15,3 +15,7 @@ enable_confirmations = true
 [auth.mfa.totp]
 enroll_enabled = true
 verify_enabled = true
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed/seed.sql"]

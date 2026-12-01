@@ -1,7 +1,11 @@
-@import 'tailwindcss';
-@import '@mtaani/tokens/css';
-@source '../../../packages/ui-web/src';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-/* Satoshi (D-12): @font-face rules are added here once the owner supplies the files.
+/* Satoshi (D-21): @font-face rules are added here once the owner supplies the files.
    Until then the stack falls back to the system font for development only. */
-html, body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+html,
+body {
+  margin: 0;
+  @apply bg-bg font-sans text-ink antialiased;
+}

@@ -1,9 +1,9 @@
-import { createPool } from '@mtaani/db';
 import { Queue, Worker } from 'bullmq';
 import { Redis } from 'ioredis';
 import pino from 'pino';
 import { z } from 'zod';
-import { runEscalateApprovals } from './jobs/escalateApprovals';
+import { runApprovalEscalation } from './jobs/approval-escalation';
+import { createPool } from './lib/db';
 import { JOBS, QUEUES } from './queues';
 
 const env = z
@@ -22,13 +22,13 @@ const approvals = new Queue(QUEUES.approvals, { connection });
 await approvals.upsertJobScheduler(
   'escalate-every-minute',
   { every: 60_000 },
-  { name: JOBS.escalateOverdue },
+  { name: JOBS.approvalEscalation },
 );
 
 const worker = new Worker(
   QUEUES.approvals,
   async (job) => {
-    if (job.name === JOBS.escalateOverdue) return runEscalateApprovals(db);
+    if (job.name === JOBS.approvalEscalation) return runApprovalEscalation(db);
     throw new Error(`unknown job ${job.name}`);
   },
   { connection, concurrency: 1 },

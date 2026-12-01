@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import { beginIdempotent, completeIdempotent, releaseIdempotent, type Db } from '@mtaani/db';
+import type { Db } from '../lib/db';
+import { beginIdempotent, completeIdempotent, releaseIdempotent } from '../lib/idempotency-store';
 import type { RequestHandler } from 'express';
 import { AppError } from '../lib/errors';
 

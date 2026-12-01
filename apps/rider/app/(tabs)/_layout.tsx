@@ -1,5 +1,5 @@
-import { Icon } from '@mtaani/ui';
 import { colors, sizes } from '@mtaani/tokens';
+import { Icon } from '@mtaani/ui';
 import { Tabs } from 'expo-router';
 
 /** Bottom tabs from the navigation board (N1) and component library: 66 px bar, active Soko Green. */
@@ -14,21 +14,9 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
       }}
     >
-      <Tabs.Screen
-        name="index"
-        options={{ title: 'Jobs', tabBarIcon: ({ color }) => <Icon name="bike" color={String(color)} /> }}
-      />
-      <Tabs.Screen
-        name="earnings"
-        options={{
-          title: 'Earnings',
-          tabBarIcon: ({ color }) => <Icon name="wallet" color={String(color)} />,
-        }}
-      />
-      <Tabs.Screen
-        name="me"
-        options={{ title: 'Me', tabBarIcon: ({ color }) => <Icon name="person" color={String(color)} /> }}
-      />
+      <Tabs.Screen name="index" options={{ title: 'Jobs', tabBarIcon: ({ color }) => <Icon name="bike" color={String(color)} /> }} />
+      <Tabs.Screen name="earnings" options={{ title: 'Earnings', tabBarIcon: ({ color }) => <Icon name="wallet" color={String(color)} /> }} />
+      <Tabs.Screen name="me" options={{ title: 'Me', tabBarIcon: ({ color }) => <Icon name="person" color={String(color)} /> }} />
     </Tabs>
   );
 }

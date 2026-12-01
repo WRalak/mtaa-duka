@@ -1,14 +1,14 @@
 /**
- * Queue catalogue. Phase 0 registers only `approvals`. Later slices add their queues here
- * (claims, payments, settlements, risk, notifications, reconciliation).
+ * Queue catalogue. Phase 0 runs approval escalation only. Later slices add, in jobs/:
+ * claim-expiry, quote-timeout, payment-timeout, mpesa-reconcile, dispatch-offer-timeout, settlement-run,
+ * payout-retry, risk-scan, notify.
  *
- * There is deliberately NO job that releases holds or moves money (decisions D-5, D-16, D-18):
- * those only happen through an approved request in the API.
+ * No job releases holds, moves float or pays out outside an approved, scheduled settlement (D-5, D-16, D-17, D-18).
  */
 export const QUEUES = {
   approvals: 'approvals',
 } as const;
 
 export const JOBS = {
-  escalateOverdue: 'approvals.escalate',
+  approvalEscalation: 'approval-escalation',
 } as const;
