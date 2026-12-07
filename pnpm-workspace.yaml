@@ -1,4 +1,18 @@
+# The five applications sit at the top level; shared packages live under shared/.
 packages:
-  - "apps/*"
-  - "packages/*"
-  - "tools/*"
+  - customer
+  - shop
+  - rider
+  - admin
+  - backend
+  - "shared/*"
+  - scripts/ci
+  - scripts/region-benchmark
+
+# Install scripts allowed to run; everything else is blocked (pnpm 10 default).
+onlyBuiltDependencies:
+  - esbuild
+  - msgpackr-extract
+ignoredBuiltDependencies:
+  - "@parcel/watcher"
+  - "@scarf/scarf"

@@ -1,0 +1,18 @@
+# Maestro device flow: first launch → phone sign-in → signed-in home. Runs on an Android emulator or device with a
+# development or staging build installed (it cannot run in CI containers without an emulator):
+#   maestro test -e APP_ID=ke.mtaani.rider.staging -e TEST_PHONE=712000001 -e TEST_CODE=123456 rider/tests/e2e/sign-in.yaml
+# TEST_PHONE / TEST_CODE must be a Supabase test OTP pair set on the LOCAL or STAGING project only (Auth → Phone →
+# test numbers), never on production. The account is created on first run with fake data.
+appId: ${APP_ID}
+---
+- launchApp: { clearState: true }
+- tapOn: "Start sign-up"
+- assertVisible: "Send code"
+- tapOn: "Phone number"
+- inputText: ${TEST_PHONE}
+- hideKeyboard
+- tapOn: "I agree to.*"
+- tapOn: "Send code"
+- assertVisible: "Enter the code"
+- inputText: ${TEST_CODE}
+- extendedWaitUntil: { visible: "Jobs", timeout: 15000 }

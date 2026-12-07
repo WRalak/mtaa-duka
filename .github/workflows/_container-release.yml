@@ -1,0 +1,189 @@
+# Reusable: check, build, deploy and promote ONE container deployable (backend or admin).
+# Called by deploy-backend.yml and deploy-admin.yml. Never deploys another app. The backend image runs as two
+# Render services (API, and worker via its start command); both get the same image digest in the same run.
+#
+#   target: verify     — pull request: lint, typecheck and test this app and its packages (+ client bundle scan)
+#   target: staging    — main: verify, build image ghcr.io/<owner>/mtaani-<app>:sha-<commit>, deploy to staging, check
+#   target: production — release tag <app>@x.y.z or manual: deploy the SAME image digest that ran on staging, check
+#
+# Repository variables:  RENDER_SERVICE_{API,WORKER,ADMIN}_{STAGING,PRODUCTION} (Render service ids)
+# Environment variables: API_BASE_URL, ADMIN_BASE_URL (per environment: staging / production)
+# Environment secrets:   RENDER_API_KEY (staging and production)
+name: _container-release
+
+on:
+  workflow_call:
+    inputs:
+      app: { type: string, required: true, description: 'backend | admin (also the release tag prefix and image name)' }
+      package: { type: string, required: true }
+      dir: { type: string, required: true }
+      dockerfile: { type: string, required: true }
+      service_var: { type: string, required: true, description: 'RENDER_SERVICE_API → RENDER_SERVICE_API_STAGING / _PRODUCTION' }
+      worker_service_var: { type: string, default: '', description: 'second service running the same image (backend worker)' }
+      health_path: { type: string, default: '' }
+      base_url_var: { type: string, default: '' }
+      scan_dirs: { type: string, default: '', description: 'client bundle dirs to scan after build (admin)' }
+      target: { type: string, required: true }
+      ref: { type: string, default: '' }
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: inputs.target != 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: mtaani_test }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+    env:
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/mtaani_test
+      TEST_REDIS_URL: redis://localhost:6379
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.ref || github.sha }}' }
+      - uses: ./.github/actions/setup
+      - run: pnpm exec eslint ${{ inputs.dir }}
+      - name: Typecheck and test the app and every package it uses
+        run: pnpm exec turbo run typecheck test --filter='${{ inputs.package }}...' --concurrency=1
+      - name: Production build
+        run: pnpm exec turbo run build --filter='${{ inputs.package }}'
+      - name: No server-only configuration in client bundles
+        if: inputs.scan_dirs != ''
+        run: node scripts/ci/src/scan-client-bundles.mjs ${{ inputs.scan_dirs }}
+
+  image:
+    needs: verify
+    if: inputs.target == 'staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: read, packages: write }
+    outputs:
+      image: ${{ steps.ref.outputs.image }}
+      digest: ${{ steps.build.outputs.digest }}
+      version: ${{ steps.ref.outputs.version }}
+      sha: ${{ steps.ref.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.ref || github.sha }}' }
+      - id: ref
+        run: |
+          echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/mtaani-${{ inputs.app }}" >> "$GITHUB_OUTPUT"
+          echo "version=$(node -p "require('./${{ inputs.dir }}/package.json').version")" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: '${{ github.actor }}', password: '${{ secrets.GITHUB_TOKEN }}' }
+      - id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ inputs.dockerfile }}
+          push: true
+          tags: ${{ steps.ref.outputs.image }}:sha-${{ steps.ref.outputs.sha }}
+          build-args: |
+            APP_VERSION=${{ steps.ref.outputs.version }}
+            GIT_SHA=${{ steps.ref.outputs.sha }}
+          cache-from: type=gha,scope=${{ inputs.app }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.app }}
+          provenance: true
+          sbom: true
+
+  staging:
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: staging
+      url: ${{ inputs.base_url_var != '' && vars[inputs.base_url_var] || '' }}
+    concurrency: { group: 'deploy-${{ inputs.app }}-staging', cancel-in-progress: false }
+    env:
+      RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+      SERVICE_ID: ${{ vars[format('{0}_STAGING', inputs.service_var)] }}
+      WORKER_SERVICE_ID: ${{ inputs.worker_service_var != '' && vars[format('{0}_STAGING', inputs.worker_service_var)] || '' }}
+      IMAGE: ${{ needs.image.outputs.image }}@${{ needs.image.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.image.outputs.sha }}' }
+      - uses: ./.github/actions/setup
+      - name: Deploy ${{ inputs.app }} ${{ needs.image.outputs.version }} to staging
+        run: node scripts/ci/src/render-deploy.mjs deploy "$SERVICE_ID" "$IMAGE"
+      - name: Staging serves this commit
+        if: inputs.health_path != ''
+        run: node scripts/ci/src/wait-for-release.mjs "${{ vars[inputs.base_url_var] }}${{ inputs.health_path }}" "${{ needs.image.outputs.sha }}"
+      - name: Deploy the same image to the worker service
+        if: inputs.worker_service_var != ''
+        run: node scripts/ci/src/render-deploy.mjs deploy "$WORKER_SERVICE_ID" "$IMAGE"
+      - name: Admin smoke tests
+        if: inputs.app == 'admin'
+        working-directory: admin
+        env: { ADMIN_BASE_URL: '${{ vars.ADMIN_BASE_URL }}', EXPECT_SHA: '${{ needs.image.outputs.sha }}' }
+        run: pnpm exec playwright install --with-deps chromium && pnpm e2e
+
+  production:
+    if: inputs.target == 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Required reviewers with "prevent self-review" on: whoever starts a release can't approve it (maker-checker, D-6).
+    environment:
+      name: production
+      url: ${{ inputs.base_url_var != '' && vars[inputs.base_url_var] || '' }}
+    concurrency: { group: 'deploy-${{ inputs.app }}-production', cancel-in-progress: false }
+    permissions: { contents: read, packages: read }
+    env:
+      RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+      SERVICE_ID: ${{ vars[format('{0}_PRODUCTION', inputs.service_var)] }}
+      STAGING_SERVICE_ID: ${{ vars[format('{0}_STAGING', inputs.service_var)] }}
+      WORKER_SERVICE_ID: ${{ inputs.worker_service_var != '' && vars[format('{0}_PRODUCTION', inputs.worker_service_var)] || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: ./.github/actions/setup
+      - name: Resolve the release
+        id: rel
+        run: |
+          REF='${{ inputs.ref }}'
+          SHA=$(git rev-parse "${REF}^{commit}")
+          git merge-base --is-ancestor "$SHA" origin/main || { echo "::error::$REF is not on main"; exit 1; }
+          VERSION=$(git show "$SHA:${{ inputs.dir }}/package.json" | node -p "JSON.parse(require('fs').readFileSync(0)).version")
+          if [[ "$REF" == ${{ inputs.app }}@* && "$REF" != "${{ inputs.app }}@$VERSION" ]]; then
+            echo "::error::tag $REF does not match ${{ inputs.dir }}/package.json version $VERSION"; exit 1
+          fi
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/mtaani-${{ inputs.app }}" >> "$GITHUB_OUTPUT"
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: '${{ github.actor }}', password: '${{ secrets.GITHUB_TOKEN }}' }
+      - name: Find the image built and tested for this commit
+        id: img
+        run: |
+          DIGEST=$(docker buildx imagetools inspect "${{ steps.rel.outputs.image }}:sha-${{ steps.rel.outputs.sha }}" --format '{{json .Manifest}}' | node -p "JSON.parse(require('fs').readFileSync(0)).digest")
+          echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
+      - name: Staging before production — this exact image ran on staging
+        run: node scripts/ci/src/render-deploy.mjs was-live "$STAGING_SERVICE_ID" "${{ steps.img.outputs.digest }}"
+      - name: Deploy ${{ inputs.app }} ${{ steps.rel.outputs.version }} to production
+        run: node scripts/ci/src/render-deploy.mjs deploy "$SERVICE_ID" "${{ steps.rel.outputs.image }}@${{ steps.img.outputs.digest }}"
+      - name: Production serves this commit
+        if: inputs.health_path != ''
+        run: node scripts/ci/src/wait-for-release.mjs "${{ vars[inputs.base_url_var] }}${{ inputs.health_path }}" "${{ steps.rel.outputs.sha }}"
+      - name: Deploy the same image to the worker service
+        if: inputs.worker_service_var != ''
+        run: node scripts/ci/src/render-deploy.mjs deploy "$WORKER_SERVICE_ID" "${{ steps.rel.outputs.image }}@${{ steps.img.outputs.digest }}"
+      - name: Admin smoke tests
+        if: inputs.app == 'admin'
+        working-directory: admin
+        env: { ADMIN_BASE_URL: '${{ vars.ADMIN_BASE_URL }}', EXPECT_SHA: '${{ steps.rel.outputs.sha }}' }
+        run: pnpm exec playwright install --with-deps chromium && pnpm e2e
+      - name: Release summary
+        run: |
+          echo "### ${{ inputs.app }} ${{ steps.rel.outputs.version }} → production" >> "$GITHUB_STEP_SUMMARY"
+          echo "Commit \`${{ steps.rel.outputs.sha }}\`, image \`${{ steps.img.outputs.digest }}\`." >> "$GITHUB_STEP_SUMMARY"
+          echo "Rollback: run this workflow with environment=production and ref=<previous ${{ inputs.app }}@ tag>." >> "$GITHUB_STEP_SUMMARY"

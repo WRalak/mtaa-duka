@@ -1,0 +1,66 @@
+# Backend (api.mtaani.co.ke): ONE image, two Render services — the HTTP API (node dist/server.js) and the background
+# worker (node dist/worker.js). Both always run the same release. Admin and the mobile apps have their own workflows.
+# pull request → verify · push to main → staging · tag backend@x.y.z → production (approval) · manual → either, or rollback.
+# Rollback: Actions → deploy-backend → Run workflow → environment=production, ref=<previous backend@ tag>.
+name: deploy-backend
+
+on:
+  push:
+    branches: [main]
+    tags: ['backend@*'] # path filters do not apply to tag pushes
+    paths:
+      - 'backend/**'
+      - 'shared/config/**'
+      - 'shared/constants/**'
+      - 'shared/permissions/**'
+      - 'shared/utils/**'
+      - 'shared/supabase-client/**'
+      - 'shared/types/**'
+      - 'shared/validation/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/deploy-backend.yml'
+      - 'infrastructure/docker/backend.Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/_container-release.yml'
+      - '.github/actions/setup/**'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'shared/config/**'
+      - 'shared/constants/**'
+      - 'shared/permissions/**'
+      - 'shared/utils/**'
+      - 'shared/supabase-client/**'
+      - 'shared/types/**'
+      - 'shared/validation/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/deploy-backend.yml'
+      - 'infrastructure/docker/backend.Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/_container-release.yml'
+      - '.github/actions/setup/**'
+  workflow_dispatch:
+    inputs:
+      environment: { type: choice, options: [staging, production], default: staging }
+      ref: { type: string, required: false, description: 'production: release tag (backend@x.y.z) or commit on main; staging: any commit on main' }
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  release:
+    uses: ./.github/workflows/_container-release.yml
+    secrets: inherit
+    with:
+      app: backend
+      package: '@mtaani/backend'
+      dir: backend
+      dockerfile: infrastructure/docker/backend.Dockerfile
+      service_var: RENDER_SERVICE_API
+      worker_service_var: RENDER_SERVICE_WORKER
+      health_path: '/health/ready'
+      base_url_var: 'API_BASE_URL'
+      scan_dirs: ''
+      target: ${{ github.event_name == 'pull_request' && 'verify' || ((github.ref_type == 'tag' || inputs.environment == 'production') && 'production' || 'staging') }}
+      ref: ${{ github.ref_type == 'tag' && github.ref_name || inputs.ref || '' }}

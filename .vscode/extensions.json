@@ -1,0 +1,16 @@
+{
+  // VS Code offers these when the folder is opened ("Install all").
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "vitest.explorer",
+    "orta.vscode-jest",
+    "ms-playwright.playwright",
+    "expo.vscode-expo-tools",
+    "ms-azuretools.vscode-docker",
+    "supabase.vscode-supabase-extension",
+    "github.vscode-github-actions",
+    "redhat.vscode-yaml"
+  ]
+}

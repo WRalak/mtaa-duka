@@ -11,9 +11,11 @@ coverage/
 .tmp/
 android/
 ios/
-packages/tokens/fonts/*.otf
-packages/tokens/fonts/*.ttf
-packages/tokens/fonts/*.woff2
-!packages/tokens/fonts/.gitkeep
+shared/design-system/fonts/*.otf
+shared/design-system/fonts/*.ttf
+shared/design-system/fonts/*.woff2
+!shared/design-system/fonts/.gitkeep
 next-env.d.ts
 *.tsbuildinfo
+test-results/
+playwright-report/

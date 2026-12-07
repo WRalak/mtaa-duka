@@ -1,0 +1,55 @@
+{
+  "name": "@mtaani/design-system",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mtaani design tokens (colours, type, layout, Satoshi config, Tailwind preset) and React Native components. Web apps import only the tokens entry points.",
+  "main": "src/tokens/index.ts",
+  "types": "src/tokens/index.ts",
+  "exports": {
+    ".": "./src/tokens/index.ts",
+    "./preset": "./src/tokens/preset.ts",
+    "./native": "./src/native/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "fonts:sync": "node scripts/sync-fonts.mjs"
+  },
+  "dependencies": {
+    "@mtaani/utils": "workspace:*",
+    "@mtaani/types": "workspace:*"
+  },
+  "peerDependencies": {
+    "nativewind": "*",
+    "react": "*",
+    "react-native": "*",
+    "react-native-svg": "*"
+  },
+  "peerDependenciesMeta": {
+    "nativewind": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "react-native-svg": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@mtaani/config": "workspace:*",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "nativewind": "4.2.7",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-svg": "15.16.0",
+    "tailwindcss": "^3.4.19",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

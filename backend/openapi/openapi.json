@@ -1,0 +1,3984 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mtaani API",
+    "version": "0.1.0",
+    "description": "Contract-first API. Phase 0 surface; slices add resources."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "supabaseJwt": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {},
+    "parameters": {}
+  },
+  "paths": {
+    "/health/live": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok",
+                        "degraded"
+                      ]
+                    },
+                    "checks": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string",
+                        "enum": [
+                          "ok",
+                          "fail"
+                        ]
+                      }
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "sha": {
+                      "type": "string"
+                    },
+                    "env": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "checks"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok",
+                        "degraded"
+                      ]
+                    },
+                    "checks": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string",
+                        "enum": [
+                          "ok",
+                          "fail"
+                        ]
+                      }
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "sha": {
+                      "type": "string"
+                    },
+                    "env": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "checks"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Not ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok",
+                        "degraded"
+                      ]
+                    },
+                    "checks": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string",
+                        "enum": [
+                          "ok",
+                          "fail"
+                        ]
+                      }
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "sha": {
+                      "type": "string"
+                    },
+                    "env": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "checks"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "roles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "customer",
+                          "shop_member",
+                          "rider",
+                          "staff"
+                        ]
+                      }
+                    },
+                    "staffRole": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "super_admin",
+                        "ops_manager",
+                        "finance_manager",
+                        "fraud_investigator",
+                        "customer_support",
+                        "verification",
+                        null
+                      ]
+                    },
+                    "aal": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "aal1",
+                        "aal2",
+                        null
+                      ]
+                    },
+                    "profile": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "fullName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "locale": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "sw"
+                          ]
+                        },
+                        "phoneMasked": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "dataSaver": {
+                          "type": "boolean"
+                        },
+                        "smsUpdates": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "fullName",
+                        "locale",
+                        "phoneMasked"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "roles",
+                    "staffRole",
+                    "aal",
+                    "profile"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "account"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fullName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "sw"
+                    ]
+                  },
+                  "dataSaver": {
+                    "type": "boolean"
+                  },
+                  "smsUpdates": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "roles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "customer",
+                          "shop_member",
+                          "rider",
+                          "staff"
+                        ]
+                      }
+                    },
+                    "staffRole": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "super_admin",
+                        "ops_manager",
+                        "finance_manager",
+                        "fraud_investigator",
+                        "customer_support",
+                        "verification",
+                        null
+                      ]
+                    },
+                    "aal": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "aal1",
+                        "aal2",
+                        null
+                      ]
+                    },
+                    "profile": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "fullName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "locale": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "sw"
+                          ]
+                        },
+                        "phoneMasked": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "dataSaver": {
+                          "type": "boolean"
+                        },
+                        "smsUpdates": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "fullName",
+                        "locale",
+                        "phoneMasked"
+                      ]
+                    },
+                    "refreshSession": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "roles",
+                    "staffRole",
+                    "aal",
+                    "profile"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/approvals": {
+      "get": {
+        "tags": [
+          "admin · approvals (A16)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "waiting_for_me",
+                "pending",
+                "escalated",
+                "approved",
+                "rejected",
+                "requested_by_me"
+              ],
+              "default": "waiting_for_me"
+            },
+            "required": false,
+            "name": "view",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "refund.above_limit",
+                "hold.place",
+                "hold.release",
+                "hold.outcome",
+                "payout_destination.verify",
+                "float.topup",
+                "case.decision",
+                "config.publish",
+                "ledger.adjustment",
+                "verification.reject",
+                "staff.role_change",
+                "account.restrict",
+                "staff.mfa_reset"
+              ]
+            },
+            "required": false,
+            "name": "action",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ref": {
+                            "type": "string"
+                          },
+                          "action": {
+                            "type": "string",
+                            "enum": [
+                              "refund.above_limit",
+                              "hold.place",
+                              "hold.release",
+                              "hold.outcome",
+                              "payout_destination.verify",
+                              "float.topup",
+                              "case.decision",
+                              "config.publish",
+                              "ledger.adjustment",
+                              "verification.reject",
+                              "staff.role_change",
+                              "account.restrict",
+                              "staff.mfa_reset"
+                            ]
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "pending",
+                              "approved",
+                              "rejected",
+                              "escalated",
+                              "cancelled"
+                            ]
+                          },
+                          "reason": {
+                            "type": "string"
+                          },
+                          "requiredRoles": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "super_admin",
+                                "ops_manager",
+                                "finance_manager",
+                                "fraud_investigator",
+                                "customer_support",
+                                "verification"
+                              ]
+                            }
+                          },
+                          "requestedBy": {
+                            "type": "string"
+                          },
+                          "requestedAt": {
+                            "type": "string"
+                          },
+                          "dueAt": {
+                            "type": "string"
+                          },
+                          "decidedBy": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "decisionNote": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "decidedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "payload": {
+                            "type": "object",
+                            "additionalProperties": {}
+                          }
+                        },
+                        "required": [
+                          "ref",
+                          "action",
+                          "status",
+                          "reason",
+                          "requiredRoles",
+                          "requestedBy",
+                          "requestedAt",
+                          "dueAt",
+                          "decidedBy",
+                          "decisionNote",
+                          "decidedAt",
+                          "payload"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/approvals/{ref}": {
+      "get": {
+        "tags": [
+          "admin · approvals (A16)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "ref",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ref": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "refund.above_limit",
+                        "hold.place",
+                        "hold.release",
+                        "hold.outcome",
+                        "payout_destination.verify",
+                        "float.topup",
+                        "case.decision",
+                        "config.publish",
+                        "ledger.adjustment",
+                        "verification.reject",
+                        "staff.role_change",
+                        "account.restrict",
+                        "staff.mfa_reset"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "approved",
+                        "rejected",
+                        "escalated",
+                        "cancelled"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "requiredRoles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "super_admin",
+                          "ops_manager",
+                          "finance_manager",
+                          "fraud_investigator",
+                          "customer_support",
+                          "verification"
+                        ]
+                      }
+                    },
+                    "requestedBy": {
+                      "type": "string"
+                    },
+                    "requestedAt": {
+                      "type": "string"
+                    },
+                    "dueAt": {
+                      "type": "string"
+                    },
+                    "decidedBy": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "decisionNote": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "decidedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "payload": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "ref",
+                    "action",
+                    "status",
+                    "reason",
+                    "requiredRoles",
+                    "requestedBy",
+                    "requestedAt",
+                    "dueAt",
+                    "decidedBy",
+                    "decisionNote",
+                    "decidedAt",
+                    "payload"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/approvals/{ref}/approve": {
+      "post": {
+        "tags": [
+          "admin · approvals (A16)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "ref",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 8
+            },
+            "required": true,
+            "name": "idempotency-key",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "note"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ref": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "refund.above_limit",
+                        "hold.place",
+                        "hold.release",
+                        "hold.outcome",
+                        "payout_destination.verify",
+                        "float.topup",
+                        "case.decision",
+                        "config.publish",
+                        "ledger.adjustment",
+                        "verification.reject",
+                        "staff.role_change",
+                        "account.restrict",
+                        "staff.mfa_reset"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "approved",
+                        "rejected",
+                        "escalated",
+                        "cancelled"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "requiredRoles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "super_admin",
+                          "ops_manager",
+                          "finance_manager",
+                          "fraud_investigator",
+                          "customer_support",
+                          "verification"
+                        ]
+                      }
+                    },
+                    "requestedBy": {
+                      "type": "string"
+                    },
+                    "requestedAt": {
+                      "type": "string"
+                    },
+                    "dueAt": {
+                      "type": "string"
+                    },
+                    "decidedBy": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "decisionNote": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "decidedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "payload": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "ref",
+                    "action",
+                    "status",
+                    "reason",
+                    "requiredRoles",
+                    "requestedBy",
+                    "requestedAt",
+                    "dueAt",
+                    "decidedBy",
+                    "decisionNote",
+                    "decidedAt",
+                    "payload"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/approvals/{ref}/reject": {
+      "post": {
+        "tags": [
+          "admin · approvals (A16)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "ref",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 8
+            },
+            "required": true,
+            "name": "idempotency-key",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "note"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ref": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "refund.above_limit",
+                        "hold.place",
+                        "hold.release",
+                        "hold.outcome",
+                        "payout_destination.verify",
+                        "float.topup",
+                        "case.decision",
+                        "config.publish",
+                        "ledger.adjustment",
+                        "verification.reject",
+                        "staff.role_change",
+                        "account.restrict",
+                        "staff.mfa_reset"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "approved",
+                        "rejected",
+                        "escalated",
+                        "cancelled"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "requiredRoles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "super_admin",
+                          "ops_manager",
+                          "finance_manager",
+                          "fraud_investigator",
+                          "customer_support",
+                          "verification"
+                        ]
+                      }
+                    },
+                    "requestedBy": {
+                      "type": "string"
+                    },
+                    "requestedAt": {
+                      "type": "string"
+                    },
+                    "dueAt": {
+                      "type": "string"
+                    },
+                    "decidedBy": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "decisionNote": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "decidedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "payload": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "ref",
+                    "action",
+                    "status",
+                    "reason",
+                    "requiredRoles",
+                    "requestedBy",
+                    "requestedAt",
+                    "dueAt",
+                    "decidedBy",
+                    "decisionNote",
+                    "decidedAt",
+                    "payload"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/audit": {
+      "get": {
+        "tags": [
+          "admin · audit (A18)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "required": false,
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "required": false,
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "actor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "action",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "actionGroup",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "accountType",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "accountId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "transaction",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "required": false,
+            "name": "cursor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "at": {
+                            "type": "string"
+                          },
+                          "actorId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "actorKind": {
+                            "type": "string",
+                            "enum": [
+                              "staff",
+                              "system",
+                              "user"
+                            ]
+                          },
+                          "actorRole": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "action": {
+                            "type": "string"
+                          },
+                          "actionGroup": {
+                            "type": "string"
+                          },
+                          "accountType": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "accountId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "transactionRef": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "before": {},
+                          "after": {},
+                          "approvalRef": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "requestId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "at",
+                          "actorId",
+                          "actorKind",
+                          "actorRole",
+                          "action",
+                          "actionGroup",
+                          "accountType",
+                          "accountId",
+                          "transactionRef",
+                          "approvalRef",
+                          "requestId"
+                        ]
+                      }
+                    },
+                    "nextCursor": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "nextCursor"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/payments/mode": {
+      "get": {
+        "tags": [
+          "admin · payments"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "disabled",
+                        "sandbox",
+                        "production"
+                      ]
+                    },
+                    "movesRealMoney": {
+                      "type": "boolean"
+                    },
+                    "legalSignoff": {
+                      "type": "boolean"
+                    },
+                    "safaricomSignoff": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "movesRealMoney",
+                    "legalSignoff",
+                    "safaricomSignoff"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/register": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "app": {
+                    "type": "string",
+                    "enum": [
+                      "customer",
+                      "shop",
+                      "rider"
+                    ]
+                  },
+                  "termsVersion": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "privacyVersion": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  }
+                },
+                "required": [
+                  "app",
+                  "termsVersion",
+                  "privacyVersion"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "roles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "customer",
+                          "shop_member",
+                          "rider",
+                          "staff"
+                        ]
+                      }
+                    },
+                    "staffRole": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "super_admin",
+                        "ops_manager",
+                        "finance_manager",
+                        "fraud_investigator",
+                        "customer_support",
+                        "verification",
+                        null
+                      ]
+                    },
+                    "aal": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "aal1",
+                        "aal2",
+                        null
+                      ]
+                    },
+                    "profile": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "fullName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "locale": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "sw"
+                          ]
+                        },
+                        "phoneMasked": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "dataSaver": {
+                          "type": "boolean"
+                        },
+                        "smsUpdates": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "fullName",
+                        "locale",
+                        "phoneMasked"
+                      ]
+                    },
+                    "refreshSession": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "roles",
+                    "staffRole",
+                    "aal",
+                    "profile"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/consents": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "terms",
+                      "privacy",
+                      "location",
+                      "identity_documents",
+                      "device_signals"
+                    ]
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "granted": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "version",
+                  "granted"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Recorded"
+          }
+        }
+      }
+    },
+    "/v1/me/phone-change/check": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "newPhone": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "newPhone"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "newPhoneMasked": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "newPhoneMasked"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/phone-change/complete": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "phoneMasked": {
+                      "type": "string"
+                    },
+                    "oldNumberNotified": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "phoneMasked",
+                    "oldNumberNotified"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/me/invitation": {
+      "get": {
+        "tags": [
+          "staff · self"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fullName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "email": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "super_admin",
+                        "ops_manager",
+                        "finance_manager",
+                        "fraud_investigator",
+                        "customer_support",
+                        "verification"
+                      ]
+                    },
+                    "region": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "invitedBy": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "fullName",
+                    "email",
+                    "role",
+                    "region",
+                    "invitedBy"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/me/activate": {
+      "post": {
+        "tags": [
+          "staff · self"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "refreshSession": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "refreshSession"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/me/security": {
+      "get": {
+        "tags": [
+          "staff · self (A26)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sessions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "current": {
+                            "type": "boolean"
+                          },
+                          "userAgent": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "ip": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "lastActiveAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "current",
+                          "userAgent",
+                          "ip",
+                          "createdAt",
+                          "lastActiveAt"
+                        ]
+                      }
+                    },
+                    "signIns": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "at": {
+                            "type": "string"
+                          },
+                          "action": {
+                            "type": "string"
+                          },
+                          "ip": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "at",
+                          "action",
+                          "ip"
+                        ]
+                      }
+                    },
+                    "authenticator": {
+                      "type": "object",
+                      "properties": {
+                        "enrolled": {
+                          "type": "boolean"
+                        },
+                        "since": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "enrolled",
+                        "since"
+                      ]
+                    },
+                    "access": {
+                      "type": "object",
+                      "properties": {
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "super_admin",
+                            "ops_manager",
+                            "finance_manager",
+                            "fraud_investigator",
+                            "customer_support",
+                            "verification"
+                          ]
+                        },
+                        "region": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "invitedAt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "role",
+                        "region",
+                        "invitedAt"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "sessions",
+                    "signIns",
+                    "authenticator",
+                    "access"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/me/sessions/sign-out-others": {
+      "post": {
+        "tags": [
+          "staff · self (A26)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ended": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "ended"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/me/sessions/{id}": {
+      "delete": {
+        "tags": [
+          "staff · self (A26)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ended": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "ended"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/staff": {
+      "get": {
+        "tags": [
+          "admin · staff (A15, A22)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "userId": {
+                            "type": "string"
+                          },
+                          "fullName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "email": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "super_admin",
+                              "ops_manager",
+                              "finance_manager",
+                              "fraud_investigator",
+                              "customer_support",
+                              "verification"
+                            ]
+                          },
+                          "region": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "invited",
+                              "active",
+                              "suspended",
+                              "deactivated"
+                            ]
+                          },
+                          "mfaEnrolledAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "invitedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "activatedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "userId",
+                          "fullName",
+                          "email",
+                          "role",
+                          "region",
+                          "status",
+                          "mfaEnrolledAt",
+                          "invitedAt",
+                          "activatedAt"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/staff/invites": {
+      "get": {
+        "tags": [
+          "admin · staff (A15, A22)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "userId": {
+                            "type": "string"
+                          },
+                          "fullName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "email": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "super_admin",
+                              "ops_manager",
+                              "finance_manager",
+                              "fraud_investigator",
+                              "customer_support",
+                              "verification"
+                            ]
+                          },
+                          "region": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "invited",
+                              "active",
+                              "suspended",
+                              "deactivated"
+                            ]
+                          },
+                          "mfaEnrolledAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "invitedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "activatedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "userId",
+                          "fullName",
+                          "email",
+                          "role",
+                          "region",
+                          "status",
+                          "mfaEnrolledAt",
+                          "invitedAt",
+                          "activatedAt"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin · staff (A15, A22)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 8
+            },
+            "required": true,
+            "name": "idempotency-key",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fullName": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 120
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "super_admin",
+                      "ops_manager",
+                      "finance_manager",
+                      "fraud_investigator",
+                      "customer_support",
+                      "verification"
+                    ]
+                  },
+                  "region": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 60
+                  }
+                },
+                "required": [
+                  "fullName",
+                  "email",
+                  "role",
+                  "region"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "invited"
+                          ]
+                        },
+                        "staff": {
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string"
+                            },
+                            "fullName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "email": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "role": {
+                              "type": "string",
+                              "enum": [
+                                "super_admin",
+                                "ops_manager",
+                                "finance_manager",
+                                "fraud_investigator",
+                                "customer_support",
+                                "verification"
+                              ]
+                            },
+                            "region": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "invited",
+                                "active",
+                                "suspended",
+                                "deactivated"
+                              ]
+                            },
+                            "mfaEnrolledAt": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "invitedAt": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "activatedAt": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "fullName",
+                            "email",
+                            "role",
+                            "region",
+                            "status",
+                            "mfaEnrolledAt",
+                            "invitedAt",
+                            "activatedAt"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "staff"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "approval_required"
+                          ]
+                        },
+                        "approval": {
+                          "type": "object",
+                          "properties": {
+                            "ref": {
+                              "type": "string"
+                            },
+                            "action": {
+                              "type": "string",
+                              "enum": [
+                                "refund.above_limit",
+                                "hold.place",
+                                "hold.release",
+                                "hold.outcome",
+                                "payout_destination.verify",
+                                "float.topup",
+                                "case.decision",
+                                "config.publish",
+                                "ledger.adjustment",
+                                "verification.reject",
+                                "staff.role_change",
+                                "account.restrict",
+                                "staff.mfa_reset"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "pending",
+                                "approved",
+                                "rejected",
+                                "escalated",
+                                "cancelled"
+                              ]
+                            },
+                            "reason": {
+                              "type": "string"
+                            },
+                            "requiredRoles": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "super_admin",
+                                  "ops_manager",
+                                  "finance_manager",
+                                  "fraud_investigator",
+                                  "customer_support",
+                                  "verification"
+                                ]
+                              }
+                            },
+                            "requestedBy": {
+                              "type": "string"
+                            },
+                            "requestedAt": {
+                              "type": "string"
+                            },
+                            "dueAt": {
+                              "type": "string"
+                            },
+                            "decidedBy": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "decisionNote": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "decidedAt": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "payload": {
+                              "type": "object",
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": [
+                            "ref",
+                            "action",
+                            "status",
+                            "reason",
+                            "requiredRoles",
+                            "requestedBy",
+                            "requestedAt",
+                            "dueAt",
+                            "decidedBy",
+                            "decisionNote",
+                            "decidedAt",
+                            "payload"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "approval"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "invited"
+                          ]
+                        },
+                        "staff": {
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string"
+                            },
+                            "fullName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "email": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "role": {
+                              "type": "string",
+                              "enum": [
+                                "super_admin",
+                                "ops_manager",
+                                "finance_manager",
+                                "fraud_investigator",
+                                "customer_support",
+                                "verification"
+                              ]
+                            },
+                            "region": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "invited",
+                                "active",
+                                "suspended",
+                                "deactivated"
+                              ]
+                            },
+                            "mfaEnrolledAt": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "invitedAt": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "activatedAt": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "fullName",
+                            "email",
+                            "role",
+                            "region",
+                            "status",
+                            "mfaEnrolledAt",
+                            "invitedAt",
+                            "activatedAt"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "staff"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "approval_required"
+                          ]
+                        },
+                        "approval": {
+                          "type": "object",
+                          "properties": {
+                            "ref": {
+                              "type": "string"
+                            },
+                            "action": {
+                              "type": "string",
+                              "enum": [
+                                "refund.above_limit",
+                                "hold.place",
+                                "hold.release",
+                                "hold.outcome",
+                                "payout_destination.verify",
+                                "float.topup",
+                                "case.decision",
+                                "config.publish",
+                                "ledger.adjustment",
+                                "verification.reject",
+                                "staff.role_change",
+                                "account.restrict",
+                                "staff.mfa_reset"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "pending",
+                                "approved",
+                                "rejected",
+                                "escalated",
+                                "cancelled"
+                              ]
+                            },
+                            "reason": {
+                              "type": "string"
+                            },
+                            "requiredRoles": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "super_admin",
+                                  "ops_manager",
+                                  "finance_manager",
+                                  "fraud_investigator",
+                                  "customer_support",
+                                  "verification"
+                                ]
+                              }
+                            },
+                            "requestedBy": {
+                              "type": "string"
+                            },
+                            "requestedAt": {
+                              "type": "string"
+                            },
+                            "dueAt": {
+                              "type": "string"
+                            },
+                            "decidedBy": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "decisionNote": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "decidedAt": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "payload": {
+                              "type": "object",
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": [
+                            "ref",
+                            "action",
+                            "status",
+                            "reason",
+                            "requiredRoles",
+                            "requestedBy",
+                            "requestedAt",
+                            "dueAt",
+                            "decidedBy",
+                            "decisionNote",
+                            "decidedAt",
+                            "payload"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "approval"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/staff/invites/{userId}": {
+      "delete": {
+        "tags": [
+          "admin · staff (A15, A22)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "userId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Revoked"
+          }
+        }
+      }
+    },
+    "/v1/admin/staff/{userId}/mfa-reset": {
+      "post": {
+        "tags": [
+          "admin · staff (A15, A22)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "userId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 8
+            },
+            "required": true,
+            "name": "idempotency-key",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "approval_required"
+                      ]
+                    },
+                    "approval": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "type": "string"
+                        },
+                        "action": {
+                          "type": "string",
+                          "enum": [
+                            "refund.above_limit",
+                            "hold.place",
+                            "hold.release",
+                            "hold.outcome",
+                            "payout_destination.verify",
+                            "float.topup",
+                            "case.decision",
+                            "config.publish",
+                            "ledger.adjustment",
+                            "verification.reject",
+                            "staff.role_change",
+                            "account.restrict",
+                            "staff.mfa_reset"
+                          ]
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "approved",
+                            "rejected",
+                            "escalated",
+                            "cancelled"
+                          ]
+                        },
+                        "reason": {
+                          "type": "string"
+                        },
+                        "requiredRoles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "super_admin",
+                              "ops_manager",
+                              "finance_manager",
+                              "fraud_investigator",
+                              "customer_support",
+                              "verification"
+                            ]
+                          }
+                        },
+                        "requestedBy": {
+                          "type": "string"
+                        },
+                        "requestedAt": {
+                          "type": "string"
+                        },
+                        "dueAt": {
+                          "type": "string"
+                        },
+                        "decidedBy": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "decisionNote": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "decidedAt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "payload": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "action",
+                        "status",
+                        "reason",
+                        "requiredRoles",
+                        "requestedBy",
+                        "requestedAt",
+                        "dueAt",
+                        "decidedBy",
+                        "decisionNote",
+                        "decidedAt",
+                        "payload"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "approval"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {}
+}

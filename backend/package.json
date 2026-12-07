@@ -1,0 +1,56 @@
+{
+  "name": "@mtaani/backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "dev:worker": "tsx watch --env-file-if-exists=.env src/worker.ts",
+    "start": "node dist/server.js",
+    "start:worker": "node dist/worker.js",
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "openapi": "tsx scripts/write-openapi.ts"
+  },
+  "dependencies": {
+    "@asteasolutions/zod-to-openapi": "^9.1.0",
+    "@mtaani/constants": "workspace:*",
+    "@mtaani/permissions": "workspace:*",
+    "@mtaani/types": "workspace:*",
+    "@mtaani/utils": "workspace:*",
+    "@mtaani/validation": "workspace:*",
+    "@sentry/node": "^11.23.0",
+    "@socket.io/redis-adapter": "^8.3.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "bullmq": "^6.7.10",
+    "express": "^5.3.0",
+    "helmet": "^8.0.0",
+    "ioredis": "^6.1.0",
+    "jose": "^6.2.19",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "rate-limiter-flexible": "^11.6.2",
+    "socket.io": "^4.8.0",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@mtaani/config": "workspace:*",
+    "@mtaani/supabase-client": "workspace:*",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.0.0",
+    "@types/supertest": "^7.2.1",
+    "@types/swagger-ui-express": "^4.1.8",
+    "fast-check": "^4.0.0",
+    "socket.io-client": "^4.8.0",
+    "supertest": "^7.3.2",
+    "tsup": "^8.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "files": [
+    "dist"
+  ]
+}

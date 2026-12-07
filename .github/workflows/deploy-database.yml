@@ -1,0 +1,88 @@
+# Database (Supabase): migrations, the send-sms Edge Function and auth configuration. Never deploys an app.
+# pull request → migration rules + database tests · push to main → staging · manual → production (approval).
+# Migrations are expand → migrate → contract (docs/database/DATABASE_SCHEMA.md). A contract step ships only after
+# every deployed API and worker version stops using what it removes. Down scripts exist for emergencies; production
+# recovery is point-in-time restore.
+#
+# Variables (per environment): SUPABASE_PROJECT_REF
+# Secrets (per environment):   SUPABASE_ACCESS_TOKEN, SUPABASE_DB_PASSWORD, plus the Edge Function secrets set in Supabase
+name: deploy-database
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/deploy-database.yml'
+  pull_request:
+    paths:
+      - 'supabase/**'
+      - 'shared/supabase-client/**'
+      - 'scripts/ci/src/check-migrations.mjs'
+      - '.github/workflows/deploy-database.yml'
+  workflow_dispatch:
+    inputs:
+      environment: { type: choice, options: [staging, production], default: staging }
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: mtaani_test }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/mtaani_test
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: ./.github/actions/setup
+      - name: Migration rules (immutable, numbered, down script, contract steps marked)
+        run: node scripts/ci/src/check-migrations.mjs ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+      - name: Schema, RLS and function tests
+        run: pnpm exec turbo run test --filter=@mtaani/supabase-client
+
+  deploy:
+    needs: check
+    if: always() && (needs.check.result == 'success' || needs.check.result == 'skipped') && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'staging' }}
+    concurrency: { group: 'database-${{ github.event_name == ''workflow_dispatch'' && inputs.environment || ''staging'' }}', cancel-in-progress: false }
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Only commits on main reach a shared database
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$GITHUB_SHA is not on main"; exit 1; }
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Production has point-in-time recovery or a backup from the last 24 hours
+        if: env.TARGET == 'production'
+        run: |
+          curl -fsS -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" "https://api.supabase.com/v1/projects/$PROJECT_REF/database/backups" > backups.json
+          node -e '
+            const b = JSON.parse(require("fs").readFileSync("backups.json", "utf8"));
+            const recent = (b.backups ?? []).some((x) => x.status === "COMPLETED" && Date.now() - Date.parse(x.inserted_at) < 864e5);
+            if (!b.pitr_enabled && !recent) { console.error("::error::no PITR and no completed backup in 24h: take a backup first"); process.exit(1); }
+            console.log(b.pitr_enabled ? "PITR enabled" : "recent backup found");'
+      - run: supabase link --project-ref "$PROJECT_REF"
+      - name: Pending migrations
+        run: supabase db push --dry-run
+      - name: Apply migrations
+        run: supabase db push
+      - name: Edge Function send-sms
+        run: supabase functions deploy send-sms --project-ref "$PROJECT_REF"
+      - name: Auth configuration (hooks, templates, rate limits)
+        run: supabase config push --project-ref "$PROJECT_REF"
