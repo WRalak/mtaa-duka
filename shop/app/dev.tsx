@@ -1,8 +1,12 @@
 import { Badge, Button, Card, Chip, MoneyText, Otp, PhoneInput, RiskBadge, Skeleton, Text, Toast } from '@mtaani/design-system/native';
+import Constants from 'expo-constants';
+import { Redirect } from 'expo-router';
 import { ScrollView, View } from 'react-native';
 
 /** Component gallery for design review (development builds). Values are illustrative. */
 export default function DevGallery() {
+  // Illustrative values: never reachable (e.g. by deep link) in a production build.
+  if (Constants.expoConfig?.extra?.appEnv === 'production') return <Redirect href="/" />;
   return (
     <ScrollView contentContainerClassName="gap-4 bg-bg p-5">
       <Text variant="title">Components</Text>

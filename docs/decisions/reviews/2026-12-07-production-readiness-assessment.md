@@ -24,8 +24,9 @@ endpoints and no screens yet.
 | Database tables | 8 (`profiles`, `user_roles`, `staff_members`, `consents`, `config_values`, `approval_requests`, `audit_log`, `idempotency_keys`) | ≈ 70 in `database-requirements.md` | 11 % |
 | Automated tests | 213 passing (backend 88, shared 105, mobile 17, admin 2, CI scripts 9 — counts per suite in `TESTING_STRATEGY.md`) | journeys 1–14 and 14 failure scenarios in the brief | 0 of 28 journeys covered end-to-end |
 
-Nothing is **Failing**: lint, typecheck, all 213 tests, workflow checks, container builds and mobile exports pass
-(verified 2026-12-07).
+Locally, lint, typecheck, all 213 tests, workflow checks, container builds and mobile exports passed
+(2026-12-07). **Correction (same day, see §9):** the CI workflows on GitHub had been **Failing** since PR #1, which the
+local run didn't show. They are fixed on the P0 branch.
 
 ## 2. Readiness per application (brief §12)
 
@@ -125,9 +126,9 @@ Nothing is **Failing**: lint, typecheck, all 213 tests, workflow checks, contain
 
 | # | Finding | Severity | Status | Action |
 |---|---|---|---|---|
-| S-1 | No dependency vulnerability scanning, static analysis (CodeQL/Semgrep), secret scanning or container scanning in CI (brief §6) | High (process) | Missing | Add `pnpm audit --prod` gate, CodeQL, gitleaks, Trivy on built images, Dependabot |
-| S-2 | `pnpm audit`: 1 high (`ws` < 8.23 via `socket.io-client`), 9 moderate, 1 low. All in dev/test tooling (jest, tsup's esbuild, socket.io-client used only by backend tests); the production server's `engine.io` uses patched `ws` 8.23.1 | Low for production | In progress | Override `ws`, `glob`, `minimatch` to patched versions; gate on production deps |
-| S-3 | Mobile apps declare permissions with no feature yet: `CAMERA` in all three; rider `ACCESS_BACKGROUND_LOCATION` + foreground service; shop depends on `expo-location` without using it. Store reviewers reject unused or unexplained sensitive permissions (brief §3) | High (store) | Failing the brief's permission rule | Remove until the feature that needs it ships; add background-location disclosure RP-11 with Slice E |
+| S-1 | No dependency vulnerability scanning, static analysis (CodeQL/Semgrep), secret scanning or container scanning in CI (brief §6) | High (process) | Missing | **Done in P0** (§9) |
+| S-2 | `pnpm audit`: 1 high (`ws` < 8.23 via `socket.io-client`), 9 moderate, 1 low. All in dev/test tooling (jest, tsup's esbuild, socket.io-client used only by backend tests); the production server's `engine.io` uses patched `ws` 8.23.1 | Low for production | Complete (one moderate dev-only advisory accepted, §9) | Override `ws`, `glob`, `minimatch` to patched versions; gate on production deps |
+| S-3 | Mobile apps declare permissions with no feature yet: `CAMERA` in all three; rider `ACCESS_BACKGROUND_LOCATION` + foreground service; shop depends on `expo-location` without using it. Store reviewers reject unused or unexplained sensitive permissions (brief §3) | High (store) | Complete (P0, §9) | Remove until the feature that needs it ships; add background-location disclosure RP-11 with Slice E |
 | S-4 | No account deletion in any app (store requirement on both stores) | High (store) | Missing; blocked by B-14 | Design CP-13/SP-6/RP equivalent; build request-deletion flow that keeps financial records as the law requires |
 | S-5 | Backups and restore never exercised; backup location unknown | Medium | Blocked by external decision (D-13 no project) | Restore drill on staging before launch (already in SECURITY_REQUIREMENTS) |
 | S-6 | No automated security tests beyond authz/RLS/idempotency suites (e.g. header checks, rate-limit abuse, OWASP ZAP baseline against staging) | Medium | In progress | Add ZAP baseline on staging deploys, header assertions |
@@ -142,9 +143,9 @@ Nothing is **Failing**: lint, typecheck, all 213 tests, workflow checks, contain
 | AR-1 | Modular monolith is in place (modules with routes · controller · service · repository · policy); boundaries enforced by lint. Sound base for extraction later | Keep |
 | AR-2 | Several business rules exist only as pure functions (state machine, commission, auto-hold, float) without persistence — risk of the DB and code diverging when tables arrive | Each slice adds tables + DB invariants (triggers/constraints) and wires the existing pure module, with tests on both sides |
 | AR-3 | Only 1 background job; queue topology for offers, timeouts, payments, settlements not built | Add per slice; keep jobs free of HTTP code (lint) |
-| AR-4 | No pagination convention yet beyond the audit endpoint | Fix one cursor-pagination helper in `common/` before list endpoints multiply (Slice B) |
-| AR-5 | No outbound timeout/retry policy module for integrations (Daraja, SMS, Maps) | Add `integrations/http` with timeouts, retries with jitter, circuit breaking before Slice D |
-| AR-6 | `APP_STORE_RELEASE_GUIDE.md` and `GOOGLE_PLAY_RELEASE_GUIDE.md` required by the brief do not exist | Write them (checklists against current official policies, verified at submission time) |
+| AR-4 | No pagination convention yet beyond the audit endpoint | **Done in P0**: `common/utils/pagination.ts`, applied to the approvals inbox (§9) |
+| AR-5 | No outbound timeout/retry policy module for integrations (Daraja, SMS, Maps) | **Done in P0**: `integrations/http`, used by SMS and Supabase Auth admin (§9) |
+| AR-6 | `APP_STORE_RELEASE_GUIDE.md` and `GOOGLE_PLAY_RELEASE_GUIDE.md` required by the brief do not exist | **Done in P0**: `docs/operations/{APP_STORE,GOOGLE_PLAY}_RELEASE_GUIDE.md` (§9) |
 | AR-7 | The brief's phases 0–8 and the existing slices A–I describe the same work in different units | Map below (§7); keep slice IDs in tickets, report by phase |
 
 ## 6. Missing tests (brief §8)
@@ -184,3 +185,27 @@ and approved (D-19), its blocking decisions are answered (D-15), and the previou
 4. **App artwork** (A-5) and font files (A-1…A-3).
 5. **Regulatory and Safaricom route** (L-1, D-17): payments stay sandbox-only until this is approved; the plan does
    not depend on it until production launch.
+
+## 9. P0 progress (2026-12-07, branch `claude/dreamy-fermat-jd5pe2`)
+
+| Item | Result | Status |
+|---|---|---|
+| S-3 permissions | Customer keeps only foreground coarse/fine location (+ iOS when-in-use and temporary full accuracy). Shop and rider request **no** sensitive permissions. Background location, camera, storage and overlay permissions are blocked in every manifest; tests in `{customer,shop,rider}/tests/permissions.test.ts` | Complete |
+| S-1 scanning | `security.yml`: `pnpm audit` (prod: any severity; all: high+), CodeQL `security-extended`, gitleaks on full history; Trivy blocks fixable HIGH/CRITICAL in images before deploy; Dependabot for npm, Actions and Docker. GitHub secret scanning and push protection were already on. | Complete |
+| S-2 dependencies | Major-pinned overrides for `ws`, `esbuild`, `glob`, `minimatch`. Production audit clean. One moderate advisory left: `glob` 7 inside Jest's coverage tooling (dev only, accepted). | Complete |
+| Images | Backend and admin run stages drop npm/corepack/yarn and apply OS security updates; backend image ships production dependencies only (560 → 505 MB) | Complete |
+| CI on GitHub | Was failing since PR #1: workflows assumed `origin/main`, mobile verify had no database, and GitGuardian flagged the CI Postgres password. Workflows now use the default branch name; CI Postgres uses trust auth with no password | Complete (re-verify on the PR) |
+| AR-4 pagination | Keyset cursor helper; **bug fixed**: the approvals inbox showed at most 50 requests with no next page and filtered by action *after* the limit, so checkers could miss pending requests (maker-checker). Now `nextCursor` and an SQL filter; paging UI waits for design A16 | Complete (API) |
+| AR-5 HTTP policy | Timeouts, retries with full jitter only where repeating is safe (idempotent methods, 429), per-provider circuit breaker | Complete |
+| AR-6 store guides | Both guides written with per-app status; Google Play: target API 36 met by SDK 58 defaults; Apple: Xcode 26 / iOS 26 SDK since 28 Apr 2026, iOS pipeline not built | Complete |
+| Dev gallery | `app/dev.tsx` (illustrative values) redirected home in production builds of all three apps | Complete |
+| Design approvals C42–C43, R23–R24, A16-1024/390 | Not recorded: awaiting the owner | Blocked by external decision |
+
+### New findings
+
+| # | Finding | Severity | Status | Action (owner) |
+|---|---|---|---|---|
+| G-1 | The repository is **public**: business, legal and regulatory documents are readable by anyone | High (business) | Blocked by external decision | Decide visibility. Going private loses free CodeQL (needs GitHub Advanced Security) |
+| G-2 | The default branch is `claude/eloquent-hypatia-lfokax`; there is no `main`, so deploy workflows (`push: branches: [main]`) never run after a merge | High (release) | Blocked by external decision | Rename the default branch to `main` (Settings → Branches) |
+| G-3 | GitGuardian incidents for the old CI Postgres password remain on past commits (a throwaway test password, never a real credential) | Low | Blocked by external decision | Mark them as false positives / test credentials in GitGuardian |
+

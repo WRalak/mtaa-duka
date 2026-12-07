@@ -4,6 +4,22 @@ Repository-level history. Each application also has its own version (`<app>/pack
 (`backend@x.y.z`, `admin@x.y.z`, `customer@x.y.z`, `shop@x.y.z`, `rider@x.y.z`); nothing has been
 released to production yet (D-13, D-17). Format: newest first; dates are when work landed on the development branch.
 
+## 2026-12-07 — P0: production-readiness groundwork
+
+### Fixed
+- Approvals inbox (`GET /v1/admin/approvals`) showed at most 50 requests with no next page and filtered by action
+  after the limit; now keyset-paginated with `nextCursor`, filter in SQL.
+- CI workflows on GitHub, failing since PR #1: no `origin/main` assumption, database for mobile verify, CI Postgres
+  without a password.
+### Security
+- Removed unused mobile permissions; background location, camera, storage and overlay permissions blocked; tests.
+- `security.yml`: dependency audit, CodeQL, gitleaks; Trivy image scan before deploy; Dependabot.
+- Patched dev dependencies (`ws`, `esbuild`, `glob`, `minimatch`); hardened container run stages.
+- Component gallery (`app/dev.tsx`) unreachable in production mobile builds.
+### Added
+- Outbound HTTP policy (`backend/src/integrations/http`) used by SMS and Supabase Auth admin.
+- `docs/operations/APP_STORE_RELEASE_GUIDE.md`, `GOOGLE_PLAY_RELEASE_GUIDE.md`; assessment §9 (P0 progress).
+
 ## 2026-12-07 — Five top-level applications (Q-10, ADR 0004)
 
 ### Changed

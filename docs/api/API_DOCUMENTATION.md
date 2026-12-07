@@ -25,6 +25,8 @@ business state**. Mobile apps and the admin call it with the user's Supabase acc
 | Client version | Mobile apps send `X-Client: customer/1.2.0 (34) android`. When `clients.min_supported` is published, older apps get **426 `UPGRADE_REQUIRED`** (the update screens CP-17, SP-10, RP-12 must be designed first) |
 | Release | Every response carries `X-Mtaani-Version: <version>+<sha>` |
 | Rate limits | 300/min per IP and 120/min per user on `/v1` (Redis-backed in production); 429 with `RATE_LIMITED` |
+| Pagination | Lists take `?limit=&cursor=` and return `{ "items": [...], "nextCursor": "…" \| null }`. The cursor is opaque (keyset on `created_at, id`, newest first): pass it back unchanged; a tampered cursor is 400 `VALIDATION_FAILED`. Filters apply before the limit. Helper: `backend/src/common/utils/pagination.ts`. (The audit list still returns a numeric `nextCursor` until its own change.) |
+| Outbound calls | Third-party calls go through `integrations/http`: timeouts, retries only when repeating is safe, circuit breaker; a provider that is down answers 503 `SERVICE_UNAVAILABLE` |
 | Money | Integers in whole KSh. The API never trusts amounts, statuses, roles or payout details sent by a client |
 | Time | ISO 8601 UTC on the wire; displayed in Africa/Nairobi |
 

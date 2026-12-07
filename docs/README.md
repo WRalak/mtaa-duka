@@ -18,6 +18,8 @@ Safaricom arrangements are resolved (D-17). Feature slices start after their scr
 | [FRAUD_AND_RISK](fraud/FRAUD_AND_RISK.md) | Signals, levels, triage, cases, holds, appeals |
 | [SECURITY_REQUIREMENTS](security/SECURITY_REQUIREMENTS.md) | Non-negotiables and controls |
 | [DEPLOYMENT_GUIDE](operations/DEPLOYMENT_GUIDE.md) | Release, versioning, compatibility, health checks, rollback, set-up |
+| [APP_STORE_RELEASE_GUIDE](operations/APP_STORE_RELEASE_GUIDE.md) | Apple requirements and per-app submission checklist |
+| [GOOGLE_PLAY_RELEASE_GUIDE](operations/GOOGLE_PLAY_RELEASE_GUIDE.md) | Google Play requirements and per-app submission checklist |
 | [ENVIRONMENT_VARIABLES](development/ENVIRONMENT_VARIABLES.md) | Every variable per deployable, secret or public, and where it is stored |
 | [TESTING_STRATEGY](development/TESTING_STRATEGY.md) | Test layers, tools, rules, how to run |
 | [CHANGELOG](../CHANGELOG.md) | What changed, newest first |
