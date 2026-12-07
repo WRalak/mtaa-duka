@@ -1,7 +1,7 @@
 # Runbook · Supabase region benchmark (Frankfurt vs Singapore)
 
 Approved 2026-12-01 (decision D-20). Purpose: measure performance from Kenya to choose a region. This does **not**
-decide legal compliance; that comes from the data-protection review (`docs/spec/09-hosting-data-protection.md`).
+decide legal compliance; that comes from the data-protection review (`docs/security/hosting-data-protection.md`).
 
 ## Rules
 - Two **temporary, non-production** projects only. **Fake data only** — the seed creates synthetic rows and one synthetic
@@ -32,7 +32,7 @@ about Kenyan users. Someone in Kenya runs the steps below (about 1 hour includin
    ```
    Optional: deploy the API's `/health/ready` to a test host in each region and add `--api-url`.
 6. **Compare**: `pnpm compare results/frankfurt-….json results/singapore-….json` and paste the table into
-   `docs/spec/09-hosting-data-protection.md` §9.7 with the date, network and device.
+   `docs/security/hosting-data-protection.md` §9.7 with the date, network and device.
 7. **Delete both projects** (Project Settings → General → Delete project). Record in §9.7: project refs, deletion time,
    who deleted, and confirm both no longer appear in the organisation's project list.
 

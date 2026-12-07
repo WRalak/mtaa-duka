@@ -1,6 +1,6 @@
 # ADR 0001 · Repository structure
 
-- **Status:** accepted (owner-supplied layout, 2026-12-01)
+- **Status:** accepted (owner-supplied layout, 2026-12-01); layout superseded by [ADR 0002](0002-structure-to-brief.md) on 2026-12-07. Paths below are as of 2026-12-01.
 - **Context:** Phase 0 was first built with `packages/domain`, `packages/db` and `packages/ui-web`. The owner then supplied the target tree (apps with route groups, API `modules/<domain>/` with routes · controller · service · repository · schemas · events, `packages/types`, `utils`, `supabase`, `infra/`).
 - **Decision:** adopt the owner's tree. Business rules live in their API module (`apps/api/src/modules/<domain>/`); pure helpers shared by apps live in `packages/utils`; enums in `packages/types`; Zod in `packages/schemas`. Logic the worker shares with the API is a SQL function in `supabase/` (e.g. `escalate_overdue_approvals`), so the worker never imports API code.
 

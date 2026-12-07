@@ -1,4 +1,4 @@
-# 0 · Decision register
+# Decision register
 
 The single register of what has been decided and what is still pending. Four categories are kept apart:
 
@@ -9,7 +9,7 @@ The single register of what has been decided and what is still pending. Four cat
 | **C · Needs legal or Safaricom confirmation** | Cannot be settled by the product team alone | §0.3 |
 | **D · Awaiting assets or information from the owner** | Inputs we need before a step can finish | §0.4 |
 
-Interpretations made while applying decisions are listed in §0.5 so they can be confirmed or corrected. All other open questions are in `10-open-decisions.md`.
+Interpretations made while applying decisions are listed in §0.5 so they can be confirmed or corrected. All other open questions are in `docs/decisions/open-decisions.md`.
 
 ## 0.1 Approved decisions
 
@@ -17,27 +17,27 @@ Approved 2026-12-01 in two rounds (D-1…D-15, then D-16…D-21). IDs are stable
 
 | ID | Decision | Replaces / closes | Where it is applied |
 |---|---|---|---|
-| D-1 | **Screen numbering.** Frame numbers (`F-C01…C41`, `F-S01…S26`, `F-R01…R22`, `F-A01…A21`) are canonical. Older board numbers are not used. A screen register is kept. | DI-1 | `01-screen-register.md`, all docs |
-| D-2 | **Commission: flat 8% for the pilot, all categories.** Calculated on each shop sub-order's eligible goods subtotal; delivery fees (and the service fee) excluded; refunds and eligible adjustments reflected in the final settlement; every calculation traceable; rate configurable by authorised admins with approval and audit. The 8/5/10% model is **not** implemented. | B-3 (commission part), DI-2 | `06-financial-workflows.md` §6.3; config `commission.rate_bp = 800`; frame A08 updated |
-| D-3 | **Rounding.** Currency KES. Commission rounded to the nearest whole KSh, half up, separately for each shop sub-order. The same rounding function is used in payments, refunds and settlements. | B-4 | `packages/utils (roundHalfUpKsh)`; DB CHECKs that payable/commission amounts are whole shillings |
-| D-4 | ~~Automatic holds for Critical alerts, payout changes, integrity problems~~ — **superseded by D-16** (evidence-based conditions). Still in force: High alerts trigger extra verification or manual investigation and **do not** freeze funds. | B-12, DI-8 | `07-fraud-risk-workflows.md`; frames A08, A10, A11, A15 updated |
+| D-1 | **Screen numbering.** Frame numbers (`F-C01…C41`, `F-S01…S26`, `F-R01…R22`, `F-A01…A21`) are canonical. Older board numbers are not used. A screen register is kept. | DI-1 | `docs/product/screen-register.md`, all docs |
+| D-2 | **Commission: flat 8% for the pilot, all categories.** Calculated on each shop sub-order's eligible goods subtotal; delivery fees (and the service fee) excluded; refunds and eligible adjustments reflected in the final settlement; every calculation traceable; rate configurable by authorised admins with approval and audit. The 8/5/10% model is **not** implemented. | B-3 (commission part), DI-2 | `docs/payments/PAYMENT_ARCHITECTURE.md` §6.3; config `commission.rate_bp = 800`; frame A08 updated |
+| D-3 | **Rounding.** Currency KES. Commission rounded to the nearest whole KSh, half up, separately for each shop sub-order. The same rounding function is used in payments, refunds and settlements. | B-4 | `packages/shared-utils (roundHalfUpKsh)`; DB CHECKs that payable/commission amounts are whole shillings |
+| D-4 | ~~Automatic holds for Critical alerts, payout changes, integrity problems~~ — **superseded by D-16** (evidence-based conditions). Still in force: High alerts trigger extra verification or manual investigation and **do not** freeze funds. | B-12, DI-8 | `docs/fraud/FRAUD_AND_RISK.md`; frames A08, A10, A11, A15 updated |
 | D-5 | **No automatic release.** The 72-hour auto-release is removed. An authorised person reviews and explicitly approves release or another outcome. Every hold and release records reason, related account or transaction, risk event, initiating system or admin, approving admin, timestamp and investigation outcome. | J1 board text | `fund_holds` table; A21; J1 updated |
 | D-6 | **Maker-checker** for sensitive financial actions; the initiator can never approve their own action. | B-11 (principle) | `approval_requests` CHECK; A16 |
 | D-7 | **Required admin screens** AG-1 Approvals inbox, AG-2 Fraud cases list, AG-3 Complete audit log, AG-4 Rider verification details — connected to their workflows. Inbox distinguishes pending, approved, rejected, escalated. Audit log filters by administrator, action, date, account, transaction. | AG gaps | Frames **A16, A17, A18, A19** |
-| D-8 | **Stack:** Expo + React Native + TypeScript + Expo Router (mobile); Next.js + TypeScript (admin); Node.js + Express + TypeScript (API); Supabase Postgres, Auth, Storage. | — | `08-implementation-plan.md` |
+| D-8 | **Stack:** Expo + React Native + TypeScript + Expo Router (mobile); Next.js + TypeScript (admin); Node.js + Express + TypeScript (API); Supabase Postgres, Auth, Storage. | — | `docs/product/implementation-plan.md` |
 | D-9 | **SMS: Africa's Talking.** | T-1 | Supabase send-SMS hook adapter |
-| D-10 | **Payments: Daraja; M-Pesa Paybill for collections; M-Pesa B2C for shop and rider settlements.** B2C account must have balance monitoring, transaction reconciliation and an admin-controlled float replenishment process. | T-3, T-4 (payout method part) | `06-financial-workflows.md` §6.8–6.9; new frame **A20** |
+| D-10 | **Payments: Daraja; M-Pesa Paybill for collections; M-Pesa B2C for shop and rider settlements.** B2C account must have balance monitoring, transaction reconciliation and an admin-controlled float replenishment process. | T-3, T-4 (payout method part) | `docs/payments/PAYMENT_ARCHITECTURE.md` §6.8–6.9; new frame **A20** |
 | D-11 | **Maps: Google Maps initially** for geocoding, directions, distance and rider navigation, behind a replaceable `MapsProvider` port. | T-5 | `MapsProvider` port in the API (`integrations/maps`) with a Google Maps adapter |
-| D-12 | **Font: Satoshi.** Owner supplies original files/source. **No substitute font without approval.** Amended by D-21 (temporary development fallback allowed). | T-9 | `packages/tokens`; blocked until files arrive |
-| D-13 | **Hosting: no production Supabase project** until the region review (Frankfurt vs Singapore) is done. Choosing a region does not by itself establish legal compliance; a data protection assessment, vendor agreements and safeguards are required. | T-2 | `09-hosting-data-protection.md` |
+| D-12 | **Font: Satoshi.** Owner supplies original files/source. **No substitute font without approval.** Amended by D-21 (temporary development fallback allowed). | T-9 | `packages/design-system`; blocked until files arrive |
+| D-13 | **Hosting: no production Supabase project** until the region review (Frankfurt vs Singapore) is done. Choosing a region does not by itself establish legal compliance; a data protection assessment, vendor agreements and safeguards are required. | T-2 | `docs/security/hosting-data-protection.md` |
 | D-14 | **Financial & security baseline** (double-entry ledger, immutable history, server-side M-Pesa verification, idempotent callbacks, refund approval workflow, settlement records, RBAC, admin MFA, audit trails, fraud investigation records). No mobile app modifies ledger entries or approves its own settlements. | — | `03`, `04`, `06` |
-| D-15 | **Process:** update specs/designs, don't invent missing rules, list unresolved decisions separately, no full implementation until outstanding decisions are documented. | — | `10-open-decisions.md` |
+| D-15 | **Process:** update specs/designs, don't invent missing rules, list unresolved decisions separately, no full implementation until outstanding decisions are documented. | — | `docs/decisions/open-decisions.md` |
 | D-16 | **Automatic holds need specific, verifiable evidence** of one of: (1) confirmed payment-integrity failure (provider records conflict with ours: tampering, duplicate processing, unauthorised movement); (2) confirmed compromise of an account that can receive or move money; (3) payout-destination change **with** credible evidence of takeover, impersonation or unauthorised access; (4) confirmed coordinated fraud — multiple independent signals backed by transaction or identity evidence; (5) a valid legal or regulatory instruction. A risk score alone never holds money. Hold only the affected transaction or payout unless the whole account is necessary. Every hold has reason, evidence, linked transaction/account, timestamp and risk-rule reference; fraud staff are notified; a human reviews and decides; no expiry or automatic release; hold/release use maker-checker; full immutable audit trail. High alerts → extra verification, monitoring, manual review. | D-4 | `apps/api/src/modules/risk/auto-hold.policy.ts` (`evaluateAutoHold`, tested); `07` §7.3–7.7; A16, A17, A21 |
 | D-17 | **Escrow/licensing is launch-blocking.** No unapproved customer-money holding arrangement is implemented or launched. Payments are built behind a feature flag, sandbox/test transactions only; no real customer funds held and no production payouts until a written Kenyan legal assessment and the Safaricom account arrangements are formally resolved. | — | config `payments.mode = sandbox` + sign-off refs; `effectivePaymentsMode` refuses production without both; admin shows "Payments: sandbox only"; `10` §10.3 |
 | D-18 | **Forecast-based float management.** Warning below 30% of forecast 7-day payouts; Critical below 15% or unable to cover the next 48 h of approved payouts — configurable, reviewed with pilot data. Top-up: finance operator initiates, a **separate** authorised finance approver approves; record amount, source, destination, reason, reference, initiator, approver, timestamps and supporting evidence; no automated money movement. Proposed route: Paybill collections → reconciled → settle to bank per the Safaricom/bank arrangement → approved bank transfer replenishes B2C float → B2C payouts. **Do not assume Paybill funds can move directly to B2C float**; confirm with Safaricom. Statements via available Safaricom channels; daily imports; automated reconciliation where an approved API exists; reconcile callbacks, orders, Paybill statements, bank settlements, B2C payouts and the ledger; flag unmatched, duplicated, delayed and failed items; finance reconciliation dashboard; an API request is never proof of a completed payout. | N-4 (thresholds, process) | `apps/api/src/modules/settlements/float.service.ts`; `06` §6.8–6.9; A20 |
-| D-19 | **Design incrementally.** Design and approve every screen of a slice before implementing that slice; don't delay Phase 0 for all 47 pending screens; the 11 smaller admin screens are designed before their admin functionality; keep all 47 in the register with IDs, dependencies and status; no improvised UI for any feature; approved designs are the visual source of truth. | N-12 | `01-screen-register.md` §1.5–1.6 |
-| D-20 | **Temporary Supabase test projects approved** (Frankfurt, Singapore): fake data only; no production credentials or services; measure DB, API, auth and realtime from the same Kenyan network; record results and a recommendation; delete both and confirm deletion. Permanent production project waits for the region decision and data-protection review. | N-11 | `tools/region-benchmark`, `docs/ops/region-benchmark.md` |
-| D-21 | **Satoshi interim.** Satoshi remains required; a temporary development fallback (platform system font) is used until the files arrive; typography is not approved meanwhile; font configuration is centralised so files drop in without screen changes. | amends D-12 | `packages/tokens` (`fontStatus`, `fonts.manifest.ts`, `fonts:sync`) |
+| D-19 | **Design incrementally.** Design and approve every screen of a slice before implementing that slice; don't delay Phase 0 for all 47 pending screens; the 11 smaller admin screens are designed before their admin functionality; keep all 47 in the register with IDs, dependencies and status; no improvised UI for any feature; approved designs are the visual source of truth. | N-12 | `docs/product/screen-register.md` §1.5–1.6 |
+| D-20 | **Temporary Supabase test projects approved** (Frankfurt, Singapore): fake data only; no production credentials or services; measure DB, API, auth and realtime from the same Kenyan network; record results and a recommendation; delete both and confirm deletion. Permanent production project waits for the region decision and data-protection review. | N-11 | `tools/region-benchmark`, `docs/operations/region-benchmark.md` |
+| D-21 | **Satoshi interim.** Satoshi remains required; a temporary development fallback (platform system font) is used until the files arrive; typography is not approved meanwhile; font configuration is centralised so files drop in without screen changes. | amends D-12 | `packages/design-system` (`fontStatus`, `fonts.manifest.ts`, `fonts:sync`) |
 
 ## 0.2 Temporary pilot assumptions
 
@@ -55,12 +55,12 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 | Pilot area | Kileleshwa | Assumed in designs — **not decided** (B-1) | not seeded |
 | Rider pay | KSh 190 sample | Design placeholder — **not decided** (B-7) | not seeded |
 
-**Slice A rules adopted as pilot assumptions (2026-12-01, owner instruction "just build the apps"; recommendations from `10-open-decisions.md` §10.7, to confirm after the pilot):**
+**Slice A rules adopted as pilot assumptions (2026-12-01, owner instruction "just build the apps"; recommendations from `docs/decisions/open-decisions.md` §10.7, to confirm after the pilot):**
 
 | Item | Pilot rule | Where enforced |
 |---|---|---|
 | N-16 Customer phone change | Blocked while an order is in progress (`ACTIVE_ORDERS`); the old number is **notified** by SMS (no confirmation step); saved M-Pesa numbers don't change | API `/v1/me/phone-change/*`; C42–C43 copy |
-| N-17 Staff invites | Link valid 24 h (Supabase has one email-code expiry for invites and resets; 72 h not possible without a custom flow); granting Super admin or Finance manager needs a second approver | `supabase/config.toml`; `staff.role_change` approval |
+| N-17 Staff invites | Link valid 24 h (Supabase has one email-code expiry for invites and resets; 72 h not possible without a custom flow); granting Super admin or Finance manager needs a second approver | `infrastructure/supabase/config.toml`; `staff.role_change` approval |
 | N-18 Staff passwords | 12 characters minimum with letters and digits; reset link 24 h (same Supabase limit); other sessions signed out after a reset | `config.toml`; A25 |
 | N-19 Authenticator reset | Maker-checker (`staff.mfa_reset`) | API + A16 |
 
@@ -94,6 +94,8 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 | A-7 | Names of at least **two** finance-authorised staff (maker and separate approver) and the first Super admin | Maker-checker in production; float top-ups |
 | A-8 | Pilot boundary (GeoJSON), legal entity name, Terms and Privacy text | Slices A, C (B-1, B-18) |
 | A-9 | Google Cloud project/billing for Maps; Firebase project; Expo/EAS and Play Console organisation access | Slices C, E; store builds |
+| A-10 | Is `mtaani.co.ke` registered, and who controls its DNS? Needed for `api.`, `admin.` and the `*.staging.` names (H-5) | Staging and production deploys |
+| A-11 | Accounts for the approved hosting: Render workspace, Sentry organisation (EU), GitHub Environments with at least two production approvers (H-7) | First staging deploy |
 
 ## 0.5 Interpretations to confirm
 
@@ -121,3 +123,34 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 A20 and A21 were added because D-5 and D-10 introduce workflows (hold register, float replenishment, reconciliation) that had no screen.
 
 **Not updated:** the interactive prototypes in `design/prototypes/` (secondary reference) still show the old behaviour. The frames are the source of truth.
+
+## 0.7 Architecture and deployment decisions (approved 2026-12-07)
+
+The owner approved every recommendation in the [architecture inspection](reviews/2026-12-07-architecture-inspection.md)
+(Q-1…Q-8) and the [deployment proposal](reviews/2026-12-07-deployment-architecture-proposal.md) (H-1…H-10).
+Records: ADR 0002 (structure) and ADR 0003 (deployment).
+
+| ID | Decision | Implemented in |
+|---|---|---|
+| Q-1 | Adopt the brief's names: `*-mobile`, `admin-web`, `validation`, `shared-utils`, `permissions`, `auth`, `constants`, `docs/` sections and the 14 named documents | ADR 0002; [PROJECT_STRUCTURE.md](../architecture/PROJECT_STRUCTURE.md) |
+| Q-2 | Keep `apps/worker` as its own process; it never imports API code | `apps/worker`, `deploy-worker.yml` |
+| Q-3 | Supabase project lives in `infrastructure/supabase` (`--workdir infrastructure`) | `infrastructure/supabase` |
+| Q-4 | One `design-system` package with `tokens`, `preset` and `native` entry points | `packages/design-system` |
+| Q-5 | Payments (sandbox) stay before dispatch in the slice order | [implementation-plan.md](../product/implementation-plan.md) |
+| Q-6 | Sentry (EU region) for errors, performance and uptime, with PII scrubbing | API, worker, admin; mobile deferred (below) |
+| Q-7 | Vitest; Jest + React Native Testing Library per app; Maestro for mobile flows; Playwright for admin | [TESTING_STRATEGY.md](../development/TESTING_STRATEGY.md) |
+| Q-8 | API module names `order-orchestration`, `fraud`, `audit-logs`, `administration` | `apps/api/src/modules` |
+| H-1 | Render hosts API, worker, admin and Redis, in the same region as the environment's Supabase project | `infrastructure/deployment/render.yaml` |
+| H-2 | Admin on the same host (one processor agreement, build once and promote) | `deploy-admin.yml` |
+| H-3 | Admin calls the API from its server only; no `NEXT_PUBLIC_API_URL` | `apps/admin-web/src/utils/env.ts`, lint rule |
+| H-4 | Worker deployed separately | `deploy-worker.yml` |
+| H-5 | Staging at `api.staging.` / `admin.staging.mtaani.co.ke` | Waits on A-10 |
+| H-6 | Sentry as error tracking and uptime | [monitoring](../../infrastructure/monitoring/README.md) |
+| H-7 | Production deploys need GitHub Environment approval by a second person (at least two approvers) | Waits on A-11 |
+| H-8 | Minimum-supported app version gate (426) with three update screens, designed before Slice C ships to stores | API gate built and off; screens CP-17, SP-10, RP-12 pending design |
+| H-9 | Android first; iOS profiles kept ready | EAS profiles, mobile workflows |
+| H-10 | Staging Supabase project now, fake data only, in the region the benchmark favours | Waits on A-6 / A-11 |
+
+**Deferred:** mobile error tracking (`@sentry/react-native`) needs a DSN and a native build to verify; it is added
+before the first store release.
+

@@ -1,4 +1,4 @@
-/** Route → design screen IDs (docs/spec/01-screen-register.md). */
+/** Route → design screen IDs (docs/product/screen-register.md). */
 export const routeScreens = {
   "index": "S04",
   "orders": "S14",

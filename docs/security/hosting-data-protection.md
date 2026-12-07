@@ -38,7 +38,7 @@ Supabase offers both regions on AWS (`eu-central-1` Frankfurt, `ap-southeast-1` 
 | Breach notification | Obligations to the ODPC and to affected people | Incident runbook timings |
 | Data subject rights | Access, correction, deletion, objection | CP-13 and AP-9 designs; retention exceptions for financial records (B-14) |
 
-Related regulatory questions outside data protection (L-1 payments/escrow licensing, L-4 tax) are in `10-open-decisions.md`.
+Related regulatory questions outside data protection (L-1 payments/escrow licensing, L-4 tax) are in `docs/decisions/open-decisions.md`.
 
 ## 9.4 Safeguards to put in place (whichever region)
 - Signed DPAs with Supabase, Google (Maps Platform), Firebase and Africa's Talking, plus our terms with Safaricom; keep a register of subprocessors and transfer bases.
@@ -61,7 +61,7 @@ Related regulatory questions outside data protection (L-1 payments/escrow licens
 ## 9.6 Measurement (approved, D-20)
 - Two **temporary non-production** Supabase projects (Frankfurt, Singapore), fake data only, no production credentials or services; deleted afterwards with deletion confirmed.
 - Tool: `tools/region-benchmark` measures HTTPS round trip, Data API reads and writes, auth sign-in, Realtime broadcast round trip, optional direct Postgres and optional API deployment; reports p50/p95/p99.
-- Runbook: `docs/ops/region-benchmark.md`. It must run from a Kenyan network (Safaricom 4G at minimum, peak hours), so it cannot run from the engineering cloud container. Needs Supabase organisation access and a tester in Kenya (A-6).
+- Runbook: `docs/operations/region-benchmark.md`. It must run from a Kenyan network (Safaricom 4G at minimum, peak hours), so it cannot run from the engineering cloud container. Needs Supabase organisation access and a tester in Kenya (A-6).
 - Local development continues on Supabase local / Postgres with synthetic data only.
 
 ## 9.7 Results and recommendation

@@ -1,6 +1,6 @@
 # 6 · Financial workflows (payment flow)
 
-Applies D-2, D-3, D-5, D-6, D-10, D-14, D-16, D-17, D-18. Ledger accounts and posting rules are in `03-database-requirements.md` §2.7. Every movement is a balanced, append-only journal entry; corrections are new approved entries.
+Applies D-2, D-3, D-5, D-6, D-10, D-14, D-16, D-17, D-18. Ledger accounts and posting rules are in `docs/database/database-requirements.md` §2.7. Every movement is a balanced, append-only journal entry; corrections are new approved entries.
 
 ## 6.0 Production gate (D-17)
 **No real money moves until two things are formally resolved:** the written Kenyan legal assessment of the collection/holding/payout model (L-1) and the Safaricom account and settlement arrangements (S-1…S-5). Until then:
@@ -40,7 +40,7 @@ Resolution (refund, or apply to the order once the difference is paid — B-9) i
 - **Base:** each shop sub-order's **eligible goods subtotal** = Σ approved price × supplied quantity for lines the customer accepted and the shop supplied, minus refunded lines. Substitutes count at their approved price.
 - **Excluded:** delivery fee, distance charge, service fee.
 - **Rate:** `commission.rate_bp = 800` (8%), global, pilot. Changing it is a maker-checker config change; the rate in force is snapshotted on each allocation.
-- **Calculation:** per allocation, `commission = roundHalfUpKsh(subtotal × rate)` — never summed from per-line roundings. Implemented and tested in `apps/api/src/modules/ledger/commission.ts + packages/utils/src/money.ts`.
+- **Calculation:** per allocation, `commission = roundHalfUpKsh(subtotal × rate)` — never summed from per-line roundings. Implemented and tested in `apps/api/src/modules/ledger/commission.ts + packages/shared-utils/src/money.ts`.
 - **Traceability:** each allocation stores subtotal, rate, commission and config version; every recalculation is recorded in `allocation_commission_history`.
 
 **Worked example — MT-48213 (matches A08):**

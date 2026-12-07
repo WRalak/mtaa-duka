@@ -1,4 +1,4 @@
-# 1 · Screen register (final inventory)
+# Screen register (final inventory)
 
 The single list of screen identifiers (D-1). Use these IDs in tickets, commits, tests and design comments.
 
@@ -22,11 +22,11 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 
 | ID | Screen | Frame file | Design status | Older reference | Implementation |
 |---|---|---|---|---|---|
-| C01 | Splash | `design/screens/F-C01.dc.html` | Designed | — | Not started |
-| C02 | Onboarding | `design/screens/F-C02.dc.html` | Designed | — | Not started |
-| C03 | Phone number | `design/screens/F-C03.dc.html` | Designed | — | Not started |
-| C04 | OTP verification | `design/screens/F-C04.dc.html` | Designed | — | Not started |
-| C05 | Location permission | `design/screens/F-C05.dc.html` | Designed | — | Not started |
+| C01 | Splash | `design/screens/F-C01.dc.html` | Designed | — | Built (slice A) |
+| C02 | Onboarding | `design/screens/F-C02.dc.html` | Designed | — | Built (slice A) |
+| C03 | Phone number | `design/screens/F-C03.dc.html` | Designed | — | Built (slice A) |
+| C04 | OTP verification | `design/screens/F-C04.dc.html` | Designed | — | Built (slice A) |
+| C05 | Location permission | `design/screens/F-C05.dc.html` | Designed | — | Built (slice A) |
 | C06 | Area not served yet | `design/screens/F-C06.dc.html` | Designed | Board C7-PRD #31 | Not started |
 | C07 | Home | `design/screens/F-C07.dc.html` | Designed | — | Navigation shell only |
 | C08 | Search & shopping request | `design/screens/F-C08.dc.html` | Designed | — | Not started |
@@ -59,18 +59,18 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 | C35 | Support case created | `design/screens/F-C35.dc.html` | Designed | C7-PRD #36 | Not started |
 | C36 | Notifications | `design/screens/F-C36.dc.html` | Designed | C7-PRD #35 | Not started |
 | C37 | Account check — explain | `design/screens/F-C37.dc.html` | Designed | C7-PRD #37 | Not started |
-| C38 | Profile & settings | `design/screens/F-C38.dc.html` | Designed | — | Navigation shell only |
+| C38 | Profile & settings | `design/screens/F-C38.dc.html` | Designed | — | Built (slice A) |
 | C39 | Customer · Loading on slow data | `design/screens/F-C39.dc.html` | Designed | X1 states | Not started |
 | C40 | Customer · No shop replied | `design/screens/F-C40.dc.html` | Designed | X1 states | Not started |
 | C41 | Customer · Offline | `design/screens/F-C41.dc.html` | Designed | X1 states | Not started |
-| C42 | Change phone number | `design/screens/F-C42.dc.html` | Awaiting approval (slice A) · was CP-16 | — | Not started |
-| C43 | Confirm new number | `design/screens/F-C43.dc.html` | Awaiting approval (slice A) · was CP-16 | — | Not started |
+| C42 | Change phone number | `design/screens/F-C42.dc.html` | Built on the owner’s instruction (slice A); formal design approval to record · was CP-16 | — | Built (slice A) |
+| C43 | Confirm new number | `design/screens/F-C43.dc.html` | Built on the owner’s instruction (slice A); formal design approval to record · was CP-16 | — | Built (slice A) |
 
 ### Shop app — Mtaani Duka (26)
 
 | ID | Screen | Frame file | Design status | Older reference | Implementation |
 |---|---|---|---|---|---|
-| S01 | Shop onboarding | `design/screens/F-S01.dc.html` | Designed | — | Not started |
+| S01 | Shop onboarding | `design/screens/F-S01.dc.html` | Designed | — | Built (slice A) |
 | S02 | Business registration | `design/screens/F-S02.dc.html` | Designed · updated for D-10 | — | Not started |
 | S03 | Document verification | `design/screens/F-S03.dc.html` | Designed | — | Not started |
 | S04 | Shop dashboard | `design/screens/F-S04.dc.html` | Designed | — | Navigation shell only |
@@ -101,7 +101,7 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 
 | ID | Screen | Frame file | Design status | Older reference | Implementation |
 |---|---|---|---|---|---|
-| R01 | Rider onboarding | `design/screens/F-R01.dc.html` | Designed | — | Not started |
+| R01 | Rider onboarding | `design/screens/F-R01.dc.html` | Designed | — | Built (slice A) |
 | R02 | Identity verification | `design/screens/F-R02.dc.html` | Designed | — | Not started |
 | R03 | Rider dashboard | `design/screens/F-R03.dc.html` | Designed | — | Navigation shell only |
 | R04 | Online — waiting for jobs | `design/screens/F-R04.dc.html` | Designed | — | Not started |
@@ -123,14 +123,14 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 | R20 | Support & incident reporting | `design/screens/F-R20.dc.html` | Designed | — | Not started |
 | R21 | Rider · No jobs nearby | `design/screens/F-R21.dc.html` | Designed | X1 states | Not started |
 | R22 | Rider · Location is off | `design/screens/F-R22.dc.html` | Designed | X1 states | Not started |
-| R23 | Rider phone sign-in | `design/screens/F-R23.dc.html` | Awaiting approval (slice A) · was RP-1 | — | Not started |
-| R24 | Rider code verification | `design/screens/F-R24.dc.html` | Awaiting approval (slice A) · was RP-1 | — | Not started |
+| R23 | Rider phone sign-in | `design/screens/F-R23.dc.html` | Built on the owner’s instruction (slice A); formal design approval to record · was RP-1 | — | Built (slice A) |
+| R24 | Rider code verification | `design/screens/F-R24.dc.html` | Built on the owner’s instruction (slice A); formal design approval to record · was RP-1 | — | Built (slice A) |
 
 ### Admin web — Mtaani Ops (26)
 
 | ID | Screen | Frame file | Design status | Older reference | Implementation |
 |---|---|---|---|---|---|
-| A01 | Login | `design/screens/F-A01.dc.html` | Designed · sidebar updated | Board A1 | Not started |
+| A01 | Login | `design/screens/F-A01.dc.html` | Designed · sidebar updated | Board A1 | Built (slice A) |
 | A02 | Dashboard | `design/screens/F-A02.dc.html` | Designed · sidebar updated | Board A2 | Navigation shell only |
 | A03 | Orders & live deliveries | `design/screens/F-A03.dc.html` | Designed · sidebar updated | Board A3 | Navigation shell only |
 | A04 | Verification | `design/screens/F-A04.dc.html` | Designed · updated for D-2/D-4 | Board A4 | Navigation shell only |
@@ -145,17 +145,17 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 | A13 | Neighbourhoods & categories | `design/screens/F-A13.dc.html` | Designed · sidebar updated | Board A11 | Navigation shell only |
 | A14 | Analytics & reports | `design/screens/F-A14.dc.html` | Designed · sidebar updated | Board A12 | Navigation shell only |
 | A15 | Staff, roles & settings | `design/screens/F-A15.dc.html` | Designed · updated for D-2/D-4 | Board A6 | Navigation shell only |
-| A16 | Approvals inbox | `design/screens/F-A16.dc.html` | New · AG-1 | — | Navigation shell only |
+| A16 | Approvals inbox | `design/screens/F-A16.dc.html` | New · AG-1 | — | Built (slice A) |
 | A17 | Investigation cases | `design/screens/F-A17.dc.html` | New · AG-2 | — | Navigation shell only |
-| A18 | Audit log | `design/screens/F-A18.dc.html` | New · AG-3 | — | Navigation shell only |
+| A18 | Audit log | `design/screens/F-A18.dc.html` | New · AG-3 | — | Built (slice A) |
 | A19 | Rider verification | `design/screens/F-A19.dc.html` | New · AG-4 | — | Navigation shell only |
 | A20 | B2C float & reconciliation | `design/screens/F-A20.dc.html` | New · D-10 float | — | Navigation shell only |
 | A21 | Funds on hold | `design/screens/F-A21.dc.html` | New · D-5 holds | — | Navigation shell only |
-| A22 | Invite staff | `design/screens/F-A22.dc.html` | Awaiting approval (slice A) · was AP-3 | — | Navigation shell only |
-| A23 | Accept invite | `design/screens/F-A23.dc.html` | Awaiting approval (slice A) · was AP-3 | — | Navigation shell only |
-| A24 | Set up authenticator | `design/screens/F-A24.dc.html` | Awaiting approval (slice A) · was AP-3 | — | Navigation shell only |
-| A25 | Reset password | `design/screens/F-A25.dc.html` | Awaiting approval (slice A) · was AP-3 | — | Navigation shell only |
-| A26 | My security | `design/screens/F-A26.dc.html` | Awaiting approval (slice A) · was AP-3 | — | Navigation shell only |
+| A22 | Invite staff | `design/screens/F-A22.dc.html` | Built on the owner’s instruction (slice A); formal design approval to record · was AP-3 | — | Built (slice A) |
+| A23 | Accept invite | `design/screens/F-A23.dc.html` | Built on the owner’s instruction (slice A); formal design approval to record · was AP-3 | — | Built (slice A) |
+| A24 | Set up authenticator | `design/screens/F-A24.dc.html` | Built on the owner’s instruction (slice A); formal design approval to record · was AP-3 | — | Built (slice A) |
+| A25 | Reset password | `design/screens/F-A25.dc.html` | Built on the owner’s instruction (slice A); formal design approval to record · was AP-3 | — | Built (slice A) |
+| A26 | My security | `design/screens/F-A26.dc.html` | Built on the owner’s instruction (slice A); formal design approval to record · was AP-3 | — | Built (slice A) |
 
 ### Admin screens added for the approved decisions
 
@@ -170,7 +170,7 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 
 ## 1.5 Pending screens (not yet designed)
 
-Each needs a design before the slice in brackets. "Blocked by" means a business rule must be decided first (see `10-open-decisions.md`); without it, designing the screen would invent the rule.
+Each needs a design before the slice in brackets. "Blocked by" means a business rule must be decided first (see `docs/decisions/open-decisions.md`); without it, designing the screen would invent the rule.
 
 ### Customer
 | ID | Screen | Blocked by | Slice | Design status | Implementation |
@@ -191,6 +191,7 @@ Each needs a design before the slice in brackets. "Blocked by" means a business 
 | CP-14 | Terms and Privacy Policy screens | B-18 | A | Not designed | Not started |
 | CP-15 | Receipt PDF layout | L-4 | D | Not designed | Not started |
 | CP-16 | Change my phone number | — | A | Designed as C42–C43 (awaiting approval) | — |
+| CP-17 | Update required (API answers 426 below `clients.min_supported`): explain, open the store, retry | H-8 | Before Slice C store release | Not designed | Version gate built in the API, off until configured |
 
 ### Shop
 | ID | Screen | Blocked by | Slice | Design status | Implementation |
@@ -204,6 +205,7 @@ Each needs a design before the slice in brackets. "Blocked by" means a business 
 | SP-7 | Employee permission editor (S20) | — | B | Not designed | Not started |
 | SP-8 | Document expiry / re-upload | B-13 | B | Not designed | Not started |
 | SP-9 | Item removed by customer / quote not used | — | C | Not designed | Not started |
+| SP-10 | Update required (same as CP-17, shop app) | H-8 | Before Slice C store release | Not designed | Version gate built in the API, off until configured |
 
 ### Rider
 | ID | Screen | Blocked by | Slice | Design status | Implementation |
@@ -219,13 +221,14 @@ Each needs a design before the slice in brackets. "Blocked by" means a business 
 | RP-9 | Suspended from jobs + explain | — | H | Not designed | Not started |
 | RP-10 | SOS active; incident thread | B-16 | F | Not designed | Not started |
 | RP-11 | Background-location disclosure (Google Play policy) | — | E | Not designed | Not started |
+| RP-12 | Update required (same as CP-17, rider app; must not interrupt a job in progress) | H-8 | Before Slice C store release | Not designed | Version gate built in the API, off until configured |
 
 ### Admin
 | ID | Screen | Blocked by | Slice | Design status | Implementation |
 |---|---|---|---|---|---|
 | AP-1 | Shops list (sidebar "Shops" opens a shop detail today) | — | B | Not designed | Not started |
 | AP-2 | Platform settings: draft → approval → publish history | — | C | Not designed | Not started |
-| AP-3 | Staff invite, TOTP enrolment, password reset, sessions | N-17, N-18, N-19 | A | Designed as A22–A26 (awaiting approval) | — |
+| AP-3 | Staff invite, TOTP enrolment, password reset, sessions | N-17, N-18, N-19 | A | Designed as A22–A26 (built, slice A) | — |
 | AP-4 | Risk rules & thresholds editor | N-1 | H | Not designed | Not started |
 | AP-5 | Explanations review (C37 replies) and appeal decision | N-9 | H | Not designed | Not started |
 | AP-6 | Settlement batch and payout detail; ledger adjustment form | — | G | Not designed | Not started |
@@ -254,13 +257,13 @@ All Slice A screens are designed (canvas version 48):
 
 | Screens | Built | Notes |
 |---|---|---|
-| C01–C04 | `apps/customer/app/(auth)`, shared `packages/ui/src/auth` | Splash while the keystore session loads; Supabase phone code; 60 s resend; 3 wrong codes → 10 min wait |
-| C05 | `apps/customer/app/location.tsx` | Foreground permission only; map and shop count arrive with slice C; "Type my estate" opens CP-1 placeholder |
-| C38 | `apps/customer/app/(tabs)/me` | Data saver and SMS updates saved via API; other rows marked "Soon" until their slices |
+| C01–C04 | `apps/customer-mobile/app/(auth)`, shared `packages/auth/src` | Splash while the keystore session loads; Supabase phone code; 60 s resend; 3 wrong codes → 10 min wait |
+| C05 | `apps/customer-mobile/app/location.tsx` | Foreground permission only; map and shop count arrive with slice C; "Type my estate" opens CP-1 placeholder |
+| C38 | `apps/customer-mobile/app/(tabs)/me` | Data saver and SMS updates saved via API; other rows marked "Soon" until their slices |
 | C42–C43 | `me/phone.tsx`, `me/phone-code.tsx` | API check → Supabase `phone_change` code → API complete (old-number SMS, audit) |
-| R01, R23–R24 | `apps/rider/app/(auth)` | R02 documents follow in slice B |
-| S01 + phone/code | `apps/shop/app/(auth)` | S02–S03 registration follows in slice B |
-| A01, A16, A18, A22–A26 | `apps/admin` | Email + password + TOTP (AAL2) |
+| R01, R23–R24 | `apps/rider-mobile/app/(auth)` | R02 documents follow in slice B |
+| S01 + phone/code | `apps/shop-mobile/app/(auth)` | S02–S03 registration follows in slice B |
+| A01, A16, A18, A22–A26 | `apps/admin-web` | Email + password + TOTP (AAL2) |
 
 Not built (blocked): CP-13/CP-14 (B-14, L-2, A-8).
 

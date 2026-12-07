@@ -1,36 +1,49 @@
 # Mtaani
 
-Neighbourhood shopping and delivery for Kenya. Monorepo for the customer app (**Mtaani**), shop app (**Mtaani Duka**),
-rider app (**Mtaani Rider**), admin web (**Mtaani Ops**), the API and background workers.
+Neighbourhood shopping and delivery for Kenya. One repository, independently deployed apps:
 
-- Product spec and decisions: [`docs/spec/`](docs/spec/README.md) — start with the decisions register.
+| App | Who | Path | Ships to |
+|---|---|---|---|
+| **Mtaani** | Customers | `apps/customer-mobile` (Expo) | Google Play via EAS |
+| **Mtaani Duka** | Shops | `apps/shop-mobile` (Expo) | Google Play via EAS |
+| **Mtaani Rider** | Riders | `apps/rider-mobile` (Expo) | Google Play via EAS |
+| **Mtaani Ops** | Mtaani staff | `apps/admin-web` (Next.js) | `admin.mtaani.co.ke` |
+| API | All apps | `apps/api` (Express) — the only writer of business state | `api.mtaani.co.ke` |
+| Worker | — | `apps/worker` (BullMQ) | Background service |
+| Database | — | `infrastructure/supabase` (Supabase Postgres, Auth, Storage, Realtime) | Supabase project per environment |
+
+**Status (2026-12-07):** Phase 0 and Slice A (sign-in for every app, staff access with MFA, approvals, audit) are
+built. The deployment pipeline is ready; staging and production are not created yet (A-10, A-11, D-13). Payments run
+in **sandbox only** until the escrow/licensing review and Safaricom arrangements are signed off (D-17).
+
+- Documentation index: [`docs/README.md`](docs/README.md) — start with the [decision register](docs/decisions/DECISION_REGISTER.md).
+- Layout: [`docs/architecture/PROJECT_STRUCTURE.md`](docs/architecture/PROJECT_STRUCTURE.md).
 - Designs (source of truth for appearance): [`design/`](design/README.md).
-- Status: **Phase 0 (foundations)**. Payments run in **sandbox only** until the escrow/licensing review and Safaricom
-  arrangements are signed off (D-17). No production Supabase project exists yet (D-13).
-
-## Layout
-
-Owner-supplied structure; deviations and reasons in [`docs/adr/0001-repository-structure.md`](docs/adr/0001-repository-structure.md).
-
-| Path | What |
-|---|---|
-| `apps/customer`, `apps/shop`, `apps/rider` | Expo + Expo Router + NativeWind (`ke.mtaani.customer`, `ke.mtaani.duka`, `ke.mtaani.rider`) |
-| `apps/admin` | Next.js App Router + Tailwind (Mtaani Ops) |
-| `apps/api` | Express — the only writer of business state; `modules/<domain>/` = routes · controller · service · repository |
-| `apps/worker` | BullMQ jobs (Phase 0: approval escalation only; no job ever moves money) |
-| `packages/tokens` · `ui` · `types` · `schemas` · `utils` · `supabase` · `api-client` · `config` | Design tokens + presets · RN components · enums · Zod · money/phone/dates · typed DB client · generated API client · lint/tsconfig/prettier |
-| `supabase/` | Migrations, readable policies/functions, dev seed |
-| `infra/` | docker-compose, env templates, scripts |
-| `design/`, `docs/` | Designs (source of truth for appearance); PRD, spec, ADRs, runbooks |
 
 ## Develop
 
+Node 22 and pnpm 10 (`corepack enable`).
+
 ```bash
 pnpm install
-pnpm db:test:start          # local Postgres 16 + Redis (or: docker compose -f infra/docker-compose.yml up -d)
+pnpm db:test:start          # local Postgres 16 + Redis (or: docker compose -f infrastructure/docker/docker-compose.yml up -d)
 export TEST_DATABASE_URL=postgres://postgres@localhost:54329/mtaani_test TEST_REDIS_URL=redis://localhost:63799
 pnpm lint && pnpm typecheck && pnpm test
-pnpm openapi                # regenerate the contract and typed client after API changes
+pnpm openapi                # regenerate the API contract and typed client after API changes
 ```
 
-With Docker available, `supabase start` + `supabase db reset` applies the same migrations to a full local Supabase stack.
+Each app has its own `.env.example`; copy it next to the app (there is no root `.env`). Variables:
+[`docs/development/ENVIRONMENT_VARIABLES.md`](docs/development/ENVIRONMENT_VARIABLES.md).
+
+| Run | Command |
+|---|---|
+| API | `pnpm --filter @mtaani/api dev` (Swagger UI at `http://localhost:4000/docs`) |
+| Worker | `pnpm --filter @mtaani/worker dev` |
+| Admin | `pnpm --filter @mtaani/admin-web dev` |
+| A mobile app | `pnpm --filter @mtaani/customer-mobile start` (or `shop-mobile`, `rider-mobile`) |
+| Full local Supabase | `supabase start --workdir infrastructure` then `supabase db reset --workdir infrastructure` (needs Docker) |
+
+## Release
+
+Every app is released on its own, staging first, production by tag (`api@1.2.0`, `customer@1.2.0`, …) with a second
+person's approval. See [`docs/operations/DEPLOYMENT_GUIDE.md`](docs/operations/DEPLOYMENT_GUIDE.md).

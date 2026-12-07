@@ -2,9 +2,9 @@
 
 **Built in Phase 0** (`apps/api`, contract in `openapi/openapi.json`, client in `packages/api-client`): `/health/live`, `/health/ready`, `GET /v1/me`, `GET /v1/admin/approvals`, `GET …/:ref`, `POST …/:ref/approve|reject`, `GET /v1/admin/audit`, `GET /v1/admin/payments/mode`; middleware for request IDs, PII-masked logging, error envelope, Zod validation, Supabase JWT auth, staff role + AAL2, rate limits, idempotency. 16 API tests.
 
-Updated 2026-12-01 for the approved decisions (`00-decision-register.md`). Section numbers keep the original 3.x numbering. New in this version: approvals with escalation (D-6), holds without automatic release (D-4, D-5), B2C float and reconciliation (D-10), audit filters and rider verification (D-7).
+Updated 2026-12-01 for the approved decisions (`docs/decisions/DECISION_REGISTER.md`). Section numbers keep the original 3.x numbering. New in this version: approvals with escalation (D-6), holds without automatic release (D-4, D-5), B2C float and reconciliation (D-10), audit filters and rider verification (D-7).
 
-Contract-first: `openapi/openapi.yaml` (OpenAPI 3.1) is generated from the Zod schemas in `packages/schemas` (zod-to-openapi) and checked into the repo; `packages/api-client` is generated from it; CI fails on drift.
+Contract-first: `apps/api/openapi/openapi.json` (OpenAPI 3.1) is generated from the Zod schemas in `packages/validation` (zod-to-openapi) and checked into the repo; `packages/api-client` is generated from it; CI fails on drift.
 
 ## 3.1 Conventions
 
@@ -187,4 +187,4 @@ Contract-first: `openapi/openapi.yaml` (OpenAPI 3.1) is generated from the Zod s
 | R-11 | Unusual staff actions (refund volume vs own baseline, commission/payout edits, mass phone reveals) | audit_log |
 | R-12 | New account + high-value "not received" claim | refunds, profiles |
 
-Each alert stores `score` (0–100), `level` from thresholds, and `reasons[]` with each contributing signal and its points (A11 breakdown). Alerts never act on their own except automatic temporary holds on verified evidence of a D-16 condition (payment-integrity failure, account compromise, payout-destination compromise, coordinated fraud, legal instruction). High alerts set `required_response = verify`. See `07-fraud-risk-workflows.md`.
+Each alert stores `score` (0–100), `level` from thresholds, and `reasons[]` with each contributing signal and its points (A11 breakdown). Alerts never act on their own except automatic temporary holds on verified evidence of a D-16 condition (payment-integrity failure, account compromise, payout-destination compromise, coordinated fraud, legal instruction). High alerts set `required_response = verify`. See `docs/fraud/FRAUD_AND_RISK.md`.

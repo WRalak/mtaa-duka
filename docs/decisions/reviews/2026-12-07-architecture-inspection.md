@@ -14,7 +14,7 @@ and the decisions needed before any restructuring or new phase starts.
 | `pnpm test` (with `pnpm db:test:start`: Postgres 16 + Redis) | **166 passed**: api 74, tokens 38, supabase 19, utils 17, schemas 11, worker 3, admin 2, region-benchmark 2 |
 | `pnpm test` without the test database | worker suite fails with `TEST_DATABASE_URL is not set` (expected; CI provides service containers) |
 
-Delivered so far (git history and `docs/spec/08-implementation-plan.md`):
+Delivered so far (git history and `docs/product/implementation-plan.md`):
 
 - **Phase 0 foundations**: monorepo (pnpm + Turborepo), strict TS, ESLint/Prettier, CI, tokens checked against
   `design/mtaani.css`, Zod schemas, money/phone/date utils, OpenAPI → generated client with drift check.
@@ -32,7 +32,7 @@ Delivered so far (git history and `docs/spec/08-implementation-plan.md`):
 - **Designs**: `design/screens/` 121 frames (119 screens + 2 layout specs), boards, prototypes, `mtaani.css`.
 
 The brief's §9 (screen inventory, mapping, missing screens, rule dependencies) is **already met** by
-`docs/spec/01-screen-register.md`, `05-screen-endpoint-map.md` and `10-open-decisions.md`.
+`docs/product/screen-register.md`, `docs/api/screen-endpoint-map.md` and `docs/decisions/open-decisions.md`.
 
 ## 2. Brief vs repository
 
@@ -95,19 +95,19 @@ Differences, with what each change would involve:
 | Brief document | Existing source | Status |
 |---|---|---|
 | README.md | `README.md` | Exists |
-| PROJECT_STRUCTURE.md | `docs/adr/0001-repository-structure.md`, README layout table | **Missing as named** |
-| SYSTEM_ARCHITECTURE.md | `docs/spec/11-technical-architecture.md` | Rename/extend |
-| DATABASE_SCHEMA.md | `docs/spec/03-database-requirements.md` (requirements, not as-built) | Needs as-built table list with purpose and relationships |
-| API_DOCUMENTATION.md | `docs/spec/04-api-requirements.md`, `apps/api/openapi/openapi.json` | No Swagger UI served yet |
+| PROJECT_STRUCTURE.md | `docs/decisions/adr/0001-repository-structure.md`, README layout table | **Missing as named** |
+| SYSTEM_ARCHITECTURE.md | `docs/architecture/SYSTEM_ARCHITECTURE.md` | Rename/extend |
+| DATABASE_SCHEMA.md | `docs/database/database-requirements.md` (requirements, not as-built) | Needs as-built table list with purpose and relationships |
+| API_DOCUMENTATION.md | `docs/api/api-requirements.md`, `apps/api/openapi/openapi.json` | No Swagger UI served yet |
 | AUTHENTICATION_AND_PERMISSIONS.md | Spread over 04, 11, decision register §0.2 | **Missing** |
-| PAYMENT_ARCHITECTURE.md | `docs/spec/06-financial-workflows.md` | Rename |
-| FRAUD_AND_RISK.md | `docs/spec/07-fraud-risk-workflows.md` | Rename |
+| PAYMENT_ARCHITECTURE.md | `docs/payments/PAYMENT_ARCHITECTURE.md` | Rename |
+| FRAUD_AND_RISK.md | `docs/fraud/FRAUD_AND_RISK.md` | Rename |
 | SECURITY_REQUIREMENTS.md | 11 §11.2, 09 | **Missing as one document** |
 | DEPLOYMENT_GUIDE.md | — | **Missing** (no staging/production yet, D-13) |
 | ENVIRONMENT_VARIABLES.md | `infra/env/*.env.example`, `apps/api/src/config/env.ts` | **Missing** |
 | TESTING_STRATEGY.md | 11 §11.6 | **Missing** |
 | CHANGELOG.md | git history | **Missing** |
-| DECISION_REGISTER.md | `docs/spec/00-decision-register.md` | Rename |
+| DECISION_REGISTER.md | `docs/decisions/DECISION_REGISTER.md` | Rename |
 
 ### 2.7 Engineering standards (brief §7–8)
 
@@ -125,11 +125,11 @@ Differences, with what each change would involve:
 
 ## 3. Inconsistencies found in the docs
 
-1. `01-screen-register.md`: the per-screen tables still say *Not started* / *Navigation shell only* for C01–C05, C38,
+1. `docs/product/screen-register.md`: the per-screen tables still say *Not started* / *Navigation shell only* for C01–C05, C38,
    C42–C43, R01, R23–R24, S01, A01, A16, A18, A22–A26, while §1.6 of the same file says they are built.
 2. Slice A designs are still *Awaiting approval* although the slice was built on the owner's instruction
    (register §0.2). Approval of R23–R24, C42–C43, A22–A26 and A16-1024/390 should be recorded.
-3. `08-implementation-plan.md` §8.0.2 says `packages/types` was folded into `packages/schemas`; it exists again
+3. `docs/product/implementation-plan.md` §8.0.2 says `packages/types` was folded into `packages/schemas`; it exists again
    (ADR 0001, 11 §11.1).
 4. `docs/spec/README.md` and `08` say "Phase 0 built" with no mention that Slice A is built.
 
@@ -159,4 +159,4 @@ Differences, with what each change would involve:
 | Q-8 | Module renames (`orders`→`order-orchestration`, `risk`→`fraud`, `audit`→`audit-logs`, `staff`→`administration`) | Adopt with the restructure |
 
 Still open from earlier and blocking later phases: B-1, B-2, B-3, B-5, B-7, B-8, B-10, B-11/N-20, L-1…L-5, S-1…S-5,
-A-1…A-9 (see `docs/spec/00-decision-register.md` and `10-open-decisions.md`).
+A-1…A-9 (see `docs/decisions/DECISION_REGISTER.md` and `docs/decisions/open-decisions.md`).

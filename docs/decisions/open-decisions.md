@@ -1,6 +1,6 @@
 # 10 · Unresolved decisions
 
-Everything still undecided, kept separate from the approved direction (`00-decision-register.md`). Legal/Safaricom items (L-*, S-*) and owner inputs (A-*) are tracked in the register §0.3–0.4; interpretations to confirm are in §0.5. Nothing here has been assumed in the specs or designs; where a screen shows a value, it is marked "pilot · not final" or "policy not decided". IDs are stable.
+Everything still undecided, kept separate from the approved direction (`docs/decisions/DECISION_REGISTER.md`). Legal/Safaricom items (L-*, S-*) and owner inputs (A-*) are tracked in the register §0.3–0.4; interpretations to confirm are in §0.5. Nothing here has been assumed in the specs or designs; where a screen shows a value, it is marked "pilot · not final" or "policy not decided". IDs are stable.
 
 ## 10.1 Resolved (see decisions log)
 B-3 (commission part) → D-2 · B-4 → D-3 · B-12 → D-4/D-5/D-16 · B-11 (principle) → D-6 · T-1 → D-9 · T-3, T-4 → D-10 · T-5 → D-11 · T-9 → D-12/D-21 (files awaited, A-1) · T-2 → D-13 (review in progress) · **N-1 → D-16** · **N-4 thresholds and approval process → D-18** (route and statement channels now S-1…S-3) · **N-11 → D-20** · **N-12 → D-19** · B-8 payout method part → D-10.
@@ -18,7 +18,7 @@ B-3 (commission part) → D-2 · B-4 → D-3 · B-12 → D-4/D-5/D-16 · B-11 (p
 | B-8 | On-demand withdrawals and fees; minimum payout; who bears B2C charges | Withdraw KSh 15; min KSh 100; S17 shows KSh 0 charges to payee | Scheduled payouts only for pilot; Mtaani bears charges | G |
 | B-9 | Payment mismatch handling (pay the difference by second STK?); manual Paybill (C2B) payments accepted? | C22 | STK only; difference by second STK | D |
 | B-10 | Proof rules: pickup code length (3 vs 4), QR, delivery distance threshold, customer without phone, photo requirement | 3-digit pickup; 4-digit delivery; 150 m | 4-digit pickup; accuracy-adjusted threshold | E |
-| B-11 | Confirm the A15 permission matrix as policy, refund limit (KSh 2,000) and approver roles per action (`06-financial-workflows.md` §6.10) | A15 | Adopt as drafted | A, F, G, H |
+| B-11 | Confirm the A15 permission matrix as policy, refund limit (KSh 2,000) and approver roles per action (`docs/payments/PAYMENT_ARCHITECTURE.md` §6.10) | A15 | Adopt as drafted | A, F, G, H |
 | B-13 | Rider required documents (logbook/owner letter? good conduct at sign-up or within 30 days?); shop payout-limit tiers (KSh 50,000/day after permit) | R01, R02, S03, S22; A19 marks logbook "policy not decided" | Decide required set | B |
 | B-14 | Retention periods (GPS, KYC images, chats, closed cases) vs deletion requests and financial record retention | — | With DPO/counsel | A, E, F |
 | B-15 | Rider selection and routing; batching | One offer at a time, 30 s | Sequential offers, no batching | E |
@@ -48,7 +48,7 @@ See the decision register §0.3 for the full L-* and S-* list. **L-1 is launch-b
 |---|---|---|
 | L-1 | Does holding customer money until delivery and then paying shops and riders require authorisation under Kenya's National Payment System framework, or a trust/escrow arrangement with a bank? | The escrow model (D-14) holds third-party funds |
 | L-2 | ODPC registration as controller/processor; DPO appointment | KDPA |
-| L-3 | Lawful basis for cross-border transfer to the chosen region; whether any processing must stay in Kenya; consent for sensitive (biometric) data | `09-hosting-data-protection.md` §9.3 |
+| L-3 | Lawful basis for cross-border transfer to the chosen region; whether any processing must stay in Kenya; consent for sensitive (biometric) data | `docs/security/hosting-data-protection.md` §9.3 |
 | L-4 | Tax: VAT on commission, service fee and delivery fee; eTIMS e-invoicing and receipt requirements; withholding on payouts | May add ledger accounts and receipt content |
 | L-5 | Consent texts for identity documents, selfies, location and device data | C03, C05, S03, R02 |
 
