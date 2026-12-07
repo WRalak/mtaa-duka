@@ -20,6 +20,7 @@ export function Otp({ length = 6, onComplete, accessibilityLabel = 'Verification
       ))}
       <TextInput
         ref={input}
+        testID="otp-input"
         value={code}
         onChangeText={(t) => {
           const digits = t.replace(/\D/g, '').slice(0, length);

@@ -20,6 +20,9 @@ export default tseslint.config(
       'no-restricted-globals': ['error', { name: 'parseFloat', message: 'Use @mtaani/shared-utils money helpers (integer KSh).' }],
     },
   },
+  // CommonJS config helpers (Expo and Jest load these with require).
+  { files: ['**/*.cjs'], rules: { '@typescript-eslint/no-require-imports': 'off' } },
+  { files: ['**/jest*.setup.cjs', 'apps/*-mobile/tests/**'], languageOptions: { globals: { ...globals.jest } } },
   // Deployment boundaries: client code (mobile apps, their shared packages, admin browser code) can't reach server-only
   // code or secrets. Each deployable stays independent: no app imports another app.
   {
