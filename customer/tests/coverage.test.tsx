@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { AreaNotServed, listNames, type Coverage } from '../src/features/coverage/AreaNotServed';
+import { AreaNotServed, listNames, type Coverage } from '../src/features/service-area/AreaNotServed';
 
 const mockPut = jest.fn();
 let mockProfile: { smsUpdates?: boolean } = { smsUpdates: true };

@@ -3,8 +3,8 @@ import * as Location from 'expo-location';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 import { View } from 'react-native';
-import { AreaNotServed } from '../../src/features/coverage/AreaNotServed';
-import { useCoverage } from '../../src/features/coverage/useCoverage';
+import { AreaNotServed } from '../../src/features/service-area/AreaNotServed';
+import { useCoverage } from '../../src/features/service-area/useCoverage';
 
 /**
  * C07 Home (slice C). After first sign-in, asks for location once (C05) if the phone hasn't been asked yet.

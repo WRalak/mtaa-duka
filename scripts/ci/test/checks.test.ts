@@ -73,6 +73,9 @@ describe('migration rules', () => {
   it('destructive statements need a contract-step note', () => {
     expect(destructiveStatements('alter table t drop column c; -- drop table y')).toEqual(['DROP']);
     expect(destructiveStatements('alter table t alter column c type bigint')).toEqual(['column type change']);
+    expect(destructiveStatements('select 1;\ntruncate table t;')).toEqual(['TRUNCATE']);
+    // Removing the TRUNCATE privilege or blocking it with a trigger protects data: not destructive.
+    expect(destructiveStatements('revoke delete, truncate on public.t from service_role;\ncreate trigger t_no_truncate before truncate on public.t execute function f();')).toEqual([]);
     const add = `${MIGRATIONS}/0005_cleanup.sql`;
     const down = `${MIGRATIONS}/down/0005_cleanup.down.sql`;
     const files = { [down]: '' };
