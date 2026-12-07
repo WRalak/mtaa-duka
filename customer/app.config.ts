@@ -15,8 +15,9 @@ const config: ExpoConfig = {
   userInterfaceStyle: 'light',
   android: {
     package: 'ke.mtaani.customer',
-    permissions: ['ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION', 'CAMERA'],
-    blockedPermissions: ['android.permission.ACCESS_BACKGROUND_LOCATION'],
+    permissions: ['ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION'],
+    // Declared only when a shipped feature uses it (store policy): camera arrives with refund photos (Slice F).
+    blockedPermissions: ['android.permission.ACCESS_BACKGROUND_LOCATION', 'android.permission.CAMERA'],
   },
   ios: { bundleIdentifier: 'ke.mtaani.customer', supportsTablet: false },
   plugins: [
@@ -29,6 +30,13 @@ const config: ExpoConfig = {
         {
           locationWhenInUsePermission:
             'Mtaani uses your location to show shops near you and guide your rider to the gate.',
+          // While-in-use only: no "always" or motion purpose strings in the iOS build.
+          locationAlwaysAndWhenInUsePermission: false,
+          locationAlwaysPermission: false,
+          motionUsagePermission: false,
+          isIosBackgroundLocationEnabled: false,
+          // Asked only if the person chose approximate location and a precise drop pin is needed.
+          locationFullAccuracyPermission: 'Mtaani needs your precise location once so your rider can find your gate.',
         },
       ],
     ] as [string, Record<string, unknown>][]),

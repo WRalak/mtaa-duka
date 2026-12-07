@@ -27,6 +27,10 @@ on:
 permissions:
   contents: read
 
+# Releases must come from the repository's default branch (whatever it is named).
+env:
+  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+
 jobs:
   check:
     if: github.event_name != 'workflow_dispatch'
@@ -35,11 +39,11 @@ jobs:
     services:
       postgres:
         image: postgres:16
-        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: mtaani_test }
+        env: { POSTGRES_HOST_AUTH_METHOD: trust, POSTGRES_DB: mtaani_test } # throwaway CI database: no password
         ports: ['5432:5432']
         options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/mtaani_test
+      TEST_DATABASE_URL: postgres://postgres@localhost:5432/mtaani_test
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -65,7 +69,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - name: Only commits on main reach a shared database
-        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$GITHUB_SHA is not on main"; exit 1; }
+        run: git merge-base --is-ancestor "$GITHUB_SHA" "origin/$DEFAULT_BRANCH" || { echo "::error::$GITHUB_SHA is not on $DEFAULT_BRANCH"; exit 1; }
       - uses: supabase/setup-cli@v1
         with: { version: latest }
       - name: Production has point-in-time recovery or a backup from the last 24 hours

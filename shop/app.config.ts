@@ -15,10 +15,14 @@ const config: ExpoConfig = {
   userInterfaceStyle: 'light',
   android: {
     package: 'ke.mtaani.duka',
-    permissions: ['CAMERA', 'POST_NOTIFICATIONS'],
+    // Declared only when a shipped feature uses it (store policy). Notifications arrive with incoming requests
+    // (Slice C), camera with document upload (Slice B). The shop app never needs location.
+    permissions: [],
     blockedPermissions: [
       'android.permission.ACCESS_BACKGROUND_LOCATION',
       'android.permission.ACCESS_FINE_LOCATION',
+      'android.permission.ACCESS_COARSE_LOCATION',
+      'android.permission.CAMERA',
     ],
   },
   ios: { bundleIdentifier: 'ke.mtaani.duka', supportsTablet: false },
@@ -26,7 +30,6 @@ const config: ExpoConfig = {
     'expo-router',
     'expo-font',
     ['expo-splash-screen', { backgroundColor: '#F7F5EF' }],
-    ...([['expo-notifications', { sounds: [] }]] as [string, Record<string, unknown>][]),
   ],
   experiments: { typedRoutes: true },
   extra: { apiUrl: process.env.EXPO_PUBLIC_API_URL ?? null },

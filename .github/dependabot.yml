@@ -1,0 +1,24 @@
+# Weekly update pull requests. Each one runs the affected applications' own workflows, so an update to one app's
+# dependencies is tested (and, after merge, deployed) for that app only. Security updates are separate and immediate.
+version: 2
+updates:
+  - package-ecosystem: npm # pnpm workspaces: reads pnpm-lock.yaml
+    directory: /
+    schedule: { interval: weekly, day: monday, time: '06:00', timezone: Africa/Nairobi }
+    open-pull-requests-limit: 10
+    groups:
+      expo: { patterns: ['expo', 'expo-*', '@expo/*', 'react-native', 'react-native-*', '@react-native/*', 'jest-expo'] }
+      next: { patterns: ['next', '@next/*', 'react', 'react-dom'] }
+      tooling: { dependency-type: development, update-types: [minor, patch] }
+    ignore:
+      # Expo SDK and React Native majors move together and need a planned upgrade (store builds, native fingerprint).
+      - dependency-name: 'expo'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react-native'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday, time: '06:00', timezone: Africa/Nairobi }
+  - package-ecosystem: docker
+    directory: /infrastructure/docker
+    schedule: { interval: weekly, day: monday, time: '06:00', timezone: Africa/Nairobi }

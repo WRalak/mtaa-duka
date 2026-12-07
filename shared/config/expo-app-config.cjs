@@ -7,6 +7,17 @@
 const ENVS = ['development', 'staging', 'production'];
 
 /**
+ * Removed from every app's merged Android manifest. Expo and libraries add these by default; no Mtaani feature
+ * needs them, and store review treats unexplained sensitive permissions as a defect (photos are picked with the
+ * system picker, which needs no storage permission).
+ */
+const ALWAYS_BLOCKED = [
+  'android.permission.READ_EXTERNAL_STORAGE',
+  'android.permission.WRITE_EXTERNAL_STORAGE',
+  'android.permission.SYSTEM_ALERT_WINDOW',
+];
+
+/**
  * @param {import('expo/config').ExpoConfig} base production identity of the app
  * @param {{ version: string }} pkg the app's package.json (its version is the store version)
  */
@@ -20,7 +31,11 @@ function withEnvironment(base, pkg) {
     name: env === 'production' ? base.name : `${base.name} (${env})`,
     version: pkg.version,
     owner: process.env.EXPO_OWNER || undefined,
-    android: { ...base.android, package: `${base.android.package}${suffix}` },
+    android: {
+      ...base.android,
+      package: `${base.android.package}${suffix}`,
+      blockedPermissions: [...new Set([...(base.android.blockedPermissions ?? []), ...ALWAYS_BLOCKED])],
+    },
     ios: { ...base.ios, bundleIdentifier: `${base.ios.bundleIdentifier}${suffix}` },
     // An over-the-air update only reaches binaries with the same native fingerprint.
     runtimeVersion: { policy: 'fingerprint' },
@@ -31,4 +46,4 @@ function withEnvironment(base, pkg) {
   };
 }
 
-module.exports = { withEnvironment, ENVS };
+module.exports = { withEnvironment, ENVS, ALWAYS_BLOCKED };
