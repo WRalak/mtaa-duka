@@ -1,0 +1,16 @@
+# Keep build contexts small and free of secrets.
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+**/.expo
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.tmp
+design
+docs
+**/test-results
+**/playwright-report
+*.log

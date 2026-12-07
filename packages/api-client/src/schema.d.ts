@@ -32,6 +32,9 @@ export interface paths {
                             checks: {
                                 [key: string]: "ok" | "fail";
                             };
+                            version?: string;
+                            sha?: string;
+                            env?: string;
                         };
                     };
                 };
@@ -73,6 +76,9 @@ export interface paths {
                             checks: {
                                 [key: string]: "ok" | "fail";
                             };
+                            version?: string;
+                            sha?: string;
+                            env?: string;
                         };
                     };
                 };
@@ -88,6 +94,9 @@ export interface paths {
                             checks: {
                                 [key: string]: "ok" | "fail";
                             };
+                            version?: string;
+                            sha?: string;
+                            env?: string;
                         };
                     };
                 };
@@ -150,7 +159,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -220,7 +229,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -291,7 +300,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -310,7 +319,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -383,7 +392,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -466,7 +475,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -485,7 +494,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -566,7 +575,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -585,7 +594,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -667,7 +676,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -789,7 +798,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -808,7 +817,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -913,7 +922,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -970,7 +979,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -1029,7 +1038,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -1087,7 +1096,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -1242,7 +1251,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -1473,7 +1482,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
                                 message: string;
                                 requestId: string;
                                 details?: {

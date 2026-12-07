@@ -2,6 +2,7 @@ import type { ErrorRequestHandler, RequestHandler } from 'express';
 import { ZodError } from 'zod';
 import { AppError } from '../errors';
 import type { Logger } from '../logging/logger';
+import { captureError } from '../logging/monitoring';
 
 export const notFound: RequestHandler = (_req, _res, next) => next(new AppError('NOT_FOUND'));
 
@@ -20,6 +21,7 @@ export function errorHandler(logger: Logger): ErrorRequestHandler {
         { requestId: req.id, err: { message: err?.message, stack: err?.stack } },
         'unhandled error',
       );
+      captureError(err, { requestId: req.id });
       e = new AppError('INTERNAL');
     }
     res

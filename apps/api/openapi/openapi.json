@@ -51,6 +51,15 @@
                           "fail"
                         ]
                       }
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "sha": {
+                      "type": "string"
+                    },
+                    "env": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -93,6 +102,15 @@
                           "fail"
                         ]
                       }
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "sha": {
+                      "type": "string"
+                    },
+                    "env": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -126,6 +144,15 @@
                           "fail"
                         ]
                       }
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "sha": {
+                      "type": "string"
+                    },
+                    "env": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -283,7 +310,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -488,7 +516,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -734,7 +763,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -797,7 +827,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -989,7 +1020,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -1209,7 +1241,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -1272,7 +1305,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -1492,7 +1526,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -1555,7 +1590,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -1830,7 +1866,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -2091,7 +2128,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -2154,7 +2192,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -2321,7 +2360,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -2420,7 +2460,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -2551,7 +2592,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -2646,7 +2688,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -2934,7 +2977,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {
@@ -3704,7 +3748,8 @@
                             "PHONE_UNCHANGED",
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
-                            "ALREADY_STAFF"
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED"
                           ]
                         },
                         "message": {

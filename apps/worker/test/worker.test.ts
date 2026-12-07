@@ -70,3 +70,21 @@ describe('no automatic money movement (D-5, D-16, D-17, D-18)', () => {
     expect(code).not.toMatch(/fund_holds|release_hold|payouts|float_transfers|b2c/i);
   });
 });
+
+describe('heartbeat', () => {
+  it('writes the release with a TTL so monitoring can tell when the worker stops', async () => {
+    const url = process.env.TEST_REDIS_URL;
+    if (!url) return;
+    const { HEARTBEAT_KEY, startHeartbeat } = await import('../src/heartbeat');
+    const redis = new Redis(url);
+    const stop = startHeartbeat(redis, '1.0.0+abc', 1000);
+    await new Promise((r) => setTimeout(r, 100));
+    expect(JSON.parse((await redis.get(HEARTBEAT_KEY))!)).toMatchObject({ release: '1.0.0+abc' });
+    const ttl = await redis.pttl(HEARTBEAT_KEY);
+    expect(ttl).toBeGreaterThan(0);
+    expect(ttl).toBeLessThanOrEqual(3000);
+    stop();
+    await redis.del(HEARTBEAT_KEY);
+    await redis.quit();
+  });
+});

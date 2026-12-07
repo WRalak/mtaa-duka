@@ -6,6 +6,10 @@ import { ApprovalAction, ApprovalStatus, AppRole, StaffRole } from './enums';
 export const HealthResponse = z.object({
   status: z.enum(['ok', 'degraded']),
   checks: z.record(z.string(), z.enum(['ok', 'fail'])),
+  /** What is running: package version, git commit and deployment environment. */
+  version: z.string().optional(),
+  sha: z.string().optional(),
+  env: z.string().optional(),
 });
 
 export const MeResponse = z.object({

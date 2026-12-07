@@ -1,22 +1,29 @@
+import * as Sentry from '@sentry/node';
 import { Queue, Worker } from 'bullmq';
 import { Redis } from 'ioredis';
 import pino from 'pino';
-import { z } from 'zod';
+import { WorkerEnv } from './env';
+import { startHeartbeat } from './heartbeat';
 import { runApprovalEscalation } from './jobs/approval-escalation';
 import { createPool } from './lib/db';
 import { JOBS, QUEUES } from './queues';
 
-const env = z
-  .object({
-    DATABASE_URL: z.string().url(),
-    REDIS_URL: z.string().url(),
-    LOG_LEVEL: z.string().default('info'),
-  })
-  .parse(process.env);
+const env = WorkerEnv.parse(process.env);
+const release = `${env.APP_VERSION}+${env.GIT_SHA.slice(0, 12)}`;
+if (env.SENTRY_DSN) {
+  Sentry.init({
+    dsn: env.SENTRY_DSN,
+    environment: env.APP_ENV,
+    release: `mtaani-worker@${release}`,
+    dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false },
+    initialScope: { tags: { service: 'mtaani-worker' } },
+  });
+}
 
-const logger = pino({ level: env.LOG_LEVEL, base: { service: 'mtaani-worker' } });
+const logger = pino({ level: env.LOG_LEVEL, base: { service: 'mtaani-worker', release, appEnv: env.APP_ENV } });
 const db = createPool(env.DATABASE_URL);
 const connection = new Redis(env.REDIS_URL, { maxRetriesPerRequest: null });
+const stopHeartbeat = startHeartbeat(connection, release);
 
 const approvals = new Queue(QUEUES.approvals, { connection });
 await approvals.upsertJobScheduler(
@@ -34,13 +41,23 @@ const worker = new Worker(
   { connection, concurrency: 1 },
 );
 worker.on('completed', (job, result) => logger.info({ job: job.name, result }, 'job completed'));
-worker.on('failed', (job, err) => logger.error({ job: job?.name, err: err.message }, 'job failed'));
+worker.on('failed', (job, err) => {
+  logger.error({ job: job?.name, err: err.message }, 'job failed');
+  if (env.SENTRY_DSN) Sentry.captureException(err, { tags: { job: job?.name ?? 'unknown' } });
+});
 
+/** Graceful stop: finish the running job (BullMQ close waits), then release connections. Forced exit after 25 s. */
+let stopping = false;
 for (const sig of ['SIGINT', 'SIGTERM'] as const) {
   process.on(sig, async () => {
+    if (stopping) return;
+    stopping = true;
+    logger.info({ sig }, 'worker stopping');
+    setTimeout(() => process.exit(1), 25_000).unref();
+    stopHeartbeat();
     await worker.close();
     await approvals.close();
-    await Promise.all([db.end(), connection.quit()]);
+    await Promise.all([db.end(), connection.quit(), env.SENTRY_DSN ? Sentry.flush(2000) : undefined]);
     process.exit(0);
   });
 }

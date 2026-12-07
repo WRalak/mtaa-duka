@@ -24,6 +24,7 @@ const statusByCode: Record<ErrorCode, number> = {
   ACTIVE_ORDERS: 409,
   NOT_INVITED: 403,
   ALREADY_STAFF: 409,
+  UPGRADE_REQUIRED: 426,
 };
 
 /** Plain-language default messages. Clients rely on `code`; messages may be shown to staff. */
@@ -37,6 +38,7 @@ const defaultMessage: Partial<Record<ErrorCode, string>> = {
   ROLE_NOT_ALLOWED: 'Your role can’t decide this request.',
   APPROVAL_NOT_PENDING: 'This request has already been decided.',
   INTERNAL: 'Something went wrong on our side. Please try again.',
+  UPGRADE_REQUIRED: 'Please update the app to keep using Mtaani.',
   PHONE_IN_USE: 'That number already has a Mtaani account. Use another number or contact support.',
   PHONE_UNCHANGED: 'That is already your number.',
   ACTIVE_ORDERS: 'You can change your number once your current order is finished.',

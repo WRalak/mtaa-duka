@@ -17,3 +17,5 @@ packages/design-system/fonts/*.woff2
 !packages/design-system/fonts/.gitkeep
 next-env.d.ts
 *.tsbuildinfo
+test-results/
+playwright-report/
