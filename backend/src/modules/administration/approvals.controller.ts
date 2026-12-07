@@ -1,11 +1,12 @@
 import { ApprovalDecisionBody, ApprovalListQuery } from '@mtaani/validation';
 import type { RequestHandler } from 'express';
+import { decodeCursor, toPage } from '../../common/utils/pagination';
 import type { AppDeps } from '../../config/deps';
 import { executors } from './approval-executors';
 import { AppError } from '../../common/errors';
 import { ApprovalDecisionError, decideApproval, getApproval, listApprovals, type ApprovalRow } from './approvals.service';
 
-function view({ id: _id, ...rest }: ApprovalRow) {
+function view({ id: _id, cursorKey: _cursorKey, ...rest }: ApprovalRow & { cursorKey?: unknown }) {
   return rest;
 }
 
@@ -15,8 +16,13 @@ export function approvalsController(deps: AppDeps) {
   const list: RequestHandler = async (req, res) => {
     const q = ApprovalListQuery.parse(req.query);
     const a = req.auth!;
-    const items = await listApprovals(db, q.view, { userId: a.userId, staffRole: a.staffRole }, q.limit);
-    res.json({ items: (q.action ? items.filter((i) => i.action === q.action) : items).map(view) });
+    const rows = await listApprovals(db, q.view, { userId: a.userId, staffRole: a.staffRole }, {
+      limit: q.limit,
+      action: q.action,
+      after: decodeCursor(q.cursor, 2),
+    });
+    const page = toPage(rows, q.limit, (r) => r.cursorKey);
+    res.json({ items: page.items.map(view), nextCursor: page.nextCursor });
   };
   const get: RequestHandler = async (req, res) => {
     const row = await getApproval(db, String(req.params.ref));

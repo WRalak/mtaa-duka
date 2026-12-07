@@ -37,10 +37,14 @@ export const ApprovalView = z.enum([
   'requested_by_me',
 ]);
 
+/** Opaque keyset cursor: pass back a list response's `nextCursor` to get the next page. */
+export const PageCursor = z.string().max(512).optional();
+
 export const ApprovalListQuery = z.object({
   view: ApprovalView.default('waiting_for_me'),
   action: ApprovalAction.optional(),
   limit: z.coerce.number().int().min(1).max(100).default(50),
+  cursor: PageCursor,
 });
 
 export const Approval = z.object({

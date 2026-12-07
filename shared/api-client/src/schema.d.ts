@@ -256,6 +256,7 @@ export interface paths {
                     view?: "waiting_for_me" | "pending" | "escalated" | "approved" | "rejected" | "requested_by_me";
                     action?: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset";
                     limit?: number;
+                    cursor?: string;
                 };
                 header?: never;
                 path?: never;
@@ -288,6 +289,26 @@ export interface paths {
                                     [key: string]: unknown;
                                 };
                             }[];
+                            nextCursor: string | null;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
                         };
                     };
                 };

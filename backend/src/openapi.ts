@@ -43,7 +43,7 @@ registry.registerPath({
   tags: ['admin · approvals (A16)'],
   security: [{ [bearer.name]: [] }],
   request: { query: S.ApprovalListQuery },
-  responses: { 200: json(z.object({ items: z.array(S.Approval) })), 401: err, 403: err },
+  responses: { 200: json(z.object({ items: z.array(S.Approval), nextCursor: z.string().nullable() })), 400: err, 401: err, 403: err },
 });
 registry.registerPath({
   method: 'get',
