@@ -12,7 +12,9 @@ released to production yet (D-13, D-17). Format: newest first; dates are when wo
   expiry and re-upload (SP-8); R29–R30 rider application states (RP-2); A30 admin shops list (AP-1). Review pack and
   2× screenshots: `docs/design/slice-b-design-review.md`, `docs/design/previews/slice-b/`. No existing frame changed.
 - **Contribution margin (M-1):** owner's definition and a transparent, configurable method per order, %, category and
-  service area — `docs/product/contribution-margin.md`. Rates not supplied yet (M-1a); reporting is Slice I.
+  service area — `docs/product/contribution-margin.md`. Owner confirmed M-1a–M-1e (rates from actual charges with
+  source and effective dates, full delivery and service fees as revenue net of government taxes, apportioned category
+  costs, rider pay pending B-7). Rate inputs not supplied yet; reporting is Slice I.
 
 ### Changed
 - Decision register §0.11 (M-1…M-7): Roysambu stays proposed, entity name and WhatsApp stay configurable, Kiswahili

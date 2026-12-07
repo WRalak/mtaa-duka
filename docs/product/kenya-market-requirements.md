@@ -72,7 +72,7 @@ owner, legal or design input first).
 | Refunds | refunds ledger | F, I |
 | Repeat customers | orders per customer | I |
 | Revenue | commission + fees from the ledger | D, I |
-| Contribution margin | defined (M-1): platform revenue − variable operating costs, per order, %, category, area — [contribution-margin.md](contribution-margin.md); rates pending (M-1a) | I |
+| Contribution margin | defined (M-1): platform revenue − variable operating costs, per order, %, category, area — [contribution-margin.md](contribution-margin.md); rates from actual charges/invoices pending (M-1a); rider pay pending B-7 | I |
 
 All metrics are per service area and per period, so one neighbourhood can be judged before the next opens.
 

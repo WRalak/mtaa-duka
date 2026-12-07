@@ -220,10 +220,17 @@ From the owner's "Kenyan market product requirements" brief. Item-by-item status
 
 | ID | Decision | Applied in |
 |---|---|---|
-| M-1 | **Contribution margin = Platform revenue − Variable operating costs.** Included: shop commissions, delivery fees retained, rider payments, M-Pesa charges, SMS costs, refunds and compensation, delivery subsidies and promotions. Fixed overheads excluded. Reported per order, as a percentage, per category and per service area; transparent and configurable. Resolves N-21. Rates and three interpretation points stay open (M-1a–M-1d) | [contribution-margin.md](../product/contribution-margin.md); A14 (Slice I) |
+| M-1 | **Contribution margin = Platform revenue − Variable operating costs.** Included: shop commissions, delivery fees retained, rider payments, M-Pesa charges, SMS costs, refunds and compensation, delivery subsidies and promotions. Fixed overheads excluded. Reported per order, as a percentage, per category and per service area; transparent and configurable. Resolves N-21. Interpretation confirmed in M-1a–M-1e; the rate inputs and B-7 remain outstanding | [contribution-margin.md](../product/contribution-margin.md); A14 (Slice I) |
+| M-1a | **Rates:** no M-Pesa or SMS rate is invented or hardcoded. Actual M-Pesa charges and SMS provider invoices or tariffs are used once available. Rates are configurable, each with effective dates and a recorded source; provisional until verified; any figure using an estimated rate is labelled as such | contribution-margin.md §5 |
+| M-1b | **Delivery fees:** the full delivery fee retained by Mtaani is platform revenue; rider payments are a variable cost; rider pay is never subtracted twice | contribution-margin.md §2 |
+| M-1c | **Service fee:** the customer service fee retained by Mtaani is platform revenue. Taxes collected on behalf of the government are excluded | contribution-margin.md §2 |
+| M-1d | **Category split:** shared order costs are allocated by each category's share of the goods total. Original order-level costs stay visible; category amounts are labelled *apportioned*, not directly measured | contribution-margin.md §4 |
+| M-1e | **Rider pay** per order stays pending B-7. No invented rider payment figures; margins without it are labelled incomplete | contribution-margin.md §3 |
 | M-2 | **Roysambu stays the proposed pilot neighbourhood** until its boundary is approved (restates K-2, X-4) | P1 service areas; nothing seeded |
 | M-3 | **Legal entity name stays configurable** (`LEGAL_ENTITY_NAME`); nothing invented (restates X-2) | `shared/legal`, backend env |
 | M-4 | **WhatsApp support stays configurable** until the business number is supplied (A-12). The link is hidden while the number is empty; no number is invented | Help screens (Slice F); frames show `[A-12]` |
 | M-5 | **Kiswahili stays disabled** until reviewed translations exist. `profiles.locale` may hold `sw`, but the switch is hidden and no machine translation is shipped | C02, C38 |
 | M-6 | **Account deletion and data retention remain subject to Kenyan legal review.** The 30-day grace period (P-3) is a product behaviour, **not** legal approval of the retention policy. Legal documents stay marked *draft* until counsel approves them (X-1, X-3) | P1 deletion; legal reader banner |
 | M-7 | Slice B designs authorised: SP-1, SP-2, SP-7, SP-8, RP-2, AP-1, using the approved design system. **Implementation waits for the owner's approval of the frames** | S31–S37, R29–R30, A30 |
+
+M-2 to M-6 confirmed again by the owner on 2026-12-07 as recorded above. Slice B implementation still waits for the owner's explicit approval of the frames (M-7).
