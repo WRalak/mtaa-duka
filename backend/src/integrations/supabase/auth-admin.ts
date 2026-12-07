@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { AppError } from '../../common/errors';
+import { createPolicyFetch } from '../http';
 
 /** Server-only operations on Supabase Auth used by the API. Never exposed to clients. */
 export interface AuthAdmin {
@@ -12,7 +13,11 @@ export interface AuthAdmin {
 }
 
 export function createAuthAdmin(url: string, serviceRoleKey: string): AuthAdmin {
-  const sb = createClient(url, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  const sb = createClient(url, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    // Timeouts and safe retries: PUT/DELETE (ban, remove factor) may repeat; the invite POST never does.
+    global: { fetch: createPolicyFetch({ name: 'supabase-auth-admin' }) },
+  });
   return {
     async inviteUserByEmail(email, { redirectTo, fullName }) {
       const { data, error } = await sb.auth.admin.inviteUserByEmail(email, { redirectTo, data: { full_name: fullName } });

@@ -1,4 +1,5 @@
 import { AppError } from '../../common/errors';
+import { createPolicyFetch } from '../http';
 
 /** Outgoing SMS (critical notices, fallbacks). OTP codes are sent by Supabase Auth's send-SMS hook instead. */
 export interface SmsSender {
@@ -13,7 +14,7 @@ export interface AfricasTalkingConfig {
 
 /** Africa's Talking messaging API (D-9). `username: "sandbox"` targets the sandbox. */
 export class AfricasTalkingSms implements SmsSender {
-  constructor(private readonly cfg: AfricasTalkingConfig, private readonly fetchImpl: typeof fetch = fetch) {}
+  constructor(private readonly cfg: AfricasTalkingConfig, private readonly fetchImpl: typeof fetch = createPolicyFetch({ name: 'africastalking' })) {}
 
   async send(toE164: string, message: string): Promise<void> {
     const url = this.cfg.username === 'sandbox'
