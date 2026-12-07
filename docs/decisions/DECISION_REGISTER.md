@@ -45,14 +45,14 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 
 | Item | Pilot value | Status | Where |
 |---|---|---|---|
-| Commission | 8% flat, all categories | **Approved for pilot** (D-2) | `commission.rate_bp` (seeded) |
+| Commission | 8% flat, all categories | **Proposed pilot assumption, subject to merchant validation** (D-2, restated by K-6) | `commission.rate_bp` (seeded, configurable with approval) |
 | Float thresholds | Warning < 30% of 7-day forecast; Critical < 15% or < next 48 h approved payouts | **Approved as initial values** (D-18) | `float.thresholds` (seeded) |
 | Payments mode | Sandbox | **Approved** (D-17) until sign-off | `payments.mode` (seeded) |
 | Refund single-approver limit | KSh 2,000 (A15) | Design value; confirm (B-11) | `refunds.single_approver_limit_ksh` (seeded) |
 | Approval due time before escalation | 4 h | Proposal; confirm (N-3) | `approvals.due_seconds` (seeded) |
 | Delivery fee, distance charge, service fee | KSh 130 + 30/extra pickup + 20/km over 2 km; KSh 30 | Design placeholders — **not decided** (B-3) | not seeded |
 | Timeouts (request window, claim hold, quote validity, shop confirm, payment window) | 10 min / 3 min / 15 min / 2 min / ~10 min | Design placeholders — **not decided** (B-5) | not seeded |
-| Pilot area | **City: Nairobi — approved** (P-1). Neighbourhood boundaries: **pending approval** (B-1, A-8, X-4). Kileleshwa in the designs is a sample, not a decision | City decided; boundary pending | `public.cities` seeds Nairobi (`pilot`); **no service area is seeded or active** |
+| Pilot area | **City: Nairobi — approved** (P-1). **Proposed pilot neighbourhood: Roysambu** (K-2). Boundary: **pending approval** (B-1, A-8, X-4). Kileleshwa in the designs is a sample, not a decision | City decided; boundary pending | `public.cities` seeds Nairobi (`pilot`); **no service area is seeded or active** |
 | Rider pay | KSh 190 sample | Design placeholder — **not decided** (B-7) | not seeded |
 
 **Slice A rules adopted as pilot assumptions (2026-12-01, owner instruction "just build the apps"; recommendations from `docs/decisions/open-decisions.md` §10.7, to confirm after the pilot):**
@@ -75,6 +75,7 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 | L-3 | Cross-border transfer basis for the chosen region; any processing that must stay in Kenya; consent for sensitive (biometric) data | Counsel / DPO | Production project (D-13) |
 | L-4 | Tax: VAT on commission, service and delivery fees; eTIMS e-invoicing and receipt content; any withholding on payouts | Tax adviser | Receipts (CP-15), ledger accounts |
 | L-5 | Consent wording for identity documents, selfies, location and device signals | Counsel / DPO | Slice A–B screens |
+| L-6 | Pharmacy: what must be verified before a pharmacy can sell through Mtaani (premises licence, superintendent pharmacist, which products), and with which register (Pharmacy and Poisons Board) | Counsel | Pharmacy category (K-5) |
 | S-1 | Actual settlement path: how Paybill collections settle to Mtaani's bank account, timing and statements | Safaricom + bank | Float process (A20), reconciliation |
 | S-2 | B2C account set-up: shortcode, initiator, security credential, how the B2C float is funded from the bank, charges | Safaricom | Settlements (slice G) |
 | S-3 | Which statement channels and APIs are available (organisation portal exports, statement/transaction status APIs) for Paybill, B2C and bank | Safaricom + bank | Automated reconciliation |
@@ -95,6 +96,7 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 | A-8 | Pilot **neighbourhood** boundaries (GeoJSON) — city Nairobi decided (P-1); registered legal entity name; counsel-approved Terms and Privacy text | Going live in any area (X-4); publishing legal text (X-2, X-3) |
 | A-9 | Google Cloud project/billing for Maps; Firebase project; Expo/EAS and Play Console organisation access | Slices C, E; store builds |
 | A-10 | Is `mtaani.co.ke` registered, and who controls its DNS? Needed for `api.`, `admin.` and the `*.staging.` names (H-5) | Staging and production deploys |
+| A-12 | Mtaani's WhatsApp Business support number (K-7) | WhatsApp support links |
 | A-11 | Accounts for the approved hosting: Render workspace, Sentry organisation (EU), GitHub Environments with at least two production approvers (H-7) | First staging deploy |
 
 ## 0.5 Interpretations to confirm
@@ -196,4 +198,21 @@ behaves safely as described.
 | X-2 | **Registered legal entity name** | Owner | `LEGAL_ENTITY_NAME` empty → documents show "[Registered legal entity name — pending confirmation]" |
 | X-3 | **Final legal approval of Terms and Privacy** | Kenyan counsel | Served as `status: draft` with the draft banner; consent records the draft version. On approval: update `shared/legal`, set `LEGAL_STATUS = 'approved'`, bump `LEGAL_VERSIONS` |
 | X-4 | **Approved pilot neighbourhood boundary** | Owner | No area exists or is active; every customer sees C06 and can join the waitlist. Ops adds the approved polygon in admin and requests activation |
+
+## 0.10 Kenyan market requirements (2026-12-07)
+
+From the owner's "Kenyan market product requirements" brief. Item-by-item status and plan:
+[kenya-market-requirements.md](../product/kenya-market-requirements.md).
+
+| ID | Decision | Applied in |
+|---|---|---|
+| K-1 | **Kenya-first, request-first.** Not a generic international or catalogue-first app: customers describe needs, shops confirm and price, one combined order, one rider, several shops | Existing approved flows C08–C16; plan unchanged |
+| K-2 | Pilot: Kenya, KES, Nairobi; **proposed** neighbourhood **Roysambu** — boundary still requires approval (X-4) | P1 service areas; no area seeded |
+| K-3 | Pilot targets: **30 shops, 5–8 riders** | Pilot dashboard targets (A14, Slice I) |
+| K-4 | Launch categories in priority order: groceries; fruits & vegetables; butcheries; household essentials; drinking water; cooking gas. More later as data, without restructuring. Partly answers B-2 | Slice C categories |
+| K-5 | **Pharmacy** stays off until a regulatory verification is defined and recorded (L-6) | Slice B/C activation rules |
+| K-6 | Commission configurable; **8% is a proposed pilot assumption subject to merchant validation** (restates D-2's status) | `commission.rate_bp` |
+| K-7 | Localisation: +254 validation, KSh, English with Kiswahili readiness, M-Pesa, Kenyan addresses (estate, apartment, block, floor, house, landmark, GPS), SMS, WhatsApp support link | See the traceability doc; A-12 |
+| K-8 | Delivery fees transparent and configurable by service area and distance, shown before payment | P1 `service_areas` fee columns; C16 |
+| K-9 | Pilot reporting per area: shops onboarded/active, requests, completed/failed orders, shop response time, rider performance, delivery time, refunds, repeat customers, revenue, contribution margin (definition N-21) | A14 (Slice I) |
 

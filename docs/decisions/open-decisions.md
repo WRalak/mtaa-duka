@@ -10,7 +10,7 @@ B-3 (commission part) → D-2 · B-4 → D-3 · B-12 → D-4/D-5/D-16 · B-11 (p
 | ID | Decision | Design shows / context | Recommendation | Blocks |
 |---|---|---|---|---|
 | B-1 | **Partly decided (P-1, 2026-12-07): city Nairobi; areas are admin-configured polygons.** Still open: which neighbourhood(s) and their boundary polygons (X-4); radius copy (C05 says 3 km, config 2 km) | Kileleshwa in designs (sample only) | Supply the approved GeoJSON per neighbourhood; ops enters it in admin and requests activation | Going live |
-| B-2 | Launch categories and rules; "Eggs & milk", "Dry goods" mapping; pharmacy licence check | 8 categories; electronics off in A13 | Confirm list and names | B, C |
+| B-2 | **Partly decided (K-4, K-5):** launch list set. Still open: per-category rules and names ("Eggs & milk", "Dry goods" → which launch category); hardware and electronics (on A13, not in the launch list) stay off; pharmacy waits on L-6 | 8 categories on A13 | Map A13 names to the six; confirm rules | B, C |
 | B-3 | Delivery fee, distance charge (20 or 25/km), free distance, service fee | 130 + 30/extra pickup + 20/km over 2 km; service 30; A16 shows a pending change to 25 | Confirm values | C, D |
 | B-5 | Timeouts: request window and customer options, claim hold, quote validity, shop confirm after payment, payment window; what happens when each expires | 10 min / 3 min / 15 min / 2 min / ~10 min | Confirm, plus expiry outcomes | C, D, E |
 | B-6 | Cancellation & refund policy: cancel after payment? refund-request window after delivery; who pays if no rider after packing; shop liability gross or net of commission | C25 auto-refund after 5 min; S15 implies net | Decide each | E, F |
@@ -83,5 +83,6 @@ See the decision register §0.3 for the full L-* and S-* list. **L-1 is launch-b
 | N-18 (pilot assumption adopted, register §0.2) | Staff passwords: minimum length; reset-link expiry; sign out other sessions on reset | A23, A25 | 12 characters + leaked-password check; 30 min links; yes |
 | N-19 (pilot assumption adopted, register §0.2) | Authenticator reset by a Super admin: needs a second approver? | A24, A26 | Yes (maker-checker) |
 | N-20 | Which admin pages each staff role can see (beyond Staff/Roles = Super admin) | all admin | Derive from the A15 matrix once confirmed (B-11) |
+| N-21 | Contribution margin for pilot reporting (K-9): which variable costs count (rider pay, M-Pesa charges, SMS, refunds absorbed, promotions) and per order or per area | A14 | Define with finance before Slice I |
 
 N-13 (NativeWind) is closed: adopted with the repository structure (ADR 0001).

@@ -24,6 +24,7 @@ Safaricom arrangements are resolved (D-17). Feature slices start after their scr
 | [TESTING_STRATEGY](development/TESTING_STRATEGY.md) | Test layers, tools, rules, how to run |
 | [CHANGELOG](../CHANGELOG.md) | What changed, newest first |
 | [DECISION_REGISTER](decisions/DECISION_REGISTER.md) | Approved decisions, pilot assumptions, legal/Safaricom items, owner inputs |
+| [Kenyan market requirements](product/kenya-market-requirements.md) | The Kenya brief mapped to what exists, the slice that builds the rest, and what it waits on |
 
 ## By section
 
