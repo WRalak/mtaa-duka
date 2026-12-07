@@ -24,6 +24,29 @@ export function destructiveStatements(sql) {
   return DESTRUCTIVE.filter(([re]) => re.test(code)).map(([, what]) => what);
 }
 
+/**
+ * A migration moved to MIGRATIONS from another folder (e.g. infrastructure/supabase/migrations → supabase/migrations,
+ * ADR 0004) shows up as "added" in a rename-blind diff. It is not new if the base branch had a file with the same name
+ * (relative to its migrations folder) and identical content. `baseFiles` maps that relative name to its blob hash.
+ */
+export function withoutMoves(changes, baseFiles, headHash) {
+  return changes.filter((c) => {
+    if (c.status !== 'A' || !c.path.startsWith(`${MIGRATIONS}/`)) return true;
+    const rel = c.path.slice(MIGRATIONS.length + 1);
+    return !(rel in baseFiles && baseFiles[rel] === headHash(c.path));
+  });
+}
+
+/** Paths of the base branch's migrations, wherever its migrations folder was, keyed by name relative to that folder. */
+export function baseMigrationFiles(lsTreeOutput) {
+  const files = {};
+  for (const line of lsTreeOutput.split('\n')) {
+    const m = /^\S+ blob (\w+)\t(?:.*\/)?supabase\/migrations\/((?:down\/)?[^/]+\.sql)$/.exec(line);
+    if (m) files[m[2]] = m[1];
+  }
+  return files;
+}
+
 /** @param changes array of { status: 'A'|'M'|'D'|'R', path } relative to the repo root */
 export function checkMigrationChanges(changes, readFile, existingNames) {
   const problems = [];
@@ -53,9 +76,12 @@ export function checkMigrationChanges(changes, readFile, existingNames) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const base = process.argv[2] ?? 'origin/main';
   const root = execFileSync('git', ['rev-parse', '--show-toplevel']).toString().trim();
-  const diff = execFileSync('git', ['diff', '--name-status', '--no-renames', `${base}...HEAD`, '--', MIGRATIONS], { cwd: root }).toString().trim();
-  const changes = diff ? diff.split('\n').map((l) => { const [status, path] = l.split('\t'); return { status: status[0], path }; }) : [];
-  const existing = execFileSync('git', ['ls-tree', '--name-only', `${base}`, `${MIGRATIONS}/`], { cwd: root }).toString().trim().split('\n').map((p) => p.split('/').pop());
+  const git = (...args) => execFileSync('git', args, { cwd: root }).toString().trim();
+  const diff = git('diff', '--name-status', '--no-renames', `${base}...HEAD`, '--', MIGRATIONS);
+  const all = diff ? diff.split('\n').map((l) => { const [status, path] = l.split('\t'); return { status: status[0], path }; }) : [];
+  const baseFiles = baseMigrationFiles(git('ls-tree', '-r', base));
+  const changes = withoutMoves(all, baseFiles, (p) => git('rev-parse', `HEAD:${p}`));
+  const existing = Object.keys(baseFiles).filter((n) => !n.startsWith('down/'));
   const read = (p) => { try { return readFileSync(join(root, p), 'utf8'); } catch { return null; } };
   const problems = checkMigrationChanges(changes, read, existing.filter((n) => /^\d{4}_.*\.sql$/.test(n)));
   if (problems.length) {

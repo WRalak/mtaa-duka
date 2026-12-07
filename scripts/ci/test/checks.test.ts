@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain ESM scripts without type declarations
-import { checkMigrationChanges, destructiveStatements, MIGRATIONS } from '../src/check-migrations.mjs';
+import { baseMigrationFiles, checkMigrationChanges, destructiveStatements, MIGRATIONS, withoutMoves } from '../src/check-migrations.mjs';
 // @ts-expect-error plain ESM scripts without type declarations
 import { missingPaths, workspaceDeps } from '../src/check-workflow-paths.mjs';
 // @ts-expect-error plain ESM scripts without type declarations
@@ -60,6 +60,15 @@ describe('migration rules', () => {
     expect(checkMigrationChanges([{ status: 'A', path: add }, { status: 'A', path: down }], read({ [add]: 'create table x (id int);', [down]: '' }), existing)).toEqual([]);
     const skip = `${MIGRATIONS}/0007_x.sql`;
     expect(checkMigrationChanges([{ status: 'A', path: skip }], read({ [skip]: 'select 1;' }), existing).join()).toMatch(/expected number 0005.*down/);
+  });
+  it('a migration moved to another folder unchanged is not new; an edited one is', () => {
+    const base = baseMigrationFiles(
+      ['100644 blob aaa\tinfrastructure/supabase/migrations/0001_core.sql', '100644 blob bbb\tinfrastructure/supabase/migrations/down/0001_core.down.sql', '100644 blob ccc\tREADME.md'].join('\n'),
+    );
+    expect(base).toEqual({ '0001_core.sql': 'aaa', 'down/0001_core.down.sql': 'bbb' });
+    const moved = [{ status: 'A', path: `${MIGRATIONS}/0001_core.sql` }, { status: 'A', path: `${MIGRATIONS}/down/0001_core.down.sql` }];
+    expect(withoutMoves(moved, base, (p: string) => (p.endsWith('down.sql') ? 'bbb' : 'aaa'))).toEqual([]);
+    expect(withoutMoves(moved, base, () => 'edited')).toEqual(moved);
   });
   it('destructive statements need a contract-step note', () => {
     expect(destructiveStatements('alter table t drop column c; -- drop table y')).toEqual(['DROP']);
