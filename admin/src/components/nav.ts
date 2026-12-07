@@ -1,4 +1,5 @@
 // Generated from docs/design/screens/F-A16.dc.html (approved sidebar); hrefs follow the repository route layout.
+// P1 adds App versions (A28) and Privacy requests (A29); their frames await approval.
 export interface NavItem {
   label: string;
   href: string;
@@ -178,6 +179,13 @@ export const opsNav: NavGroup[] = [
         slice: 'F',
         iconPaths: '<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/>',
       },
+      {
+        label: 'Privacy requests',
+        href: '/privacy-requests',
+        screen: 'A29',
+        slice: 'P1',
+        iconPaths: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12h6"/>',
+      },
     ],
   },
   {
@@ -224,6 +232,13 @@ export const opsNav: NavGroup[] = [
         slice: 'A',
         iconPaths:
           '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+      },
+      {
+        label: 'App versions',
+        href: '/releases',
+        screen: 'A28',
+        slice: 'P1',
+        iconPaths: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v6M9 10l3 3 3-3"/>',
       },
     ],
   },

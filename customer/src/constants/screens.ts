@@ -1,6 +1,6 @@
 /** Route → design screen IDs (docs/product/screen-register.md). */
 export const routeScreens = {
-  "index": "C07",
+  "index": "C07 (C06 when outside every active service area)",
   "orders": "C29",
   "help": "C33",
   "me": "C38",
@@ -12,5 +12,7 @@ export const routeScreens = {
   "location": "C05",
   "estate": "CP-1 (pending design)",
   "me/phone": "C42",
-  "me/phone-code": "C43"
+  "me/phone-code": "C43",
+  "me/privacy": "C44–C46 (CP-13)",
+  "legal": "C47 (CP-14)"
 } as const;

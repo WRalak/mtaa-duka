@@ -26,7 +26,7 @@ const Later = () => <Badge label="Soon" />;
 /**
  * C38 Profile & settings. Data saver and SMS updates are saved to the profile through the API.
  * Language stays English until the Kiswahili copy is supplied; saved places (slice C), M-Pesa numbers (slice D),
- * notifications, privacy, terms and account deletion (B-14, B-18) follow later.
+ * notifications follow later. Privacy, Terms and Delete account open CP-13 / CP-14 (B-14, B-18).
  */
 export default function MeScreen() {
   const { session, me, api, refreshMe, signOut } = useAuth();
@@ -82,9 +82,9 @@ export default function MeScreen() {
         <Row label="Notifications" right={<Later />} />
       </Card>
       <Card>
-        <Row label="Privacy & my data" right={<Later />} />
-        <Row label="Terms" right={<Later />} />
-        <Row label="Delete account" right={<Later />} />
+        <Row label="Privacy & my data" onPress={() => router.push('/me/privacy')} />
+        <Row label="Terms" onPress={() => router.push({ pathname: '/legal', params: { id: 'terms' } })} />
+        <Row label="Delete account" onPress={() => router.push('/me/privacy')} />
       </Card>
       <Button label="Log out" kind="secondary" onPress={() => void signOut()} />
       <Text variant="caption" color="ink3" style={{ textAlign: 'center' }}>Mtaani {Constants.expoConfig?.version ?? ''}</Text>

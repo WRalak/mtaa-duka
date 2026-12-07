@@ -8,8 +8,7 @@ export default function PhoneScreen() {
     <PhoneEntry
       title="What’s your phone number?"
       intro="We’ll send a 6-digit code by SMS. Use your M-Pesa line so paying is one tap."
-      termsUrl={process.env.EXPO_PUBLIC_TERMS_URL}
-      privacyUrl={process.env.EXPO_PUBLIC_PRIVACY_URL}
+      onOpenLegal={(id) => router.push({ pathname: '/legal', params: { id } })}
       onSend={async (phone) => {
         const r = await sendCode(phone);
         if (!r.error) router.push({ pathname: '/code', params: { phone } });

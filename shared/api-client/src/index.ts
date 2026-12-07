@@ -9,10 +9,12 @@ export interface ClientOptions {
   getAccessToken: () => Promise<string | null>;
   /** Mobile apps only: `X-Client` value, e.g. `customer/1.2.0 (34) android` (API version gate, logs). */
   clientHeader?: string;
+  /** Called when the API answers 426 (this build is below the minimum supported version): the app shows its update screen. */
+  onUpgradeRequired?: () => void;
 }
 
 /** Typed client generated from backend/openapi/openapi.json. Regenerate with `pnpm openapi`. */
-export function createMtaaniClient({ baseUrl, getAccessToken, clientHeader }: ClientOptions) {
+export function createMtaaniClient({ baseUrl, getAccessToken, clientHeader, onUpgradeRequired }: ClientOptions) {
   const client = createClient<paths>({ baseUrl });
   const auth: Middleware = {
     async onRequest({ request }) {
@@ -20,6 +22,10 @@ export function createMtaaniClient({ baseUrl, getAccessToken, clientHeader }: Cl
       if (t) request.headers.set('authorization', `Bearer ${t}`);
       if (clientHeader) request.headers.set('x-client', clientHeader);
       return request;
+    },
+    onResponse({ response }) {
+      if (response.status === 426) onUpgradeRequired?.();
+      return response;
     },
   };
   client.use(auth);

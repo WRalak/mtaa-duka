@@ -14,7 +14,7 @@ export const PERMISSIONS = {
   'audit.view_all': ['super_admin', 'fraud_investigator'],
   /** Decide requests that passed their due time (D-6 escalation). */
   'approvals.decide_escalated': ['super_admin'],
-  /** Create and edit service areas, request activation, deactivate at once (API /v1/admin/service-areas, admin /areas). */
+  /** Create and edit service areas, request activation, deactivate at once (API /v1/admin/service-areas, admin /neighbourhoods, A13 / A27). */
   'service_areas.manage': ['super_admin', 'ops_manager'],
   /** Propose app version rules: minimum, latest, store link, message (API /v1/admin/app-releases, admin /releases). */
   'app_releases.manage': ['super_admin', 'ops_manager'],
@@ -64,7 +64,7 @@ export const PAGE_PERMISSIONS: Record<string, Permission> = {
   '/staff': 'staff.manage',
   '/staff/invite': 'staff.manage',
   '/roles': 'staff.manage',
-  '/areas': 'service_areas.manage',
+  '/neighbourhoods': 'service_areas.manage',
   '/releases': 'app_releases.manage',
   '/privacy-requests': 'privacy_requests.view',
 };
