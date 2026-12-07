@@ -46,7 +46,7 @@ export default async function PrivacyRequestsPage() {
         <div className="min-w-0 flex-[1_1_380px]">
           <Panel title="What is kept after deletion" aside={<Badge tone="warn">Periods awaiting Kenyan counsel</Badge>}>
             <ul className="m-0 flex flex-col gap-1.5 px-[34px] py-4 text-sm">
-              <li>Payments, refunds and M-Pesa records</li><li>Tax and commission records</li><li>Fraud and investigation records</li><li>Dispute records</li><li>Audit log of staff actions</li>
+              <li>Payment, refund and payout records</li><li>Fraud, risk and security records</li><li>Disputes and complaints</li><li>What the person agreed to, and when</li><li>Security log of account actions</li>
             </ul>
             <p className="m-0 px-[18px] pb-4 text-xs text-ink-3">Kept with restricted access, linked to an id with no name or phone. Periods are set by law and await legal confirmation (docs/legal/DATA_RETENTION.md).</p>
           </Panel>

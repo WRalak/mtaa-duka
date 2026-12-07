@@ -209,3 +209,27 @@ and approved (D-19), its blocking decisions are answered (D-15), and the previou
 | G-2 | The default branch is `claude/eloquent-hypatia-lfokax`; there is no `main`, so deploy workflows (`push: branches: [main]`) never run after a merge | High (release) | Blocked by external decision | Rename the default branch to `main` (Settings → Branches) |
 | G-3 | GitGuardian incidents for the old CI Postgres password remain on past commits (a throwaway test password, never a real credential) | Low | Blocked by external decision | Mark them as false positives / test credentials in GitGuardian |
 
+## 10. P1 status (2026-12-07, branch `claude/dreamy-fermat-jd5pe2`)
+
+Built on the owner's "P1 blocker decisions" and "pilot location decision" (register §0.8). **Every feature is
+implemented and tested. P1 is complete except for the four external approvals (X-1…X-4) and the design approvals**;
+until those arrive the system runs safely as listed.
+
+| Item | Built and tested | Tests | Status |
+|---|---|---|---|
+| Service areas (B-1, A-8, P-1, P-2) | Nairobi seeded as pilot city; neighbourhood polygons with validation (closed, not self-intersecting, ≤ 5,000 points, valid coordinates, no overlap with active areas); create/edit/activate (maker-checker)/deactivate; per-area fees, hours, pause; coverage check; waitlist with SMS when an area opens; admin `/neighbourhoods` | `backend/test/p1.test.ts`, `shared/utils/test/geo.test.ts` (incl. property tests), `admin/tests/service-areas.test.ts`, `customer/tests/coverage.test.tsx` | Complete · **blocked from going live by X-4** (no boundary approved, so no area is active) |
+| C06 Area not served | Shown from Home when outside every active area; live area names from the API; waitlist toggle; "Deliver somewhere else" | `customer/tests/coverage.test.tsx` | Complete · neighbourhood name and map held back until A-9 |
+| Account deletion and export (B-14, P-3) | All three apps: typed confirmation, 30-day grace (DB-enforced), cancel, erase/anonymise at the end via the API scheduler with retries, kept categories, guard trigger, SMS notice, JSON export, admin A29 | `backend/test/p1.test.ts`; `{customer,shop,rider}/tests/privacy.test.tsx` | Complete · **periods pending X-1**; unpaid shop/rider balance check waits for Slice G |
+| Terms and Privacy (B-18, P-4) | Drafts covering the 12 topics; served by the API with `status: draft`; in-app reader with draft banner; sign-up links open it; consent records the draft version | `shared/legal/test`, `backend/test/p1.test.ts`, `customer/tests/legal.test.tsx` | Complete as drafts · **X-2 entity name, X-3 counsel approval** |
+| Mandatory updates (H-8, P-5) | Per-app, per-platform policy with approval; public release check; app blocks below the minimum, offers optional updates, handles a failed store open, reacts to any 426; rider hold during a job | `backend/test/deployment.test.ts`, `backend/test/p1.test.ts`, `customer/tests/release.test.tsx`, `admin/tests/service-areas.test.ts` | Complete · gate off until a policy is approved |
+| Designs | C44–C49, S27–S30, R25–R28, A27–A29 | — | **Awaiting approval** |
+
+Checks on the final commit: typecheck 16/16 packages, tests 14/14 packages (backend 14 files against Postgres,
+customer 36, shop 9, rider 9, admin 13), lint clean, admin production build, workflow-path check.
+
+**Still needed for Google Play (not in the P1 brief):** a public web page where people can ask for account deletion
+without the app. It needs a design and a hosting choice; tracked in the Google Play guide.
+
+**Not verified here:** the mobile flows on a device (Maestro needs an emulator build) and the store redirect on real
+phones. The export's share sheet and the update screen's store link should be checked on Android before release.
+

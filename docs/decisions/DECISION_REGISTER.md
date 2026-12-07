@@ -52,7 +52,7 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 | Approval due time before escalation | 4 h | Proposal; confirm (N-3) | `approvals.due_seconds` (seeded) |
 | Delivery fee, distance charge, service fee | KSh 130 + 30/extra pickup + 20/km over 2 km; KSh 30 | Design placeholders — **not decided** (B-3) | not seeded |
 | Timeouts (request window, claim hold, quote validity, shop confirm, payment window) | 10 min / 3 min / 15 min / 2 min / ~10 min | Design placeholders — **not decided** (B-5) | not seeded |
-| Pilot area | Kileleshwa | Assumed in designs — **not decided** (B-1) | not seeded |
+| Pilot area | **City: Nairobi — approved** (P-1). Neighbourhood boundaries: **pending approval** (B-1, A-8, X-4). Kileleshwa in the designs is a sample, not a decision | City decided; boundary pending | `public.cities` seeds Nairobi (`pilot`); **no service area is seeded or active** |
 | Rider pay | KSh 190 sample | Design placeholder — **not decided** (B-7) | not seeded |
 
 **Slice A rules adopted as pilot assumptions (2026-12-01, owner instruction "just build the apps"; recommendations from `docs/decisions/open-decisions.md` §10.7, to confirm after the pilot):**
@@ -64,7 +64,7 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 | N-18 Staff passwords | 12 characters minimum with letters and digits; reset link 24 h (same Supabase limit); other sessions signed out after a reset | `config.toml`; A25 |
 | N-19 Authenticator reset | Maker-checker (`staff.mfa_reset`) | API + A16 |
 
-**Copy held back in the built screens** (the approved frames state rules that are still open): C05 omits "within 3 km" (B-1, DI-4); R01 omits "paid daily" (B-7); S01 omits "Daily" from payouts (B-8); C02 and C38 omit the Kiswahili switch until the Kiswahili copy is supplied; C04/R24 omit "Call me with the code instead" (no voice-code provider connected); Terms/Privacy links open only once `EXPO_PUBLIC_TERMS_URL` / `EXPO_PUBLIC_PRIVACY_URL` are set (B-18).
+**Copy held back in the built screens** (the approved frames state rules that are still open): C05 omits "within 3 km" (B-1, DI-4); R01 omits "paid daily" (B-7); S01 omits "Daily" from payouts (B-8); C02 and C38 omit the Kiswahili switch until the Kiswahili copy is supplied; C04/R24 omit "Call me with the code instead" (no voice-code provider connected). Terms/Privacy links open the in-app reader (CP-14), which shows the **draft** text with a draft banner (B-18). **C06** (P1): the heading says "We’re not in your area yet" instead of naming the customer's neighbourhood, and the map is left out — both need reverse geocoding and maps (A-9); the live area names come from the API, never from the frame; "Own a shop here?" shows only when `EXPO_PUBLIC_SHOP_APP_URL` is set.
 
 ## 0.3 Needs legal or Safaricom confirmation
 
@@ -92,7 +92,7 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 | A-5 | App icons and splash artwork for the three apps | Store builds |
 | A-6 | Supabase organisation access and a person in Kenya to run the region benchmark | Region decision (D-20) |
 | A-7 | Names of at least **two** finance-authorised staff (maker and separate approver) and the first Super admin | Maker-checker in production; float top-ups |
-| A-8 | Pilot boundary (GeoJSON), legal entity name, Terms and Privacy text | Slices A, C (B-1, B-18) |
+| A-8 | Pilot **neighbourhood** boundaries (GeoJSON) — city Nairobi decided (P-1); registered legal entity name; counsel-approved Terms and Privacy text | Going live in any area (X-4); publishing legal text (X-2, X-3) |
 | A-9 | Google Cloud project/billing for Maps; Firebase project; Expo/EAS and Play Console organisation access | Slices C, E; store builds |
 | A-10 | Is `mtaani.co.ke` registered, and who controls its DNS? Needed for `api.`, `admin.` and the `*.staging.` names (H-5) | Staging and production deploys |
 | A-11 | Accounts for the approved hosting: Render workspace, Sentry organisation (EU), GitHub Environments with at least two production approvers (H-7) | First staging deploy |
@@ -149,7 +149,7 @@ decision; Q-10 (ADR 0004) moved the applications to five top-level folders, so c
 | H-5 | Staging at `api.staging.` / `admin.staging.mtaani.co.ke` | Waits on A-10 |
 | H-6 | Sentry as error tracking and uptime | [monitoring](../../infrastructure/monitoring/README.md) |
 | H-7 | Production deploys need GitHub Environment approval by a second person (at least two approvers) | Waits on A-11 |
-| H-8 | Minimum-supported app version gate (426) with three update screens, designed before Slice C ships to stores | API gate built and off; screens CP-17, SP-10, RP-12 pending design |
+| H-8 | Minimum-supported app version gate (426) with three update screens, designed before Slice C ships to stores | P1: per-app, per-platform policies (`app_release_policies`, admin A28, maker-checker); `/v1/public/app-release`; update screens built in all three apps (frames C48, S30, R28 await approval). Gate stays off until a policy is approved |
 | H-9 | Android first; iOS profiles kept ready | EAS profiles, mobile workflows |
 | H-10 | Staging Supabase project now, fake data only, in the region the benchmark favours | Waits on A-6 / A-11 |
 | Q-9 | ~~npm workspaces instead of pnpm~~ (owner's choice, 2026-12-07). **Superseded by Q-10** the same day: back to pnpm | — |
@@ -157,4 +157,43 @@ decision; Q-10 (ADR 0004) moved the applications to five top-level folders, so c
 
 **Deferred:** mobile error tracking (`@sentry/react-native`) needs a DSN and a native build to verify; it is added
 before the first store release.
+
+## 0.8 P1 blocker decisions (approved 2026-12-07)
+
+The owner's "P1 blocker decisions" and "pilot location decision" instructions. What is decided is listed here;
+what still needs someone outside the team is in §0.9. Nothing below invents a boundary, a legal name or a
+retention period.
+
+| ID | Decision | Implemented in |
+|---|---|---|
+| P-1 | **Pilot city: Nairobi, Kenya.** Service areas are neighbourhood polygons configured in admin — never city names, never a radius check, never all of Nairobi as one zone. Expansion to more neighbourhoods and other Kenyan cities needs no code change (a city row, then areas) | `supabase/migrations/0005_*` (`cities`, `service_areas`); `@mtaani/utils` `geo.ts`; API `/v1/admin/service-areas`, `/v1/coverage`; admin `/neighbourhoods` (A13 / A27) |
+| P-2 | **Service areas (B-1, A-8):** create, draw or upload a boundary, edit, activate (maker-checker), deactivate (immediate, reasoned), check delivery coordinates, per-area delivery charges and ordering hours, a pause switch, multiple areas. Customers outside every active area see C06. Mobile apps hold no boundaries | Same; customer `(tabs)/index.tsx` → C06 |
+| P-3 | **Account deletion and export (B-14)** in all three apps from profile settings: signed-in, typed confirmation, **30-day grace period**, cancellable; personal data erased or anonymised at the end; financial, tax, fraud, dispute, consent and audit records kept with restricted access; every request and its status recorded; JSON export on demand | `account_deletion_requests`, `data_export_requests`; API `/v1/me/deletion`, `/v1/me/export`; scheduler; screens C44–C46, S27–S29, R25–R27; admin A29 |
+| P-4 | **Terms and Privacy (B-18):** product name **Mtaani**. The legal entity name is configurable and shows "pending confirmation" until set. Draft Terms and Privacy Policy cover the 12 required topics and are marked **draft — awaiting Kenyan legal review** everywhere they appear | `shared/legal`; API `/v1/public/legal/:id`; env `LEGAL_ENTITY_NAME`; reader C47 |
+| P-5 | **Mandatory updates (H-8):** independent minimum per app (and platform). The API returns installed, minimum, latest, whether mandatory, store link and message. Below the minimum the app is blocked (CP-17, SP-10, RP-12); optional updates offered; failed store opens handled | `app_release_policies`; `/v1/public/app-release`; `ReleaseGate` in `@mtaani/auth`; admin A28 |
+
+**New pilot assumptions under B-11** (who approves what; confirm after the pilot):
+
+| Item | Pilot rule | Where |
+|---|---|---|
+| Activating a service area | Operations manager or Super admin, not the requester | `CHECKER_ROLES['service_area.activate']` |
+| Changing a live area (boundary, fees, hours, limits) | Finance manager or Super admin, with a reason | `CHECKER_ROLES['service_area.change']` |
+| Changing an app version rule | Operations manager or Super admin | `CHECKER_ROLES['app_release.change']` |
+| Who manages areas and version rules | Operations manager, Super admin | `service_areas.manage`, `app_releases.manage` |
+| Who sees privacy requests | Customer support, Super admin (ids masked) | `privacy_requests.view` |
+| Deactivating an area | Immediate, no second approver (stopping is always safe), reason logged | API `deactivate` |
+| Deletion retries | Up to 5 attempts, then marked failed for an engineer | `processDueDeletions` |
+| Shops and riders with unpaid balances | Deletion is to be blocked until paid out — **hook in place, rule built with Slice G** | `deletionBlockers` |
+
+## 0.9 External approval dependencies (P1)
+
+P1 is built and tested; these four items are outside the team's control. Until each is resolved the system
+behaves safely as described.
+
+| ID | Dependency | Who | Until resolved |
+|---|---|---|---|
+| X-1 | **Final legal retention periods** for each kept category | Kenyan counsel | Apps say "Period set by law — awaiting legal confirmation"; kept records are never deleted. Proposed periods: [DATA_RETENTION.md](../legal/DATA_RETENTION.md) |
+| X-2 | **Registered legal entity name** | Owner | `LEGAL_ENTITY_NAME` empty → documents show "[Registered legal entity name — pending confirmation]" |
+| X-3 | **Final legal approval of Terms and Privacy** | Kenyan counsel | Served as `status: draft` with the draft banner; consent records the draft version. On approval: update `shared/legal`, set `LEGAL_STATUS = 'approved'`, bump `LEGAL_VERSIONS` |
+| X-4 | **Approved pilot neighbourhood boundary** | Owner | No area exists or is active; every customer sees C06 and can join the waitlist. Ops adds the approved polygon in admin and requests activation |
 

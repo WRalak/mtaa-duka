@@ -44,9 +44,11 @@ that has not run on staging.
 ## API and app compatibility
 
 - `/v1` changes are additive only; CI blocks breaking changes against the last `backend@` release (oasdiff).
-- Old app versions keep working. When an app version must stop working, publish `clients.min_supported` (through
-  config approval) — older apps then receive `426 UPGRADE_REQUIRED`. This stays off until the update screens
-  CP-17, SP-10 and RP-12 are designed and shipped (D-19, H-8).
+- Old app versions keep working. When an app version must stop working, set its minimum in admin → App versions
+  (A28) for that app and platform; a second person approves it, and older builds then receive
+  `426 UPGRADE_REQUIRED` and show the update screen (CP-17, SP-10, RP-12). Riders are blocked only after their
+  current job. Make sure the new version is live in the store first. With no policy the gate is off. (The earlier
+  `clients.min_supported` config key is no longer read.)
 - Database changes follow expand → migrate → contract ([DATABASE_SCHEMA.md](../database/DATABASE_SCHEMA.md)), so
   the previous API version keeps working during and after a migration and can be rolled back to.
 

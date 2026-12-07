@@ -25,6 +25,9 @@ client by design (safe to expose).
 | `GOOGLE_MAPS_API_KEY` | **yes** | Slice C | Server key, restricted to the API |
 | `SENTRY_DSN`, `SENTRY_TRACES_SAMPLE_RATE` | | optional | Error tracking (EU) |
 | `API_DOCS_ENABLED` | | optional | Swagger UI; default on outside production |
+| `LEGAL_ENTITY_NAME` | | until confirmed: empty | Registered legal entity named in Terms and Privacy (B-18). **Not confirmed (X-2): leave empty**; the documents then show "pending confirmation" |
+| `SUPPORT_CONTACT`, `DATA_PROTECTION_CONTACT` | | optional | Contacts shown in the legal documents; empty shows "pending confirmation" |
+| `SCHEDULER_INTERVAL_MINUTES` | | default 10 | API scheduler for account deletions after the grace period and waitlist SMS; `0` turns it off (run it on one instance only if you scale out — jobs use `skip locked`, so two are safe but wasteful) |
 
 ## Backend worker — `backend/` (same image, Render env group `mtaani-backend-worker-<env>`)
 
@@ -54,7 +57,7 @@ rule and bundle scan enforce it).
 |---|---|---|
 | `EXPO_PUBLIC_API_URL` | public | API base URL of the environment |
 | `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` | public | Phone sign-in |
-| `EXPO_PUBLIC_TERMS_URL`, `EXPO_PUBLIC_PRIVACY_URL` | public | Published legal texts (empty until B-18) |
+| `EXPO_PUBLIC_SHOP_APP_URL` | public | Customer app only: store link for "Own a shop here?" on C06; empty hides that card |
 | `APP_ENV` | build-time | App name suffix and package id (`.staging`, `.dev`), channel |
 | `EAS_PROJECT_ID`, `EXPO_OWNER` | build-time | EAS project and OTA update URL |
 

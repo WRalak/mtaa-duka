@@ -33,7 +33,7 @@ Status key: ✅ Complete · 🟡 In progress · ❌ Missing · ⛔ Blocked by an
 
 | Guideline | What it means here | Customer | Shop | Rider |
 |---|---|---|---|---|
-| 5.1.1(v) **Account deletion** | Users who can create an account must be able to start deleting it *in the app* (not just "email us"). Retention of financial records is allowed and must be explained. | ❌ (B-14) | ❌ | ❌ |
+| 5.1.1(v) **Account deletion** | Users who can create an account must be able to start deleting it *in the app* (not just "email us"). Retention of financial records is allowed and must be explained. | ✅ (P1; periods pending X-1) | ✅ | ✅ |
 | 5.1.1 **Privacy policy** link in the app and in App Store Connect | | ⛔ B-18 | ⛔ B-18 | ⛔ B-18 |
 | 5.1.1 / 5.1.2 **Permission purpose strings** specific to the feature | Customer: `NSLocationWhenInUseUsageDescription` and the temporary full-accuracy string only; no "Always" location, no motion, no camera | ✅ (tested) | ✅ none requested | ✅ none requested |
 | **App Privacy** ("nutrition label") in App Store Connect | Phone number, location (customer), purchases/orders (and crash data once crash reporting exists) — linked to identity | ❌ | ❌ | ❌ |
@@ -56,7 +56,7 @@ Status key: ✅ Complete · 🟡 In progress · ❌ Missing · ⛔ Blocked by an
 
 | App | Can be submitted? | Main gaps |
 |---|---|---|
-| Customer | No | Flows still shells; account deletion; privacy policy; privacy manifest; iOS pipeline; store assets |
+| Customer | No | Flows still shells; privacy policy approval (X-3); privacy manifest; iOS pipeline; store assets |
 | Shop | No | As above |
 | Rider | No | As above |
 

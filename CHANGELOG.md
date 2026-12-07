@@ -4,6 +4,25 @@ Repository-level history. Each application also has its own version (`<app>/pack
 (`backend@x.y.z`, `admin@x.y.z`, `customer@x.y.z`, `shop@x.y.z`, `rider@x.y.z`); nothing has been
 released to production yet (D-13, D-17). Format: newest first; dates are when work landed on the development branch.
 
+## 2026-12-07 — P1: accounts, service areas, legal drafts, mandatory updates
+
+### Added
+- **Service areas (B-1, A-8):** Nairobi as pilot city; neighbourhood polygons (GeoJSON, validated) managed in admin
+  `/neighbourhoods` with maker-checker activation and live changes; coverage check; C06 with waitlist and SMS when an
+  area opens. No boundary is seeded or active (X-4).
+- **Account deletion and export (B-14):** all three apps, 30-day cancellable grace period, scheduled erasure on the
+  API, kept categories with restricted access, JSON export, admin privacy requests page. Retention periods proposed
+  for counsel in `docs/legal/DATA_RETENTION.md` (X-1).
+- **Terms and Privacy drafts (B-18):** `shared/legal`, served at `/v1/public/legal/:id`, in-app reader with a draft
+  banner; entity name configurable and shown as pending (X-2, X-3).
+- **Mandatory updates (H-8):** per-app, per-platform policies (admin `/releases`, approval required),
+  `/v1/public/app-release`, update screens and optional-update sheet in all three apps.
+- Design frames C44–C49, S27–S30, R25–R28, A27–A29 (awaiting approval).
+### Changed
+- The version gate reads `app_release_policies` instead of `clients.min_supported`.
+- Sign-up Terms/Privacy links open the in-app reader; `EXPO_PUBLIC_TERMS_URL` / `EXPO_PUBLIC_PRIVACY_URL` removed.
+- Shop and rider profile tabs gain account rows (privacy, legal, log out) until S21 / R19 are built.
+
 ## 2026-12-07 — P0: production-readiness groundwork
 
 ### Fixed

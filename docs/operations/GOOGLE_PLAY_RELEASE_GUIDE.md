@@ -31,7 +31,7 @@ Status key: ✅ Complete · 🟡 In progress · ❌ Missing · ⛔ Blocked by an
 | Declaration | Customer | Shop | Rider |
 |---|---|---|---|
 | **Privacy policy URL** (public, names the legal entity) | ⛔ B-18 | ⛔ B-18 | ⛔ B-18 |
-| **Account deletion**: in-app path **and** a web link that works without the app | ❌ (B-14 retention rules needed) | ❌ | ❌ |
+| **Account deletion**: in-app path **and** a web link that works without the app | In-app ✅ (P1); web link ❌ — needs a public page (not built; no approved design) | In-app ✅; web ❌ | In-app ✅; web ❌ |
 | **Data safety** form: phone number, precise/approximate location (customer only), order history, crash data once mobile crash reporting is added (not in the apps yet) | ❌ draft once flows exist | ❌ | ❌ |
 | **Location permission**: foreground only, requested at the moment of need with an explanation; no background location (blocked in the manifest, tested in `customer/tests/permissions.test.ts`) | ✅ (C-location flow still to build) | n/a — no location permission | n/a — no location permission yet |
 | **Financial features** declaration (payments via M-Pesa) | ⛔ money movement disabled until regulatory and Safaricom approvals | ⛔ | ⛔ |
@@ -77,8 +77,8 @@ publish anything until it is renamed.
 
 | App | Can be submitted? | Main gaps |
 |---|---|---|
-| Customer | No | Most flows still shells; account deletion; privacy policy; data safety; store assets |
-| Shop | No | Most flows still shells; account deletion; privacy policy; store assets |
-| Rider | No | Most flows still shells; account deletion; privacy policy; store assets |
+| Customer | No | Most flows still shells; web account-deletion link; privacy policy approval (X-3); data safety; store assets |
+| Shop | No | Most flows still shells; web account-deletion link; privacy policy approval (X-3); store assets |
+| Rider | No | Most flows still shells; web account-deletion link; privacy policy approval (X-3); store assets |
 
 See `docs/decisions/reviews/2026-12-07-production-readiness-assessment.md` for the full assessment.
