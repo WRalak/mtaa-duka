@@ -1,5 +1,6 @@
 import { APP_ENVS } from '@mtaani/constants';
 import { z } from 'zod';
+import { parseCostRates, RateConfigError } from '../modules/reporting/rates';
 
 const optional = z.string().min(1).optional();
 
@@ -57,6 +58,18 @@ const Env = z
     SCHEDULER_INTERVAL_MINUTES: z.coerce.number().int().min(0).max(1440).default(10),
     /** Swagger UI at /docs and the contract at /openapi.json. Defaults to on outside production. */
     API_DOCS_ENABLED: z.enum(['true', 'false']).optional(),
+    /**
+     * Contribution-margin cost rates (M-1a): supplied per environment by the owner, never hardcoded or set in admin.
+     * Optional: when a rate is missing, margins that need it are reported as incomplete, naming the variable.
+     * Format and examples: docs/development/ENVIRONMENT_VARIABLES.md. Server-only; never sent to clients or logs.
+     */
+    CM_MPESA_COLLECTION_FEES: optional,
+    CM_MPESA_PAYOUT_FEES: optional,
+    CM_SMS_UNIT_COST: optional,
+    CM_OTHER_PROVIDER_FEES_PER_ORDER: optional,
+    CM_RATES_SOURCE: optional,
+    CM_RATES_EFFECTIVE_FROM: optional,
+    CM_RATES_STATUS: z.enum(['provisional', 'verified']).optional(),
   })
   .refine((e) => e.SUPABASE_JWT_SECRET || e.SUPABASE_JWKS_URL, {
     message: 'Set SUPABASE_JWT_SECRET or SUPABASE_JWKS_URL',
@@ -70,7 +83,17 @@ const Env = z
   .refine((e) => e.APP_ENV !== 'production' || !/localhost|127\.0\.0\.1/.test(e.CORS_ORIGINS + e.ADMIN_URL), {
     message: 'production must not point at localhost (CORS_ORIGINS, ADMIN_URL)',
   })
-  .transform((e) => ({ ...e, apiDocsEnabled: e.API_DOCS_ENABLED ? e.API_DOCS_ENABLED === 'true' : e.APP_ENV !== 'production' }));
+  .transform((e, ctx) => {
+    let costRates;
+    try {
+      costRates = parseCostRates(e);
+    } catch (err) {
+      // The message names the variable and the expected format, never the value.
+      ctx.addIssue({ code: 'custom', message: err instanceof RateConfigError ? err.message : 'invalid CM_ rate configuration' });
+      return z.NEVER;
+    }
+    return { ...e, costRates, apiDocsEnabled: e.API_DOCS_ENABLED ? e.API_DOCS_ENABLED === 'true' : e.APP_ENV !== 'production' };
+  });
 
 export type Env = z.infer<typeof Env>;
 

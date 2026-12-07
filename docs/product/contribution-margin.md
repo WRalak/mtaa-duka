@@ -1,8 +1,8 @@
 # Contribution margin — pilot reporting method
 
 Status: **definition approved by the owner (2026-12-07, M-1); interpretation points confirmed (M-1a–M-1d).**
-Rates are not supplied yet and rider pay is pending B-7. Reporting is built in Slice I (A14 Analytics & reports).
-Nothing here is implemented yet.
+Rates are supplied by the owner through environment variables (M-1a) and are not set yet; rider pay is pending B-7.
+The calculation is implemented (`backend/src/modules/reporting/`); the report screens and data feed are Slice I (A14).
 
 ## 1. Definition (owner's words)
 
@@ -68,33 +68,34 @@ only; sums use the unrounded amounts.
 Failed and cancelled orders are included: their costs (SMS, M-Pesa reversal charges, compensation) are real variable
 costs, often with no revenue.
 
-## 5. Rates (M-1a)
+## 5. Rates (M-1a) — environment variables
 
-**No rate is invented or hardcoded.** Actual charges come first: M-Pesa charges as recorded on each transaction, and
-SMS costs from the provider's invoices or tariff. A configured rate is used only where an actual figure is not on the
-record.
+**No rate is invented or hardcoded, and none is set in the admin dashboard.**
+- **Who supplies them:** the owner, per environment, as backend environment variables. The full list and format are
+  in [ENVIRONMENT_VARIABLES.md](../development/ENVIRONMENT_VARIABLES.md#contribution-margin-rates).
+- **What wins:** actual charges come first — M-Pesa charges recorded on each transaction, and SMS invoice amounts.
+  A rate is used only where a record has no actual figure.
 
-Each rate is a platform setting, changed through the existing maker-checker approval with audit. Each version
-records:
-
-| Field | Meaning |
+| Variable | Line |
 |---|---|
-| value | the rate or tiered table |
-| effective from / to | dates the version applies to (EAT) |
-| source | the document it came from: Safaricom tariff or contract, SMS provider invoice or tariff (reference and date) |
-| status | **provisional** until verified against actual charges or invoices, then **verified** |
-| proposed by / approved by | maker-checker record |
+| `CM_MPESA_COLLECTION_FEES` | C2, customer payments (tiered) |
+| `CM_MPESA_PAYOUT_FEES` | C2, payouts and refunds (tiered; shared by order share of each transfer) |
+| `CM_SMS_UNIT_COST` | C3 |
+| `CM_OTHER_PROVIDER_FEES_PER_ORDER` | other per-order provider costs, if any are declared |
+| `CM_RATES_SOURCE`, `CM_RATES_EFFECTIVE_FROM` | where the rates came from and from when they apply (required once any rate is set) |
+| `CM_RATES_STATUS` | `provisional` until verified against actual charges or invoices, then `verified` |
 
-| Key | Meaning |
-|---|---|
-| `cm.mpesa.c2b_charge` | Charge Mtaani bears on a customer STK payment, if any |
-| `cm.mpesa.b2c_charge` | Charge per payout or refund sent by B2C (tiered by amount) |
-| `cm.sms.cost_per_message_minor` | Cost of one SMS |
+**Missing or out-of-date rates:**
+- While a rate is blank, the line that needs it is *missing*, never zero.
+- The order is marked **incomplete**, and the report names the variable to set.
+- Orders completed before `CM_RATES_EFFECTIVE_FROM` are treated the same way for estimated lines.
 
-- **None has a value yet.** While a rate is empty, the line that needs it is shown as *missing*, never as zero.
-- A figure that used a provisional rate is labelled *estimated (provisional rate)*. Totals show the estimated part
-  separately ("of which estimated: KSh …").
-- Reports state which rate version and source each figure used.
+**Arithmetic:** integer cents throughout; percentages are parts per million; half-up integer rounding. The calculator
+is `backend/src/modules/reporting/contribution-margin.ts`.
+
+**Labels:** a figure that used a rate is labelled *estimated*, with the rate status.
+
+**Confidentiality:** these values are server-only. They never reach apps, API responses, logs or the admin dashboard.
 
 ## 6. Transparency rules
 
@@ -109,6 +110,6 @@ records:
 
 | ID | What is needed | Owner |
 |---|---|---|
-| M-1a (inputs) | Safaricom M-Pesa charges applicable to Mtaani's accounts; the SMS provider's tariff or invoices | Finance |
+| M-1a (inputs) | Values for the `CM_*` variables per environment, from Safaricom charges and SMS invoices or tariffs | Owner |
 | B-7 | Rider pay rules — C1 stays pending until then | Owner |
 | — | Which taxes Mtaani collects on behalf of the government, and on which lines | Accountant |

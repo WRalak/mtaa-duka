@@ -4,6 +4,15 @@ Repository-level history. Each application also has its own version (`<app>/pack
 (`backend@x.y.z`, `admin@x.y.z`, `customer@x.y.z`, `shop@x.y.z`, `rider@x.y.z`); nothing has been
 released to production yet (D-13, D-17). Format: newest first; dates are when work landed on the development branch.
 
+## 2026-12-07 — Contribution-margin rates from environment variables (M-1a)
+
+### Added
+- Backend `CM_*` environment variables for M-Pesa collection and payout charges, SMS unit cost and other per-order
+  provider fees, with source, effective date and provisional/verified status. Validated at start-up; server-only.
+- `backend/src/modules/reporting/`: decimal-safe contribution-margin calculator (per order, %, category with
+  apportioned shared costs, service area). Missing rates and pending rider pay (B-7) mark margins incomplete and name
+  what is missing; nothing is assumed to be zero. 14 tests.
+
 ## 2026-12-07 — Slice B designs (awaiting approval) and reporting definition
 
 ### Added
