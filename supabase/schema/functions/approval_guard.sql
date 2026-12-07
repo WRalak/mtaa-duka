@@ -1,4 +1,4 @@
--- Readable copy of a function defined in infrastructure/supabase/migrations. Edit the migration; a test checks they match.
+-- Readable copy of a function defined in supabase/migrations. Edit the migration; a test checks they match.
 create or replace function app.approval_guard() returns trigger language plpgsql as $$
 begin
   if tg_op = 'DELETE' then raise exception 'approval requests cannot be deleted' using errcode = 'P0001'; end if;

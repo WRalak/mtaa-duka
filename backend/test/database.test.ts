@@ -7,7 +7,7 @@ import { queryAudit, recordAudit, verifyAuditChain } from '../src/modules/audit-
 import {
   ApprovalDecisionError, decideApproval, escalateOverdue, getApproval, listApprovals, requestApproval as createApproval,
 } from '../src/modules/administration/approvals.service';
-import { createAuthUser, resetTestDatabase, testDatabaseUrl } from '@mtaani/supabase/testing';
+import { createAuthUser, resetTestDatabase, testDatabaseUrl } from '@mtaani/supabase-client/testing';
 
 let db: Db;
 const amina = randomUUID(); // finance manager (maker)

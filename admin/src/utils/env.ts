@@ -5,7 +5,7 @@ import { parseAppEnv } from '@mtaani/constants';
  * built once and promoted from staging to production. Values are read lazily so `next build` needs no secrets.
  */
 function need(name: string, value: string | undefined): string {
-  if (!value) throw new Error(`${name} is not set (see apps/admin-web/.env.example)`);
+  if (!value) throw new Error(`${name} is not set (see admin/.env.example)`);
   return value;
 }
 export const supabaseUrl = () => need('SUPABASE_URL', process.env.SUPABASE_URL);

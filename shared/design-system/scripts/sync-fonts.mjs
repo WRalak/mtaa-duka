@@ -1,5 +1,5 @@
 // Regenerates src/fonts.manifest.ts from the Satoshi files present in ../fonts.
-// Run after adding the owner-supplied files: npm run fonts:sync -w @mtaani/design-system
+// Run after adding the owner-supplied files: pnpm --filter @mtaani/design-system fonts:sync
 import { readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

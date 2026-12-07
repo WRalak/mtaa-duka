@@ -8,35 +8,35 @@ on:
     branches: [main]
     tags: ['admin@*'] # path filters do not apply to tag pushes
     paths:
-      - 'apps/admin-web/**'
-      - 'packages/api-client/**'
-      - 'packages/config/**'
-      - 'packages/constants/**'
-      - 'packages/design-system/**'
-      - 'packages/permissions/**'
-      - 'packages/shared-utils/**'
-      - 'packages/types/**'
-      - 'packages/validation/**'
-      - 'package-lock.json'
+      - 'admin/**'
+      - 'shared/api-client/**'
+      - 'shared/config/**'
+      - 'shared/constants/**'
+      - 'shared/design-system/**'
+      - 'shared/permissions/**'
+      - 'shared/utils/**'
+      - 'shared/types/**'
+      - 'shared/validation/**'
+      - 'pnpm-lock.yaml'
       - '.github/workflows/deploy-admin.yml'
-      - 'infrastructure/docker/admin-web.Dockerfile'
+      - 'infrastructure/docker/admin.Dockerfile'
       - '.dockerignore'
       - '.github/workflows/_container-release.yml'
       - '.github/actions/setup/**'
   pull_request:
     paths:
-      - 'apps/admin-web/**'
-      - 'packages/api-client/**'
-      - 'packages/config/**'
-      - 'packages/constants/**'
-      - 'packages/design-system/**'
-      - 'packages/permissions/**'
-      - 'packages/shared-utils/**'
-      - 'packages/types/**'
-      - 'packages/validation/**'
-      - 'package-lock.json'
+      - 'admin/**'
+      - 'shared/api-client/**'
+      - 'shared/config/**'
+      - 'shared/constants/**'
+      - 'shared/design-system/**'
+      - 'shared/permissions/**'
+      - 'shared/utils/**'
+      - 'shared/types/**'
+      - 'shared/validation/**'
+      - 'pnpm-lock.yaml'
       - '.github/workflows/deploy-admin.yml'
-      - 'infrastructure/docker/admin-web.Dockerfile'
+      - 'infrastructure/docker/admin.Dockerfile'
       - '.dockerignore'
       - '.github/workflows/_container-release.yml'
       - '.github/actions/setup/**'
@@ -55,12 +55,12 @@ jobs:
     secrets: inherit
     with:
       app: admin
-      package: '@mtaani/admin-web'
-      dir: apps/admin-web
-      dockerfile: infrastructure/docker/admin-web.Dockerfile
+      package: '@mtaani/admin'
+      dir: admin
+      dockerfile: infrastructure/docker/admin.Dockerfile
       service_var: RENDER_SERVICE_ADMIN
       health_path: '/api/health'
       base_url_var: 'ADMIN_BASE_URL'
-      scan_dirs: 'apps/admin-web/.next/static'
+      scan_dirs: 'admin/.next/static'
       target: ${{ github.event_name == 'pull_request' && 'verify' || ((github.ref_type == 'tag' || inputs.environment == 'production') && 'production' || 'staging') }}
       ref: ${{ github.ref_type == 'tag' && github.ref_name || inputs.ref || '' }}

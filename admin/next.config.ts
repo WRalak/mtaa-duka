@@ -8,8 +8,8 @@ import type { NextConfig } from 'next';
  */
 const config: NextConfig = {
   output: 'standalone',
-  outputFileTracingRoot: join(import.meta.dirname, '..', '..'),
-  transpilePackages: ['@mtaani/constants', '@mtaani/design-system', '@mtaani/permissions', '@mtaani/shared-utils', '@mtaani/types'],
+  outputFileTracingRoot: join(import.meta.dirname, '..'),
+  transpilePackages: ['@mtaani/constants', '@mtaani/design-system', '@mtaani/permissions', '@mtaani/utils', '@mtaani/types'],
   poweredByHeader: false,
   async headers() {
     return [

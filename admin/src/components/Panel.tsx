@@ -1,4 +1,4 @@
-import { formatKsh } from '@mtaani/shared-utils';
+import { formatKsh } from '@mtaani/utils';
 
 export function Panel({
   title,

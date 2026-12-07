@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createAuthUser, resetTestDatabase, testDatabaseUrl } from '@mtaani/supabase/testing';
+import { createAuthUser, resetTestDatabase, testDatabaseUrl } from '@mtaani/supabase-client/testing';
 import { Queue, QueueEvents, Worker } from 'bullmq';
 import { Redis } from 'ioredis';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { runApprovalEscalation } from '../src/jobs/approval-escalation';
-import { createPool, type Db } from '../src/lib/db';
-import { JOBS } from '../src/queues';
+import { runApprovalEscalation } from '../../src/jobs/approval-escalation';
+import { createPool, type Db } from '../../src/database/db';
+import { JOBS } from '../../src/jobs/queues';
 
 let db: Db;
 beforeAll(async () => {
@@ -62,7 +62,7 @@ describe('approval-escalation', () => {
 
 describe('no automatic money movement (D-5, D-16, D-17, D-18)', () => {
   it('no worker code touches holds, payouts, float or B2C', () => {
-    const dir = join(import.meta.dirname, '..', 'src');
+    const dir = join(import.meta.dirname, '..', '..', 'src', 'jobs');
     const code = readdirSync(dir, { recursive: true })
       .filter((f) => String(f).endsWith('.ts'))
       .map((f) => readFileSync(join(dir, String(f)), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ''))
@@ -75,7 +75,7 @@ describe('heartbeat', () => {
   it('writes the release with a TTL so monitoring can tell when the worker stops', async () => {
     const url = process.env.TEST_REDIS_URL;
     if (!url) return;
-    const { HEARTBEAT_KEY, startHeartbeat } = await import('../src/heartbeat');
+    const { HEARTBEAT_KEY, startHeartbeat } = await import('../../src/jobs/heartbeat');
     const redis = new Redis(url);
     const stop = startHeartbeat(redis, '1.0.0+abc', 1000);
     await new Promise((r) => setTimeout(r, 100));

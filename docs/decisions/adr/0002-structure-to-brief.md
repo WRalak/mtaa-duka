@@ -1,6 +1,6 @@
 # ADR 0002 · Repository structure aligned with the owner's brief
 
-- **Status:** accepted 2026-12-07 (Q-1…Q-8 approved by the owner). Supersedes the layout parts of ADR 0001.
+- **Status:** accepted 2026-12-07 (Q-1…Q-8 approved by the owner). Supersedes the layout parts of ADR 0001. Folder names superseded by [ADR 0004](0004-five-top-level-applications.md) the same day.
 - **Context:** the owner's architecture brief named a tree (`apps/*-mobile`, `admin-web`, `packages/validation`,
   `shared-utils`, `permissions`, `auth`, `constants`, `design-system`, `infrastructure/`, `docs/` sections and 14
   named documents). The repository had the same responsibilities under other names

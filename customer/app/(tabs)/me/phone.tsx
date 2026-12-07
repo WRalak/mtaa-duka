@@ -1,6 +1,6 @@
 import { apiErrorCode, apiErrorMessage, sendCodeError, useAuth } from '@mtaani/auth';
 import { Button, Card, PhoneInput, Text, Toast } from '@mtaani/design-system/native';
-import { formatPhone } from '@mtaani/shared-utils';
+import { formatPhone } from '@mtaani/utils';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';

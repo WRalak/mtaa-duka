@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { colors, fontStatus, nativeFontFamily, radii, riderVariant, risk, tailwindPreset } from '../src/tokens';
 
-const css = readFileSync(join(import.meta.dirname, '../../../design/mtaani.css'), 'utf8');
+const css = readFileSync(join(import.meta.dirname, '../../../docs/design/mtaani.css'), 'utf8');
 const root = css.match(/:root\{([^}]*)\}/)?.[1] ?? '';
 const cssVar = (name: string) =>
   root
@@ -11,7 +11,7 @@ const cssVar = (name: string) =>
     ?.trim()
     .toUpperCase();
 
-describe('tokens match design/mtaani.css', () => {
+describe('tokens match docs/design/mtaani.css', () => {
   it.each([
     ['g900', colors.green900],
     ['g800', colors.green800],

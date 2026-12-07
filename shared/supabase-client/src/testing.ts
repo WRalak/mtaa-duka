@@ -5,7 +5,7 @@ import type pg from 'pg';
 type Db = pg.Pool | pg.Client;
 
 const repoRoot = join(import.meta.dirname, '..', '..', '..');
-const migrationsDir = join(repoRoot, 'infrastructure', 'supabase', 'migrations');
+const migrationsDir = join(repoRoot, 'supabase', 'migrations');
 
 /**
  * TEST ONLY: recreate the public/app schemas and apply every migration in order on plain Postgres.
@@ -14,7 +14,7 @@ const migrationsDir = join(repoRoot, 'infrastructure', 'supabase', 'migrations')
 export async function resetTestDatabase(db: Db): Promise<void> {
   await db.query(`drop schema if exists public cascade; drop schema if exists app cascade; drop schema if exists auth cascade;
                   create schema public; grant all on schema public to public;`);
-  await db.query(readFileSync(join(repoRoot, 'infrastructure', 'supabase', 'tests', 'supabase-shim.sql'), 'utf8'));
+  await db.query(readFileSync(join(repoRoot, 'supabase', 'tests', 'supabase-shim.sql'), 'utf8'));
   for (const f of readdirSync(migrationsDir)
     .filter((x) => x.endsWith('.sql'))
     .sort()) {
@@ -26,7 +26,7 @@ export function testDatabaseUrl(): string {
   const url = process.env.TEST_DATABASE_URL;
   if (!url)
     throw new Error(
-      'TEST_DATABASE_URL is not set. Run `npm run db:test:start` and export the printed variables.',
+      'TEST_DATABASE_URL is not set. Run `pnpm db:test:start` and export the printed variables.',
     );
   return url;
 }

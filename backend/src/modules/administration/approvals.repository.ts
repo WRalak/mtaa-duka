@@ -81,7 +81,7 @@ export async function listApprovals(q: Queryable, view: ApprovalView, me: { user
   return res.rows.map(map);
 }
 
-/** Calls the shared SQL function (infrastructure/supabase/schema/functions/escalate_overdue_approvals.sql), also used by the worker. */
+/** Calls the shared SQL function (supabase/schema/functions/escalate_overdue_approvals.sql), also used by the worker. */
 export async function escalateOverdue(q: Queryable, now = new Date()): Promise<string[]> {
   const res = await q.query<{ ref: string }>('select public.escalate_overdue_approvals($1) as ref', [now]);
   return res.rows.map((r) => r.ref);

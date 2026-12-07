@@ -9,7 +9,7 @@ Safaricom arrangements are resolved (D-17). Feature slices start after their scr
 | Document | What it holds |
 |---|---|
 | [README](../README.md) | What Mtaani is, how to run it |
-| [PROJECT_STRUCTURE](architecture/PROJECT_STRUCTURE.md) | Repository layout and the rules that keep apps independent |
+| [PROJECT_STRUCTURE](architecture/PROJECT_STRUCTURE.md) | The five applications, `shared/`, `supabase/`, and the rules that keep applications independent |
 | [SYSTEM_ARCHITECTURE](architecture/SYSTEM_ARCHITECTURE.md) | Components as built, security controls, environments, quality gates |
 | [DATABASE_SCHEMA](database/DATABASE_SCHEMA.md) | Tables as built: purpose, relationships, protections; migration rules |
 | [API_DOCUMENTATION](api/API_DOCUMENTATION.md) | Contract, conventions, endpoints |
@@ -32,6 +32,6 @@ Safaricom arrangements are resolved (D-17). Feature slices start after their scr
 | `api/` | [API requirements](api/api-requirements.md) · [Screen → endpoint map](api/screen-endpoint-map.md) |
 | `security/` | [Hosting & data protection](security/hosting-data-protection.md) (region review, KDPA points) |
 | `operations/` | [Region benchmark](operations/region-benchmark.md) · [monitoring](../infrastructure/monitoring/README.md) |
-| `decisions/` | [Open decisions](decisions/open-decisions.md) · ADRs [0001](decisions/adr/0001-repository-structure.md), [0002](decisions/adr/0002-structure-to-brief.md), [0003](decisions/adr/0003-independent-deployment.md) · reviews: [architecture inspection](decisions/reviews/2026-12-07-architecture-inspection.md), [deployment proposal](decisions/reviews/2026-12-07-deployment-architecture-proposal.md) |
+| `decisions/` | [Open decisions](decisions/open-decisions.md) · ADRs [0001](decisions/adr/0001-repository-structure.md), [0002](decisions/adr/0002-structure-to-brief.md), [0003](decisions/adr/0003-independent-deployment.md), [0004](decisions/adr/0004-five-top-level-applications.md) · reviews: [architecture inspection](decisions/reviews/2026-12-07-architecture-inspection.md), [deployment proposal](decisions/reviews/2026-12-07-deployment-architecture-proposal.md), [five-app restructure plan](decisions/reviews/2026-12-07-five-app-restructure-plan.md) |
 
-Designs (source of truth for appearance): [`design/`](../design/README.md).
+Designs (source of truth for appearance): [`docs/design/`](design/README.md).

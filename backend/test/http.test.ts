@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { createAuthUser } from '@mtaani/supabase/testing';
+import { createAuthUser } from '@mtaani/supabase-client/testing';
 import type { Db } from '../src/database/db';
 import { recordAudit } from '../src/modules/audit-logs/audit.repository';
 import { requestApproval as createApproval } from '../src/modules/administration/approvals.service';

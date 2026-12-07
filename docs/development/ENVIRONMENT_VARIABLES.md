@@ -1,13 +1,13 @@
 # Environment variables
 
-Each deployable has its **own** configuration; there is no shared `.env`. Templates are the `.env.example` file in
-each app. Real staging and production values live only in the secret store named below, separately per environment.
+Each application has its **own** configuration; there is no shared `.env`. Templates are the `.env.example` file in
+each of `customer/`, `shop/`, `rider/`, `admin/` and `backend/`. Real staging and production values live only in the secret store named below, separately per environment.
 The API and worker validate their configuration at start-up and refuse to start when it is wrong.
 
 **Secret** = must never appear in a mobile app, browser bundle, log or this repository. **Public** = bundled into a
 client by design (safe to expose).
 
-## API — `apps/api` (Render env group `mtaani-api-<env>`)
+## Backend API — `backend/` (Render env group `mtaani-backend-api-<env>`)
 
 | Variable | Secret | Required | Purpose |
 |---|---|---|---|
@@ -26,12 +26,13 @@ client by design (safe to expose).
 | `SENTRY_DSN`, `SENTRY_TRACES_SAMPLE_RATE` | | optional | Error tracking (EU) |
 | `API_DOCS_ENABLED` | | optional | Swagger UI; default on outside production |
 
-## Worker — `apps/worker` (Render env group `mtaani-worker-<env>`)
+## Backend worker — `backend/` (same image, Render env group `mtaani-backend-worker-<env>`)
 
-`APP_ENV`, `APP_VERSION`, `GIT_SHA`, `DATABASE_URL` (secret), `REDIS_URL` (secret), `LOG_LEVEL`, `SENTRY_DSN`.
-Deliberately no service-role key and no payment credentials.
+`APP_ENV`, `APP_VERSION`, `GIT_SHA`, `DATABASE_URL` (secret), `REDIS_URL` (secret), `LOG_LEVEL`, `SENTRY_DSN`, validated
+by `backend/src/config/worker-env.ts`. Deliberately no service-role key and no payment credentials: the worker service
+gets its own smaller env group even though it runs the API's image. Locally both read `backend/.env`.
 
-## Admin — `apps/admin-web` (Render env group `mtaani-admin-<env>`)
+## Admin — `admin/` (Render env group `mtaani-admin-<env>`)
 
 All read **on the server at runtime**; the browser receives only the Supabase URL and anon key through the page.
 There are no `NEXT_PUBLIC_*` variables (lint rule), so one image serves staging and production.
@@ -44,7 +45,7 @@ There are no `NEXT_PUBLIC_*` variables (lint rule), so one image serves staging 
 | `SENTRY_DSN` | | Server error tracking |
 | `APP_VERSION`, `GIT_SHA` | | Set by the image |
 
-## Mobile apps — `apps/{customer,shop,rider}-mobile` (EAS environments `preview` = staging, `production`)
+## Mobile apps — `customer/`, `shop/`, `rider/` (EAS environments `preview` = staging, `production`)
 
 Everything prefixed `EXPO_PUBLIC_` is compiled into the app and readable by anyone: **public values only** (lint
 rule and bundle scan enforce it).
@@ -76,4 +77,4 @@ rule and bundle scan enforce it).
 
 ## Local tests
 
-`TEST_DATABASE_URL`, `TEST_REDIS_URL` (root `.env.example`; `npm run db:test:start` provides both).
+`TEST_DATABASE_URL`, `TEST_REDIS_URL` (root `.env.example`; `pnpm db:test:start` provides both).

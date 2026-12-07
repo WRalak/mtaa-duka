@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { Writable } from 'node:stream';
-import { createAuthUser, resetTestDatabase, testDatabaseUrl } from '@mtaani/supabase/testing';
+import { createAuthUser, resetTestDatabase, testDatabaseUrl } from '@mtaani/supabase-client/testing';
 import { SignJWT } from 'jose';
 import { createApp } from '../src/app';
 import { loadEnv } from '../src/config/env';

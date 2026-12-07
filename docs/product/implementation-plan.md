@@ -18,23 +18,23 @@ Status: **Phase 0 built (2026-12-01).** Feature slices start one at a time, each
 | Item | Where | Verified by |
 |---|---|---|
 | Monorepo, tooling, CI | root, `.github/workflows/ci.yml` | lint + typecheck + tests green locally |
-| Design tokens + central font config | `packages/design-system` | 39 tests incl. every colour/radius vs `mtaani.css` |
-| Shared schemas | `packages/validation` | 11 tests (Kenyan phone normalisation, states) |
-| Business rules | `apps/api/src/modules/*` (was `packages/domain`) | 29 tests incl. property tests (commission), all state-machine pairs, maker-checker, D-16 evidence rules, D-18 thresholds, D-17 flag |
-| Database foundations | `infrastructure/supabase/migrations`, `apps/api/src/database` + module repositories (was `packages/db`) | 15 tests against Postgres 16 (append-only + tamper detection, DB-level maker-checker, config immutability, idempotency, RLS per role, RLS on every table) |
-| API foundations | `apps/api` | 16 Supertest tests (auth, MFA, RBAC, approvals over HTTP, idempotent replay, audit visibility, payments mode, log masking); production bundle smoke-tested |
-| Worker | `apps/worker` | 3 tests incl. BullMQ against Redis and a guard that no job moves money |
-| Admin shell | `apps/admin-web` | `next build` (29 routes); screenshot checked against A16 sidebar |
-| Mobile shells | `apps/customer-mobile`, `apps/shop-mobile`, `apps/rider-mobile` | typecheck + `expo export --platform android` for all three |
-| Typed API client | `packages/api-client` | generated; CI drift check |
-| Region benchmark | `tools/region-benchmark`, `docs/operations/region-benchmark.md` | 2 tests; to be run from Kenya |
+| Design tokens + central font config | `shared/design-system` | 39 tests incl. every colour/radius vs `mtaani.css` |
+| Shared schemas | `shared/validation` | 11 tests (Kenyan phone normalisation, states) |
+| Business rules | `backend/src/modules/*` (was `shared/domain`) | 29 tests incl. property tests (commission), all state-machine pairs, maker-checker, D-16 evidence rules, D-18 thresholds, D-17 flag |
+| Database foundations | `supabase/migrations`, `backend/src/database` + module repositories (was `shared/db`) | 15 tests against Postgres 16 (append-only + tamper detection, DB-level maker-checker, config immutability, idempotency, RLS per role, RLS on every table) |
+| API foundations | `backend` | 16 Supertest tests (auth, MFA, RBAC, approvals over HTTP, idempotent replay, audit visibility, payments mode, log masking); production bundle smoke-tested |
+| Worker | `backend/src/worker.ts`, `backend/src/jobs` | 3 tests incl. BullMQ against Redis and a guard that no job moves money |
+| Admin shell | `admin` | `next build` (29 routes); screenshot checked against A16 sidebar |
+| Mobile shells | `customer`, `shop`, `rider` | typecheck + `expo export --platform android` for all three |
+| Typed API client | `shared/api-client` | generated; CI drift check |
+| Region benchmark | `scripts/region-benchmark`, `docs/operations/region-benchmark.md` | 2 tests; to be run from Kenya |
 
-**Restructured** to the owner's layout after delivery (ADR 0001): rules moved from `packages/domain` into API modules, `packages/db` into the API's database layer + modules, `ui-web` into the admin's components; NativeWind adopted. 150 tests pass after the move.
+**Restructured** to the owner's layout after delivery (ADR 0001): rules moved from `shared/domain` into API modules, `shared/db` into the API's database layer + modules, `ui-web` into the admin's components; NativeWind adopted. 150 tests pass after the move.
 
-**Not in Phase 0 (moved to Slice A):** Supabase Auth hooks (custom claims, Africa's Talking SMS), staff sign-in/TOTP UI, profile endpoints beyond `/v1/me`. `packages/types` (enums and shared types) and `packages/validation` (Zod schemas) are separate packages again (ADR 0001, ADR 0002).
+**Not in Phase 0 (moved to Slice A):** Supabase Auth hooks (custom claims, Africa's Talking SMS), staff sign-in/TOTP UI, profile endpoints beyond `/v1/me`. `shared/types` (enums and shared types) and `shared/validation` (Zod schemas) are separate packages again (ADR 0001, ADR 0002).
 
 ## 8.0.1 Changes from the first plan
-- Flat 8% commission with per-shop half-up rounding (D-2, D-3) in `packages/shared-utils/src/money.ts` and the escrow-release posting rule.
+- Flat 8% commission with per-shop half-up rounding (D-2, D-3) in `shared/utils/src/money.ts` and the escrow-release posting rule.
 - Holds: generic `fund_holds`; automatic holds only on verified evidence of the five D-16 conditions, never on a score; no automatic release (D-5, D-16); approvals framework with escalation (D-6) moves into Phase 0 because every slice uses it.
 - New admin screens built in the slices that own their workflows: A16 (Phase 0/A), A18 (A), A19 (B), A20 (D/G), A21 (D/G/H), A17 (H).
 - Providers fixed: Africa's Talking (SMS), Daraja Paybill + B2C, Google Maps behind a `MapsProvider` port (D-9–D-11).
@@ -45,13 +45,13 @@ Status: **Phase 0 built (2026-12-01).** Feature slices start one at a time, each
 | Source | What it gave us |
 |---|---|
 | `docs/product/Mtaani_Non_Technical_PRD.pdf` (v1.0, 11 pp.) | Behaviour: §2 order flow, §3 per-app capabilities, §4 order rules, §5 fraud & trust, §6 money, §7 support & roles, §8 launch, §9 measures, §10 open decisions, §11 MVP scope |
-| `design/screens/` (104 frames) | Every screen: C01–C41, S01–S26, R01–R22, A01–A15 |
-| `design/boards/` | Brand (Main), Components, States (X1), Journeys (J1), Navigation (N1), PRD audit (Z1) |
-| `design/mtaani.css` | Tokens: greens `#06382A…#F1F8F4`, amber `#F5B700`, clay `#B4532A`, ink `#12201A/#34433C/#5B6A63`, line `#E3DFD4`, bg `#F7F5EF`; status ok/warn/err/info; risk scale low/med/high/crit; radii 8/12/16/24; type scale 30/24/20/16/15/13/12/11; buttons 52 px (rider 64, admin 40) |
+| `docs/design/screens/` (104 frames) | Every screen: C01–C41, S01–S26, R01–R22, A01–A15 |
+| `docs/design/boards/` | Brand (Main), Components, States (X1), Journeys (J1), Navigation (N1), PRD audit (Z1) |
+| `docs/design/mtaani.css` | Tokens: greens `#06382A…#F1F8F4`, amber `#F5B700`, clay `#B4532A`, ink `#12201A/#34433C/#5B6A63`, line `#E3DFD4`, bg `#F7F5EF`; status ok/warn/err/info; risk scale low/med/high/crit; radii 8/12/16/24; type scale 30/24/20/16/15/13/12/11; buttons 52 px (rider 64, admin 40) |
 
 ## 1.2 Guiding decisions
 
-1. **Express API is the only writer of business state.** Orders, claims, payments, ledger, settlements, refunds, risk decisions, role/config changes all go through `apps/api` (or `apps/worker`, which calls the same domain services). Clients get **no** INSERT/UPDATE/DELETE RLS policies on business tables.
+1. **Express API is the only writer of business state.** Orders, claims, payments, ledger, settlements, refunds, risk decisions, role/config changes all go through `backend` (its API, or its worker process, which calls the same domain services). Clients get **no** INSERT/UPDATE/DELETE RLS policies on business tables.
 2. **The database enforces the invariants that must never break**, not just the service layer: one active claim per item (partial unique index), balanced journal entries (deferred constraint trigger), append-only ledger and audit log (triggers + revoked privileges), unique M-Pesa receipt numbers, legal order-state transitions (transition table checked by trigger).
 3. **Every money-moving or claim endpoint is idempotent** (`Idempotency-Key` header stored in `idempotency_keys` with request hash + response snapshot).
 4. **All pilot numbers are configuration** (`config_values`, versioned, approval-gated, labelled `pilot · not final`). Prices are snapshotted onto the order at customer approval so later config edits never change a quoted total.
@@ -69,34 +69,13 @@ GPS throttling (rider app): send when moved ≥ 25 m or every 10 s while on a jo
 
 ## 1.4 Monorepo structure
 
-```
-mtaa-duka/
-├─ apps/
-│  ├─ customer/        Expo + Expo Router + NativeWind · bundle ke.mtaani.customer
-│  ├─ shop/            Expo · ke.mtaani.duka  · loud high-priority notification channel
-│  ├─ rider/           Expo · ke.mtaani.rider · ONLY app with background location
-│  ├─ admin/           Next.js App Router + Tailwind (Mtaani Ops)
-│  ├─ api/             Express + Socket.IO · REST /v1, webhooks /webhooks/daraja/*
-│  └─ worker/          BullMQ workers + schedulers (claims, offers, payments, settlements, risk, notifications, reports)
-├─ packages/
-│  ├─ tokens/          single source: colours, type, spacing, radii → tailwind preset + nativewind preset + TS constants
-│  ├─ ui/              React Native components (Button, Input, PhoneInput, OtpInput, Chip, Badge, RiskBadge, Card, BottomSheet, Toast, Skeleton, EmptyState, ErrorState, MoneyText, Timer, StepTimeline, TabBar…)
-│  ├─ ui-web/          admin components (Sidebar, TopBar, DataTable, KpiCard, Panel, Tabs, RiskBadge, ApprovalDialog…)
-│  ├─ schemas/         Zod schemas (request/response/event payloads) — used by API validation, clients and OpenAPI generation
-│  ├─ types/           domain enums & types inferred from schemas (OrderStatus, ReasonCode, RiskLevel, StaffRole…)
-│  ├─ api-client/      typed client generated from openapi.yaml (openapi-typescript + thin fetch wrapper) + React Query hooks
-│  ├─ domain/          pure, framework-free logic shared by api & worker: state machine, fee calculator, ledger posting rules, list parser, risk rule evaluators
-│  ├─ i18n/            en + sw message catalogues (Kiswahili toggle exists in designs)
-│  └─ config/          eslint, tsconfig bases, prettier, vitest preset
-├─ supabase/
-│  ├─ migrations/      versioned SQL (Supabase CLI), each with a matching down script in migrations/down/
-│  ├─ seed/            dev-only seed (clearly fake people, Kileleshwa pilot config labelled "pilot")
-│  ├─ policies/        RLS policy tests (pgTAP)
-│  └─ functions/       auth hooks only (custom access-token claims, send-SMS hook)
-├─ e2e/                Playwright (admin), Maestro flows (mobile)
-├─ design/  docs/  apps/api/openapi/openapi.json
-├─ turbo.json  package.json (npm workspaces)
-```
+The repository has five top-level applications — `customer/`, `shop/`, `rider/`, `admin/`, `backend/` (Express API
+and BullMQ worker, one image) — plus `supabase/`, `shared/`, `docs/`, `infrastructure/` and `scripts/`, on pnpm
+workspaces and Turborepo. The current tree and the rules that keep the applications independent are in
+[PROJECT_STRUCTURE.md](../architecture/PROJECT_STRUCTURE.md) (ADR 0004). This plan's first sketch (`apps/`,
+`packages/`, separate `ui`, `ui-web`, `domain` and `i18n` packages) was replaced by ADR 0002 and then ADR 0004;
+admin components, Kiswahili catalogues and pure domain logic land in `admin/src`, `shared/` and `backend/src/modules`
+as their slices are built.
 
 Three independent Expo apps, each with its own `app.config.ts`, icon/splash (customer green, Duka amber, Rider ink — per brand board), EAS profiles (`development`, `preview`, `production`), permissions and store listing. Customer: foreground location only, camera (refund photo). Shop: camera (documents), notifications (high importance channel, custom sound). Rider: background location (`ACCESS_BACKGROUND_LOCATION` + foreground service), camera.
 
@@ -104,7 +83,7 @@ Three independent Expo apps, each with its own `app.config.ts`, icon/splash (cus
 
 | # | Rule | DB constraint / trigger | API service | Worker | RLS |
 |---|---|---|---|---|---|
-| 1 | Free-text list → lines; categories per neighbourhood | `neighbourhood_categories.enabled` | `ListParser` (`apps/api/src/modules/requests`, shared with the app via `packages/shared-utils` so it also runs offline), `OrderService.create` validates categories enabled | — | categories/common items readable by anyone |
+| 1 | Free-text list → lines; categories per neighbourhood | `neighbourhood_categories.enabled` | `ListParser` (`backend/src/modules/requests`, shared with the app via `shared/utils` so it also runs offline), `OrderService.create` validates categories enabled | — | categories/common items readable by anyone |
 | 2 | Coverage / waitlist | PostGIS `ST_Covers(boundary, point)` in `coverage_check()` SQL fn | `CoverageService` | notify waitlist when zone goes live | — |
 | 3 | Matching: category, open, online, radius | — | `MatchingService` (PostGIS `ST_DWithin`, opening hours in Africa/Nairobi, `shop_presence`) | `requests.fanout` job | — |
 | 4 | First shop to claim wins; expiry → re-offer | **partial unique index** `item_claims(order_item_id) WHERE status IN ('held','quoted','pending_customer','accepted')` + `SELECT … FOR UPDATE` on `order_items` | `ClaimService.claim` (one tx, per-item result) | `claims.expire` delayed job (jobId = claim id) + `claims.sweep` cron backstop every 30 s | shops cannot read other shops' claims |
@@ -130,7 +109,7 @@ Each slice is "done" only when: endpoints exist in `openapi.yaml`, Zod-validated
 
 ### Phase 0 — Foundations (no user-visible features)
 - Monorepo, tooling, CI (lint, typecheck, unit, integration with Supabase local, RLS pgTAP).
-- `packages/design-system` from `mtaani.css`; base `packages/design-system/src/native` primitives + Storybook-style gallery screen per app; Satoshi bundled from the owner-supplied files (D-12; no substitute font).
+- `shared/design-system` from `mtaani.css`; base `shared/design-system/src/native` primitives + Storybook-style gallery screen per app; Satoshi bundled from the owner-supplied files (D-12; no substitute font).
 - API skeleton: request IDs, pino logging with PII masking (phones → `+254 7•• ••• 678`), central error handler with stable codes, Zod middleware, rate limiting (Redis), idempotency middleware, audit middleware, RBAC middleware, health/readiness.
 - BullMQ setup (queues, dead-letter, Bull Board behind staff auth), cron schedulers.
 - `config_values` + seeding of pilot values; `audit_log` (hash chain, filter indexes); `approval_requests` with maker-checker CHECK, role routing and the `approvals.escalate` job; generic `requireApproval(action)` helper used by every later slice.
@@ -181,7 +160,7 @@ Notifications (FCM + SMS fallback + in-app inbox: C36, S22) from Slice C onward 
 OWASP API Top 10 (BOLA on every `:id` route — ownership checked in service *and* RLS; broken auth; property-level authz via response Zod schemas per role; resource consumption limits; function-level authz via RBAC middleware; sensitive business flows rate-limited (OTP, STK, claims, code entry); SSRF none expected; misconfiguration; inventory = openapi.yaml; unsafe consumption of Daraja). Daraja callbacks: secret path token per environment, Safaricom IP allowlist, schema validation, never trust callback alone for amount (match against our intent), respond 200 quickly and process via queue. Secrets in the host's secret manager, never in the repo; Daraja security credential generated per environment. Storage: private buckets, signed URLs ≤ 5 min, MIME/size limits, EXIF stripping on delivery/refund photos.
 
 ## 1.8 Testing strategy
-Unit (Vitest) for `packages/shared-utils` and each API module's `__tests__`; integration (Vitest + Supertest + Supabase local Postgres) for every endpoint; pgTAP for RLS and constraints; required suites: **claim race**, **state machine (all legal/illegal pairs)**, **ledger balancing (property-based)**, **Daraja callback idempotency & mismatch**, **payout eligibility**, **RLS policies per role**. Playwright for admin critical paths (login+TOTP, verification decision, refund approval, case decision with 2nd approver). Maestro for mobile critical paths (customer order→pay in sandbox, shop claim→quote, rider accept→deliver).
+Unit (Vitest) for `shared/utils` and each API module's `__tests__`; integration (Vitest + Supertest + Supabase local Postgres) for every endpoint; pgTAP for RLS and constraints; required suites: **claim race**, **state machine (all legal/illegal pairs)**, **ledger balancing (property-based)**, **Daraja callback idempotency & mismatch**, **payout eligibility**, **RLS policies per role**. Playwright for admin critical paths (login+TOTP, verification decision, refund approval, case decision with 2nd approver). Maestro for mobile critical paths (customer order→pay in sandbox, shop claim→quote, rider accept→deliver).
 
 ## 1.9 Documentation deliverables
 `docs/setup.md` (npm, Supabase CLI local, Redis, env vars), `docs/env.md` (every variable, which app, secret or not), `docs/daraja-sandbox.md`, `docs/eas.md` (three apps × three profiles), `docs/deploy.md`, `docs/metrics.md`, `docs/runbooks/` (failed payouts, callback outage, stuck orders).

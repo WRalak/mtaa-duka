@@ -6,20 +6,20 @@
 #
 # Variables (per environment): SUPABASE_PROJECT_REF
 # Secrets (per environment):   SUPABASE_ACCESS_TOKEN, SUPABASE_DB_PASSWORD, plus the Edge Function secrets set in Supabase
-name: database-migrations
+name: deploy-database
 
 on:
   push:
     branches: [main]
     paths:
-      - 'infrastructure/supabase/**'
-      - '.github/workflows/database-migrations.yml'
+      - 'supabase/**'
+      - '.github/workflows/deploy-database.yml'
   pull_request:
     paths:
-      - 'infrastructure/supabase/**'
-      - 'packages/supabase/**'
+      - 'supabase/**'
+      - 'shared/supabase-client/**'
       - 'scripts/ci/src/check-migrations.mjs'
-      - '.github/workflows/database-migrations.yml'
+      - '.github/workflows/deploy-database.yml'
   workflow_dispatch:
     inputs:
       environment: { type: choice, options: [staging, production], default: staging }
@@ -47,7 +47,7 @@ jobs:
       - name: Migration rules (immutable, numbered, down script, contract steps marked)
         run: node scripts/ci/src/check-migrations.mjs ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
       - name: Schema, RLS and function tests
-        run: npx turbo run test --filter=@mtaani/supabase
+        run: pnpm exec turbo run test --filter=@mtaani/supabase-client
 
   deploy:
     needs: check
@@ -77,12 +77,12 @@ jobs:
             const recent = (b.backups ?? []).some((x) => x.status === "COMPLETED" && Date.now() - Date.parse(x.inserted_at) < 864e5);
             if (!b.pitr_enabled && !recent) { console.error("::error::no PITR and no completed backup in 24h: take a backup first"); process.exit(1); }
             console.log(b.pitr_enabled ? "PITR enabled" : "recent backup found");'
-      - run: supabase link --project-ref "$PROJECT_REF" --workdir infrastructure
+      - run: supabase link --project-ref "$PROJECT_REF"
       - name: Pending migrations
-        run: supabase db push --dry-run --workdir infrastructure
+        run: supabase db push --dry-run
       - name: Apply migrations
-        run: supabase db push --workdir infrastructure
+        run: supabase db push
       - name: Edge Function send-sms
-        run: supabase functions deploy send-sms --project-ref "$PROJECT_REF" --workdir infrastructure
+        run: supabase functions deploy send-sms --project-ref "$PROJECT_REF"
       - name: Auth configuration (hooks, templates, rate limits)
-        run: supabase config push --project-ref "$PROJECT_REF" --workdir infrastructure
+        run: supabase config push --project-ref "$PROJECT_REF"

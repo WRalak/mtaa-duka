@@ -122,18 +122,20 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 
 A20 and A21 were added because D-5 and D-10 introduce workflows (hold register, float replenishment, reconciliation) that had no screen.
 
-**Not updated:** the interactive prototypes in `design/prototypes/` (secondary reference) still show the old behaviour. The frames are the source of truth.
+**Not updated:** the interactive prototypes in `docs/design/prototypes/` (secondary reference) still show the old behaviour. The frames are the source of truth.
 
 ## 0.7 Architecture and deployment decisions (approved 2026-12-07)
 
 The owner approved every recommendation in the [architecture inspection](reviews/2026-12-07-architecture-inspection.md)
 (Q-1…Q-8) and the [deployment proposal](reviews/2026-12-07-deployment-architecture-proposal.md) (H-1…H-10).
-Records: ADR 0002 (structure) and ADR 0003 (deployment).
+Records: ADR 0002 (structure) and ADR 0003 (deployment). Paths in the "Implemented in" column are as of the
+decision; Q-10 (ADR 0004) moved the applications to five top-level folders, so current paths are in
+[PROJECT_STRUCTURE.md](../architecture/PROJECT_STRUCTURE.md).
 
 | ID | Decision | Implemented in |
 |---|---|---|
 | Q-1 | Adopt the brief's names: `*-mobile`, `admin-web`, `validation`, `shared-utils`, `permissions`, `auth`, `constants`, `docs/` sections and the 14 named documents | ADR 0002; [PROJECT_STRUCTURE.md](../architecture/PROJECT_STRUCTURE.md) |
-| Q-2 | Keep `apps/worker` as its own process; it never imports API code | `apps/worker`, `deploy-worker.yml` |
+| Q-2 | Keep `apps/worker` as its own process; it never imports API code. **Superseded by Q-10:** still its own process and Render service, now the backend's second entry point | `backend/src/worker.ts`, `deploy-backend.yml` |
 | Q-3 | Supabase project lives in `infrastructure/supabase` (`--workdir infrastructure`) | `infrastructure/supabase` |
 | Q-4 | One `design-system` package with `tokens`, `preset` and `native` entry points | `packages/design-system` |
 | Q-5 | Payments (sandbox) stay before dispatch in the slice order | [implementation-plan.md](../product/implementation-plan.md) |
@@ -143,15 +145,15 @@ Records: ADR 0002 (structure) and ADR 0003 (deployment).
 | H-1 | Render hosts API, worker, admin and Redis, in the same region as the environment's Supabase project | `infrastructure/deployment/render.yaml` |
 | H-2 | Admin on the same host (one processor agreement, build once and promote) | `deploy-admin.yml` |
 | H-3 | Admin calls the API from its server only; no `NEXT_PUBLIC_API_URL` | `apps/admin-web/src/utils/env.ts`, lint rule |
-| H-4 | Worker deployed separately | `deploy-worker.yml` |
+| H-4 | Worker deployed separately. **Changed by Q-10:** its own Render service, deployed with the API's image digest in the same run | `deploy-backend.yml` |
 | H-5 | Staging at `api.staging.` / `admin.staging.mtaani.co.ke` | Waits on A-10 |
 | H-6 | Sentry as error tracking and uptime | [monitoring](../../infrastructure/monitoring/README.md) |
 | H-7 | Production deploys need GitHub Environment approval by a second person (at least two approvers) | Waits on A-11 |
 | H-8 | Minimum-supported app version gate (426) with three update screens, designed before Slice C ships to stores | API gate built and off; screens CP-17, SP-10, RP-12 pending design |
 | H-9 | Android first; iOS profiles kept ready | EAS profiles, mobile workflows |
 | H-10 | Staging Supabase project now, fake data only, in the region the benchmark favours | Waits on A-6 / A-11 |
-
-| Q-9 | **npm workspaces instead of pnpm** (owner's choice, 2026-12-07; the brief named pnpm). Turborepo stays. Normal peer-dependency resolution (no `legacy-peer-deps`); images install production dependencies with `npm ci --omit=dev` | Root `package.json` `workspaces`, `package-lock.json`, Dockerfiles, CI |
+| Q-9 | ~~npm workspaces instead of pnpm~~ (owner's choice, 2026-12-07). **Superseded by Q-10** the same day: back to pnpm | — |
+| Q-10 | **Five top-level application folders** `customer/`, `shop/`, `rider/`, `admin/`, `backend/` (owner's request, 2026-12-07, [plan](reviews/2026-12-07-five-app-restructure-plan.md) approved with its proposals): worker inside `backend/` as a second entry point (one image, two Render services, tag `backend@x.y.z`); `packages/` → `shared/` (`@mtaani/utils`, `@mtaani/supabase-client`); `infrastructure/supabase` → `supabase/`; `design/` → `docs/design/`; pnpm workspaces + Turborepo | ADR 0004; [PROJECT_STRUCTURE.md](../architecture/PROJECT_STRUCTURE.md); `pnpm-workspace.yaml`; `deploy-{customer,shop,rider,admin,backend,database}.yml` |
 
 **Deferred:** mobile error tracking (`@sentry/react-native`) needs a DSN and a native build to verify; it is added
 before the first store release.

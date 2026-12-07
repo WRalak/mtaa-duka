@@ -3,7 +3,7 @@
  * - Fake data only; never point this at a project with real data or production credentials.
  * - Run the same command from the same Kenyan network for each region.
  *
- *   npm run bench --label frankfurt --network "Safaricom 4G, Nairobi CBD" \
+ *   pnpm bench --label frankfurt --network "Safaricom 4G, Nairobi CBD" \
  *     --url https://<ref>.supabase.co --anon-key <anon> --service-key <service_role> \
  *     [--db-url postgres://...pooler...] [--api-url https://<test-api>] [--n 100]
  */

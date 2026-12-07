@@ -3,7 +3,7 @@ import type { EmailOtpType } from '@supabase/supabase-js';
 import { NextResponse, type NextRequest } from 'next/server';
 
 /**
- * Landing point for invite and password-reset emails (infrastructure/supabase/config/templates/*.html link here with a token hash).
+ * Landing point for invite and password-reset emails (supabase/config/templates/*.html link here with a token hash).
  * Exchanges the one-time token for a session cookie, then continues to A23 or the new-password page.
  */
 export async function GET(request: NextRequest) {

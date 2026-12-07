@@ -1,5 +1,5 @@
-design/
+docs/design/
 docs/
-package-lock.json
-packages/api-client/src/schema.d.ts
-apps/api/openapi/
+pnpm-lock.yaml
+shared/api-client/src/schema.d.ts
+backend/openapi/

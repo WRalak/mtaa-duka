@@ -2,11 +2,11 @@ import * as Sentry from '@sentry/node';
 import { Queue, Worker } from 'bullmq';
 import { Redis } from 'ioredis';
 import pino from 'pino';
-import { WorkerEnv } from './env';
-import { startHeartbeat } from './heartbeat';
+import { WorkerEnv } from './config/worker-env';
+import { startHeartbeat } from './jobs/heartbeat';
 import { runApprovalEscalation } from './jobs/approval-escalation';
-import { createPool } from './lib/db';
-import { JOBS, QUEUES } from './queues';
+import { createPool } from './database/db';
+import { JOBS, QUEUES } from './jobs/queues';
 
 // `KEY=` in an env file means "not set", as in .env.example.
 const env = WorkerEnv.parse(Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !== undefined && v.trim() !== '')));
@@ -22,7 +22,7 @@ if (env.SENTRY_DSN) {
 }
 
 const logger = pino({ level: env.LOG_LEVEL, base: { service: 'mtaani-worker', release, appEnv: env.APP_ENV } });
-const db = createPool(env.DATABASE_URL);
+const db = createPool(env.DATABASE_URL, 5);
 const connection = new Redis(env.REDIS_URL, { maxRetriesPerRequest: null });
 const stopHeartbeat = startHeartbeat(connection, release);
 

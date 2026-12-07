@@ -9,7 +9,7 @@
 
 Sign-in protections: 60-second resend timer; 3 wrong codes lock code entry for 10 minutes on the device, and Supabase
 rate-limits code sends and checks on the server. Staff password rules and lockout are enforced by Supabase Auth
-(`infrastructure/supabase/config.toml`). A lost authenticator is reset by a Super admin and approved by a second
+(`supabase/config.toml`). A lost authenticator is reset by a Super admin and approved by a second
 Super admin (`staff.mfa_reset`).
 
 ## Tokens and roles
@@ -36,7 +36,7 @@ admin dashboard (navigation and page guards), so they cannot disagree:
 | `audit.view_all` (every audit entry; others see only their own) | Super admin, Fraud investigator | `/v1/admin/audit`, admin `/audit` |
 | `approvals.decide_escalated` | Super admin | `/v1/admin/approvals` |
 
-The wider page-visibility policy is open decision N-20; the A15 role matrix (`packages/permissions/src/matrix.ts`) is
+The wider page-visibility policy is open decision N-20; the A15 role matrix (`shared/permissions/src/matrix.ts`) is
 the working policy until B-11 is confirmed. Pages not listed above are visible to all active staff.
 
 ## Maker-checker (D-6)

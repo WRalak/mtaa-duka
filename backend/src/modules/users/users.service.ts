@@ -1,5 +1,5 @@
 import type { ClientApp } from '@mtaani/types';
-import { maskPhone, normaliseKenyanPhone } from '@mtaani/shared-utils';
+import { maskPhone, normaliseKenyanPhone } from '@mtaani/utils';
 import type { AuthContext } from '../../common/security/auth-context';
 import { withTx } from '../../database/db';
 import type { AppDeps } from '../../config/deps';

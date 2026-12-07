@@ -1,6 +1,6 @@
 # 5 · Screen → data → endpoint map (all 110)
 
-Numbering follows `design/screens/F-*.dc.html`. "RT" = Supabase Realtime topic; "SIO" = Socket.IO; "Local" = on-device only. Slice letters refer to `docs/product/implementation-plan.md` §8.6. Screen IDs follow `docs/product/screen-register.md`.
+Numbering follows `docs/design/screens/F-*.dc.html`. "RT" = Supabase Realtime topic; "SIO" = Socket.IO; "Local" = on-device only. Slice letters refer to `docs/product/implementation-plan.md` §8.6. Screen IDs follow `docs/product/screen-register.md`.
 
 ## Customer app — Mtaani (C01–C41)
 

@@ -1,4 +1,4 @@
-import { formatClientHeader } from '@mtaani/shared-utils';
+import { formatClientHeader } from '@mtaani/utils';
 import type { ClientApp } from '@mtaani/types';
 import * as Application from 'expo-application';
 import Constants from 'expo-constants';

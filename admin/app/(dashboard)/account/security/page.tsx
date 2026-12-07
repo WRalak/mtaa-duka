@@ -4,7 +4,7 @@ import { Panel } from '@/components/Panel';
 import { roleLabel } from '@mtaani/permissions';
 import { apiFor, unwrap } from '@/services/api';
 import { requireStaffSession } from '@/services/session';
-import { formatWhenEat } from '@mtaani/shared-utils';
+import { formatWhenEat } from '@mtaani/utils';
 import Link from 'next/link';
 import { endSession, signOutOthers } from './actions';
 

@@ -34,15 +34,15 @@ describe('client bundle scan', () => {
 
 describe('workflow path filters', () => {
   it('follow transitive workspace dependencies', () => {
-    const deps = workspaceDeps(root, 'apps/customer-mobile');
-    expect(deps).toEqual(expect.arrayContaining(['packages/auth', 'packages/design-system', 'packages/constants', 'packages/config']));
-    expect(deps).not.toContain('apps/api');
-    expect(workspaceDeps(root, 'apps/api')).not.toContain('packages/design-system');
+    const deps = workspaceDeps(root, 'customer');
+    expect(deps).toEqual(expect.arrayContaining(['shared/auth', 'shared/design-system', 'shared/constants', 'shared/config']));
+    expect(deps).not.toContain('backend');
+    expect(workspaceDeps(root, 'backend')).not.toContain('shared/design-system');
   });
   it('every deploy and build workflow covers its app and packages', () => {
     for (const [wf, app] of [
-      ['deploy-api.yml', 'apps/api'], ['deploy-worker.yml', 'apps/worker'], ['deploy-admin.yml', 'apps/admin-web'],
-      ['build-customer-mobile.yml', 'apps/customer-mobile'], ['build-shop-mobile.yml', 'apps/shop-mobile'], ['build-rider-mobile.yml', 'apps/rider-mobile'],
+      ['deploy-backend.yml', 'backend'], ['deploy-admin.yml', 'admin'],
+      ['deploy-customer.yml', 'customer'], ['deploy-shop.yml', 'shop'], ['deploy-rider.yml', 'rider'],
     ]) expect(missingPaths(root, wf, app), wf).toEqual([]);
   });
 });
@@ -68,6 +68,6 @@ describe('migration rules', () => {
     const down = `${MIGRATIONS}/down/0005_cleanup.down.sql`;
     const files = { [down]: '' };
     expect(checkMigrationChanges([{ status: 'A', path: add }], read({ ...files, [add]: 'drop table old_x;' }), existing)[0]).toMatch(/contract-step/);
-    expect(checkMigrationChanges([{ status: 'A', path: add }], read({ ...files, [add]: '-- contract-step: unused since api@1.4.0\ndrop table old_x;' }), existing)).toEqual([]);
+    expect(checkMigrationChanges([{ status: 'A', path: add }], read({ ...files, [add]: '-- contract-step: unused since backend@1.4.0\ndrop table old_x;' }), existing)).toEqual([]);
   });
 });

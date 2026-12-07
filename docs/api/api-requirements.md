@@ -1,10 +1,10 @@
 # 4 · API requirements (contract outline, realtime and events)
 
-**Built in Phase 0** (`apps/api`, contract in `openapi/openapi.json`, client in `packages/api-client`): `/health/live`, `/health/ready`, `GET /v1/me`, `GET /v1/admin/approvals`, `GET …/:ref`, `POST …/:ref/approve|reject`, `GET /v1/admin/audit`, `GET /v1/admin/payments/mode`; middleware for request IDs, PII-masked logging, error envelope, Zod validation, Supabase JWT auth, staff role + AAL2, rate limits, idempotency. 16 API tests.
+**Built in Phase 0** (`backend`, contract in `openapi/openapi.json`, client in `shared/api-client`): `/health/live`, `/health/ready`, `GET /v1/me`, `GET /v1/admin/approvals`, `GET …/:ref`, `POST …/:ref/approve|reject`, `GET /v1/admin/audit`, `GET /v1/admin/payments/mode`; middleware for request IDs, PII-masked logging, error envelope, Zod validation, Supabase JWT auth, staff role + AAL2, rate limits, idempotency. 16 API tests.
 
 Updated 2026-12-01 for the approved decisions (`docs/decisions/DECISION_REGISTER.md`). Section numbers keep the original 3.x numbering. New in this version: approvals with escalation (D-6), holds without automatic release (D-4, D-5), B2C float and reconciliation (D-10), audit filters and rider verification (D-7).
 
-Contract-first: `apps/api/openapi/openapi.json` (OpenAPI 3.1) is generated from the Zod schemas in `packages/validation` (zod-to-openapi) and checked into the repo; `packages/api-client` is generated from it; CI fails on drift.
+Contract-first: `backend/openapi/openapi.json` (OpenAPI 3.1) is generated from the Zod schemas in `shared/validation` (zod-to-openapi) and checked into the repo; `shared/api-client` is generated from it; CI fails on drift.
 
 ## 3.1 Conventions
 

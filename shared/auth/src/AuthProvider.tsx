@@ -1,7 +1,7 @@
 import { createMtaaniClient } from '@mtaani/api-client';
-import { createSupabaseClient, type MtaaniSupabase } from '@mtaani/supabase';
+import { createSupabaseClient, type MtaaniSupabase } from '@mtaani/supabase-client';
 import type { ClientApp } from '@mtaani/types';
-import type { Session } from '@mtaani/supabase';
+import type { Session } from '@mtaani/supabase-client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Screen, StateMessage } from '@mtaani/design-system/native';
 import { clientHeaderFor } from './clientInfo';

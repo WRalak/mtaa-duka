@@ -9,14 +9,14 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "generate": "openapi-typescript ../../apps/api/openapi/openapi.json -o src/schema.d.ts",
+    "generate": "openapi-typescript ../../backend/openapi/openapi.json -o src/schema.d.ts",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "openapi-fetch": "^0.17.0"
   },
   "devDependencies": {
-    "@mtaani/config": "*",
+    "@mtaani/config": "workspace:*",
     "openapi-typescript": "^7.13.0",
     "typescript": "5.9.3"
   }

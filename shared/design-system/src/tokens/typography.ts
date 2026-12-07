@@ -6,7 +6,7 @@
  */
 export const brandFontFamily = 'Satoshi' as const;
 
-/** Expected file names in packages/design-system/fonts (see fonts/README.md). Weight 800 maps to Black — see open item A-3. */
+/** Expected file names in shared/design-system/fonts (see fonts/README.md). Weight 800 maps to Black — see open item A-3. */
 export const satoshiFiles = {
   400: 'Satoshi-Regular',
   500: 'Satoshi-Medium',

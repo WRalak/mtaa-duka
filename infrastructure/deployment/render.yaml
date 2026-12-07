@@ -1,7 +1,8 @@
 # Render Blueprint: the server side of ONE Mtaani environment (H-1, H-2). Apply it once per environment as its own
 # Blueprint (staging first), replacing ENV with staging or production. The Blueprint creates the services; it does NOT
-# deploy code. Each service then receives image digests only from its own GitHub workflow (deploy-api.yml,
-# deploy-worker.yml, deploy-admin.yml) through the Render API, so one service never redeploys another.
+# deploy code. Each service then receives image digests only from its own application's GitHub workflow through the
+# Render API: deploy-backend.yml deploys the backend image to the API and worker services (same digest, same release),
+# deploy-admin.yml deploys the admin. One application never redeploys another.
 #
 # Region: the same as this environment's Supabase project (frankfurt or singapore, D-13/D-20). Change `region` on
 # every service before applying if the benchmark favours Singapore.
@@ -17,9 +18,9 @@ previews:
 
 services:
   - type: web
-    name: mtaani-api-ENV
+    name: mtaani-backend-api-ENV
     runtime: image
-    image: { url: ghcr.io/wralak/mtaani-api:bootstrap, creds: { fromRegistryCreds: { name: ghcr-mtaani } } } # replaced by the first deploy-api.yml run
+    image: { url: ghcr.io/wralak/mtaani-backend:bootstrap, creds: { fromRegistryCreds: { name: ghcr-mtaani } } } # replaced by the first deploy-backend.yml run
     region: frankfurt
     plan: standard
     numInstances: 2 # zero-downtime deploys and one spare during a crash
@@ -27,20 +28,21 @@ services:
     autoDeploy: false
     domains: [api.ENV.mtaani.co.ke] # production: api.mtaani.co.ke
     envVars:
-      - fromGroup: mtaani-api-ENV
+      - fromGroup: mtaani-backend-api-ENV
       - key: REDIS_URL
         fromService: { type: keyvalue, name: mtaani-redis-ENV, property: connectionString }
 
   - type: worker
-    name: mtaani-worker-ENV
+    name: mtaani-backend-worker-ENV
     runtime: image
-    image: { url: ghcr.io/wralak/mtaani-worker:bootstrap, creds: { fromRegistryCreds: { name: ghcr-mtaani } } }
+    image: { url: ghcr.io/wralak/mtaani-backend:bootstrap, creds: { fromRegistryCreds: { name: ghcr-mtaani } } }
+    dockerCommand: node dist/worker.js # same image as the API, worker entry point
     region: frankfurt
     plan: starter
     numInstances: 1
     autoDeploy: false
     envVars:
-      - fromGroup: mtaani-worker-ENV
+      - fromGroup: mtaani-backend-worker-ENV
       - key: REDIS_URL
         fromService: { type: keyvalue, name: mtaani-redis-ENV, property: connectionString }
 
@@ -65,8 +67,8 @@ services:
     ipAllowList: [] # private network only
 
 envVarGroups:
-  # API: every variable in apps/api/.env.example. Only the API holds the service-role key and payment credentials.
-  - name: mtaani-api-ENV
+  # Backend API: every variable in backend/.env.example. Only the API holds the service-role key and payment credentials.
+  - name: mtaani-backend-api-ENV
     envVars:
       - { key: NODE_ENV, value: production }
       - { key: APP_ENV, value: ENV }
@@ -90,7 +92,8 @@ envVarGroups:
       - { key: MPESA_SHORTCODE, sync: false }
       - { key: GOOGLE_MAPS_API_KEY, sync: false }
       - { key: SENTRY_DSN, sync: false }
-  - name: mtaani-worker-ENV
+  # Backend worker: the same image, but only what src/config/worker-env.ts reads. No service-role key, no payment credentials.
+  - name: mtaani-backend-worker-ENV
     envVars:
       - { key: APP_ENV, value: ENV }
       - { key: LOG_LEVEL, value: info }

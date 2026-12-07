@@ -42,7 +42,7 @@ Rules are versioned; thresholds and points are config, edited with approval (scr
 4. **Coordinated fraud** — multiple independent verified signals linking accounts, orders or transactions, backed by transaction or identity evidence.
 5. **Legal or regulatory instruction** to restrict funds or transactions.
 
-Implemented and tested in `apps/api/src/modules/risk/auto-hold.policy.ts` (`evaluateAutoHold`): unverified evidence doesn't count; coordinated fraud needs ≥ 2 independent verified items; destination compromise needs the change plus takeover evidence; a risk-rule reference is mandatory; scope is the affected transaction unless account-wide necessity is stated; fraud investigators are notified.
+Implemented and tested in `backend/src/modules/risk/auto-hold.policy.ts` (`evaluateAutoHold`): unverified evidence doesn't count; coordinated fraud needs ≥ 2 independent verified items; destination compromise needs the change plus takeover evidence; a risk-rule reference is mandatory; scope is the affected transaction unless account-wide necessity is stated; fraud investigators are notified.
 
 ## 7.4 Alert triage (A10)
 New alert → shown with score, level and reasons (each signal and its points) → staff **dismiss with reason** (feeds rule tuning) or **open/link a case** (A17). Critical alerts open a case automatically. Triage SLAs: N-3.

@@ -1,5 +1,5 @@
 // Shared Jest set-up for the three Expo apps (component tests with React Native Testing Library).
-// Device flows run in Maestro (apps/*-mobile/tests/e2e) on an emulator, not here.
+// Device flows run in Maestro ({customer,shop,rider}/tests/e2e) on an emulator, not here.
 const path = require('node:path');
 
 /** Jest config for an app directory: jest-expo preset, tests under tests/, in-memory secure store. */

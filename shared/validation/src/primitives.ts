@@ -1,4 +1,4 @@
-import { normaliseKenyanPhone } from '@mtaani/shared-utils';
+import { normaliseKenyanPhone } from '@mtaani/utils';
 import { z } from 'zod';
 
 export { normaliseKenyanPhone };

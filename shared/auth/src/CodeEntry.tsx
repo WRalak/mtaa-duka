@@ -1,4 +1,4 @@
-import { formatPhone } from '@mtaani/shared-utils';
+import { formatPhone } from '@mtaani/utils';
 import { useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { Button, Otp, Text, Toast } from '@mtaani/design-system/native';

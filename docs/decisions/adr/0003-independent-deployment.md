@@ -1,6 +1,6 @@
 # ADR 0003 · Independent deployment per app
 
-- **Status:** accepted 2026-12-07 (H-1…H-10 approved by the owner).
+- **Status:** accepted 2026-12-07 (H-1…H-10 approved by the owner). The worker is part of the backend deployable since [ADR 0004](0004-five-top-level-applications.md); everything else stands.
 - **Context:** the monorepo organises code; it must not couple releases. A change to one app must not redeploy
   another, secrets must never reach clients, and production must follow staging
   ([proposal](../reviews/2026-12-07-deployment-architecture-proposal.md)).

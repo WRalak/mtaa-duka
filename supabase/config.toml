@@ -37,18 +37,18 @@ verify_enabled = true
 enabled = true
 sql_paths = ["./seed/seed.sql"]
 
-# Slice A: roles in access tokens (infrastructure/supabase/migrations/0004_auth.sql)
+# Slice A: roles in access tokens (supabase/migrations/0004_auth.sql)
 [auth.hook.custom_access_token]
 enabled = true
 uri = "pg-functions://postgres/public/custom_access_token_hook"
 
-# Slice A: phone OTP SMS through Africa's Talking (D-9), via the Edge Function in infrastructure/supabase/functions/send-sms
+# Slice A: phone OTP SMS through Africa's Talking (D-9), via the Edge Function in supabase/functions/send-sms
 [auth.hook.send_sms]
 enabled = true
 uri = "http://host.docker.internal:54321/functions/v1/send-sms"
 secrets = "env(SEND_SMS_HOOK_SECRET)"
 
-# Staff emails link to the admin app's /auth/confirm route (apps/admin-web/app/(auth)/auth/confirm/route.ts).
+# Staff emails link to the admin app's /auth/confirm route (admin/app/(auth)/auth/confirm/route.ts).
 [auth.email.template.invite]
 subject = "You’ve been invited to Mtaani Ops"
 content_path = "./supabase/config/templates/invite.html"

@@ -1,7 +1,7 @@
 import { Pressable, Text as RNText } from 'react-native';
 import { useAppVariant } from './AppVariant';
 
-/** Variants from `.btn` in design/mtaani.css: primary, sec, gh, am, dk, dg; sizes default (52), sm (40), xl (64). */
+/** Variants from `.btn` in docs/design/mtaani.css: primary, sec, gh, am, dk, dg; sizes default (52), sm (40), xl (64). */
 export type ButtonKind = 'primary' | 'secondary' | 'ghost' | 'amber' | 'dark' | 'danger';
 
 const box: Record<ButtonKind, string> = {

@@ -1,4 +1,4 @@
--- Readable copy of a function defined in infrastructure/supabase/migrations. Edit the migration; a test checks they match.
+-- Readable copy of a function defined in supabase/migrations. Edit the migration; a test checks they match.
 create or replace function public.escalate_overdue_approvals(p_now timestamptz default now())
 returns setof text language plpgsql security invoker as $$
 declare r record;

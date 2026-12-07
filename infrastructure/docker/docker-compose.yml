@@ -1,5 +1,5 @@
 # Local services when you are not using the full Supabase stack (`supabase start`).
-# Postgres here has no Supabase Auth/Storage; tests apply infrastructure/supabase/tests/supabase-shim.sql first.
+# Postgres here has no Supabase Auth/Storage; tests apply supabase/tests/supabase-shim.sql first.
 services:
   postgres:
     image: postgres:16

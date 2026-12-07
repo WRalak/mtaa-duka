@@ -1,8 +1,28 @@
 # Changelog
 
-Repository-level history. Each deployable also has its own version (`apps/*/package.json`) and release tags
-(`api@x.y.z`, `admin@x.y.z`, `worker@x.y.z`, `customer@x.y.z`, `shop@x.y.z`, `rider@x.y.z`); nothing has been
+Repository-level history. Each application also has its own version (`<app>/package.json`) and release tags
+(`backend@x.y.z`, `admin@x.y.z`, `customer@x.y.z`, `shop@x.y.z`, `rider@x.y.z`); nothing has been
 released to production yet (D-13, D-17). Format: newest first; dates are when work landed on the development branch.
+
+## 2026-12-07 — Five top-level applications (Q-10, ADR 0004)
+
+### Changed
+- The five applications are top-level folders: `customer/`, `shop/`, `rider/`, `admin/`, `backend/` (were
+  `apps/customer-mobile`, `apps/shop-mobile`, `apps/rider-mobile`, `apps/admin-web`, `apps/api`). Packages renamed
+  `@mtaani/customer`, `@mtaani/shop`, `@mtaani/rider`, `@mtaani/admin`, `@mtaani/backend`.
+- The worker is part of the backend: `backend/src/worker.ts` and `backend/src/jobs`, `pnpm dev:worker`. One image
+  (`mtaani-backend`) runs as the API service and, with `node dist/worker.js`, as the worker service; `deploy-backend.yml`
+  deploys both with the same digest; tag `backend@x.y.z` replaces `api@` and `worker@`. The worker keeps its own
+  smaller configuration and Render env group.
+- `packages/*` → `shared/*` (`@mtaani/shared-utils` → `@mtaani/utils`, `@mtaani/supabase` → `@mtaani/supabase-client`);
+  `infrastructure/supabase` → `supabase/`; `design/` → `docs/design/`.
+- **pnpm workspaces again** (supersedes Q-9): `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `workspace:*`, `pnpm install
+  --frozen-lockfile` in CI and images; EAS builds use pnpm 10.28.0.
+- Workflows renamed `deploy-{customer,shop,rider,admin,backend,database}.yml`; Render services
+  `mtaani-backend-api-<env>` and `mtaani-backend-worker-<env>`.
+- Root scripts `pnpm dev:backend`, `dev:worker`, `dev:admin`, `dev:customer`, `dev:shop`, `dev:rider`.
+### Added
+- Lint: an application never imports another application; worker code never loads the HTTP API.
 
 ## 2026-12-07 — npm and local development
 

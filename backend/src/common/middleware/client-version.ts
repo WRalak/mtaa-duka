@@ -1,5 +1,5 @@
 import { HEADERS } from '@mtaani/constants';
-import { compareVersions, parseClientHeader, type ClientInfo } from '@mtaani/shared-utils';
+import { compareVersions, parseClientHeader, type ClientInfo } from '@mtaani/utils';
 import type { RequestHandler } from 'express';
 import type { Queryable } from '../../database/db';
 import { AppError } from '../errors';

@@ -65,4 +65,4 @@ Related regulatory questions outside data protection (L-1 payments/escrow licens
 - Local development continues on Supabase local / Postgres with synthetic data only.
 
 ## 9.7 Results and recommendation
-*Pending the benchmark run.* Record here: date, networks and device, the comparison table from `npm run compare`, project refs, deletion time and who confirmed deletion, then the recommendation combining measured performance with the data-protection review (§9.3–9.5). The permanent production project is created only after this section and the legal review are complete.
+*Pending the benchmark run.* Record here: date, networks and device, the comparison table from `pnpm compare`, project refs, deletion time and who confirmed deletion, then the recommendation combining measured performance with the data-protection review (§9.3–9.5). The permanent production project is created only after this section and the legal review are complete.

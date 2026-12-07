@@ -1,4 +1,4 @@
-import { formatKsh } from '@mtaani/shared-utils';
+import { formatKsh } from '@mtaani/utils';
 import type { TypeVariant } from '../tokens';
 import { Text } from './Text';
 

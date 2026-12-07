@@ -1,4 +1,4 @@
-// Generated from design/screens/F-A16.dc.html (approved sidebar); hrefs follow the repository route layout.
+// Generated from docs/design/screens/F-A16.dc.html (approved sidebar); hrefs follow the repository route layout.
 export interface NavItem {
   label: string;
   href: string;

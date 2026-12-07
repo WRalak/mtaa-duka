@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const MIGRATIONS = 'infrastructure/supabase/migrations';
+export const MIGRATIONS = 'supabase/migrations';
 
 const DESTRUCTIVE = [
   [/\bdrop\s+(table|column|schema|type|view|function|policy|trigger|index)\b/i, 'DROP'],

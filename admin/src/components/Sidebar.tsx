@@ -2,7 +2,7 @@ import { Logo } from './Logo';
 import { opsNav, type NavGroup } from './nav';
 
 /**
- * Mtaani Ops sidebar (`.side` / `.sl` in design/mtaani.css). Counts are not shown until their APIs exist:
+ * Mtaani Ops sidebar (`.side` / `.sl` in docs/design/mtaani.css). Counts are not shown until their APIs exist:
  * the numbers on the frames are sample data.
  */
 export function Sidebar({

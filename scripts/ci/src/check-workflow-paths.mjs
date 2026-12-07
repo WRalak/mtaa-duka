@@ -1,5 +1,5 @@
 // Each deploy/build workflow must trigger on its app AND every workspace package the app depends on (transitively),
-// so a change in a shared package can never silently skip a deployment. Reads npm run workspace package.json files.
+// so a change in a shared package can never silently skip a deployment. Reads the workspace package.json files.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -7,20 +7,24 @@ import { parse } from 'yaml';
 
 /** Workflow file → the app it deploys. */
 export const WORKFLOW_APPS = {
-  'deploy-api.yml': 'apps/api',
-  'deploy-worker.yml': 'apps/worker',
-  'deploy-admin.yml': 'apps/admin-web',
-  'build-customer-mobile.yml': 'apps/customer-mobile',
-  'build-shop-mobile.yml': 'apps/shop-mobile',
-  'build-rider-mobile.yml': 'apps/rider-mobile',
+  'deploy-backend.yml': 'backend',
+  'deploy-admin.yml': 'admin',
+  'deploy-customer.yml': 'customer',
+  'deploy-shop.yml': 'shop',
+  'deploy-rider.yml': 'rider',
 };
+
+/** The five top-level applications, then the shared packages under shared/. */
+export const APP_DIRS = ['customer', 'shop', 'rider', 'admin', 'backend'];
 
 export function workspacePackages(root) {
   const byName = {};
-  for (const group of ['apps', 'packages']) {
-    for (const d of readdirSync(join(root, group))) {
-      const p = join(root, group, d, 'package.json');
-      if (existsSync(p)) byName[JSON.parse(readFileSync(p, 'utf8')).name] = { dir: `${group}/${d}`, pkg: JSON.parse(readFileSync(p, 'utf8')) };
+  const dirs = [...APP_DIRS, ...readdirSync(join(root, 'shared')).map((d) => `shared/${d}`)];
+  for (const dir of dirs) {
+    const p = join(root, dir, 'package.json');
+    if (existsSync(p)) {
+      const pkg = JSON.parse(readFileSync(p, 'utf8'));
+      byName[pkg.name] = { dir, pkg };
     }
   }
   return byName;
@@ -54,7 +58,7 @@ export function triggerPaths(workflowYaml) {
 export function missingPaths(root, workflowFile, appDir) {
   const paths = triggerPaths(readFileSync(join(root, '.github', 'workflows', workflowFile), 'utf8'));
   const required = [appDir, ...workspaceDeps(root, appDir)].map((d) => `${d}/**`);
-  required.push('package-lock.json', `.github/workflows/${workflowFile}`);
+  required.push('pnpm-lock.yaml', `.github/workflows/${workflowFile}`);
   return required.filter((r) => !paths.includes(r));
 }
 

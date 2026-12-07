@@ -1,6 +1,6 @@
 # Database schema (as built)
 
-Supabase Postgres 16, managed from `infrastructure/supabase` (`supabase … --workdir infrastructure`). This page lists
+Supabase Postgres 16, managed from `supabase` (`supabase …`). This page lists
 what **exists**; the full target design (orders, quotes, ledger, holds, float, cases…) is in
 [database-requirements.md](database-requirements.md) and each table is added with its slice, documented here first.
 
@@ -40,7 +40,7 @@ staff.role_change, account.restrict, staff.mfa_reset), `actor_kind`.
 | `public.escalate_overdue_approvals(now)` | Worker job `approval-escalation` | Marks pending approvals past `due_at` as escalated (Super admin decides) |
 | `app.forbid_mutation`, `app.config_guard`, `app.approval_guard`, `app.audit_chain` | Triggers | The protections in the table above |
 
-Readable copies of every function and policy are in `infrastructure/supabase/schema/`; drift tests fail if they differ
+Readable copies of every function and policy are in `supabase/schema/`; drift tests fail if they differ
 from the migrations.
 
 ## Migrations
@@ -59,10 +59,10 @@ Rules (checked on every pull request by `scripts/ci/src/check-migrations.mjs`):
 3. **Expand → migrate → contract.** Additive changes ship first and the API stays compatible with the old and the new
    schema. A destructive statement (`DROP`, rename, type change, `SET NOT NULL`, `TRUNCATE`) goes in a later
    migration marked `-- contract-step: <why it is safe now>`, after no deployed API or worker version uses it.
-4. Production migrations run only by approved dispatch of `database-migrations.yml`, after confirming point-in-time
+4. Production migrations run only by approved dispatch of `deploy-database.yml`, after confirming point-in-time
    recovery or a backup from the last 24 hours. Recovery is restore, not the down script.
 
 ## Seed data
 
-`infrastructure/supabase/seed/` holds **development-only** fake data. It is never applied to staging or production,
+`supabase/seed/` holds **development-only** fake data. It is never applied to staging or production,
 and nothing in it is presented as real.

@@ -1,11 +1,12 @@
-# Reusable: check, build, deploy and promote ONE container deployable (API, worker or admin).
-# Called by deploy-api.yml, deploy-worker.yml and deploy-admin.yml. Never deploys another app.
+# Reusable: check, build, deploy and promote ONE container deployable (backend or admin).
+# Called by deploy-backend.yml and deploy-admin.yml. Never deploys another app. The backend image runs as two
+# Render services (API, and worker via its start command); both get the same image digest in the same run.
 #
 #   target: verify     — pull request: lint, typecheck and test this app and its packages (+ client bundle scan)
 #   target: staging    — main: verify, build image ghcr.io/<owner>/mtaani-<app>:sha-<commit>, deploy to staging, check
 #   target: production — release tag <app>@x.y.z or manual: deploy the SAME image digest that ran on staging, check
 #
-# Repository variables:  RENDER_SERVICE_<APP>_STAGING, RENDER_SERVICE_<APP>_PRODUCTION (Render service ids)
+# Repository variables:  RENDER_SERVICE_{API,WORKER,ADMIN}_{STAGING,PRODUCTION} (Render service ids)
 # Environment variables: API_BASE_URL, ADMIN_BASE_URL (per environment: staging / production)
 # Environment secrets:   RENDER_API_KEY (staging and production)
 name: _container-release
@@ -13,11 +14,12 @@ name: _container-release
 on:
   workflow_call:
     inputs:
-      app: { type: string, required: true, description: 'api | worker | admin' }
+      app: { type: string, required: true, description: 'backend | admin (also the release tag prefix and image name)' }
       package: { type: string, required: true }
       dir: { type: string, required: true }
       dockerfile: { type: string, required: true }
       service_var: { type: string, required: true, description: 'RENDER_SERVICE_API → RENDER_SERVICE_API_STAGING / _PRODUCTION' }
+      worker_service_var: { type: string, default: '', description: 'second service running the same image (backend worker)' }
       health_path: { type: string, default: '' }
       base_url_var: { type: string, default: '' }
       scan_dirs: { type: string, default: '', description: 'client bundle dirs to scan after build (admin)' }
@@ -49,11 +51,11 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: '${{ inputs.ref || github.sha }}' }
       - uses: ./.github/actions/setup
-      - run: npx eslint ${{ inputs.dir }}
+      - run: pnpm exec eslint ${{ inputs.dir }}
       - name: Typecheck and test the app and every package it uses
-        run: npx turbo run typecheck test --filter='${{ inputs.package }}...' --concurrency=1
+        run: pnpm exec turbo run typecheck test --filter='${{ inputs.package }}...' --concurrency=1
       - name: Production build
-        run: npx turbo run build --filter='${{ inputs.package }}'
+        run: pnpm exec turbo run build --filter='${{ inputs.package }}'
       - name: No server-only configuration in client bundles
         if: inputs.scan_dirs != ''
         run: node scripts/ci/src/scan-client-bundles.mjs ${{ inputs.scan_dirs }}
@@ -106,6 +108,7 @@ jobs:
     env:
       RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
       SERVICE_ID: ${{ vars[format('{0}_STAGING', inputs.service_var)] }}
+      WORKER_SERVICE_ID: ${{ inputs.worker_service_var != '' && vars[format('{0}_STAGING', inputs.worker_service_var)] || '' }}
       IMAGE: ${{ needs.image.outputs.image }}@${{ needs.image.outputs.digest }}
     steps:
       - uses: actions/checkout@v4
@@ -116,11 +119,14 @@ jobs:
       - name: Staging serves this commit
         if: inputs.health_path != ''
         run: node scripts/ci/src/wait-for-release.mjs "${{ vars[inputs.base_url_var] }}${{ inputs.health_path }}" "${{ needs.image.outputs.sha }}"
+      - name: Deploy the same image to the worker service
+        if: inputs.worker_service_var != ''
+        run: node scripts/ci/src/render-deploy.mjs deploy "$WORKER_SERVICE_ID" "$IMAGE"
       - name: Admin smoke tests
         if: inputs.app == 'admin'
-        working-directory: apps/admin-web
+        working-directory: admin
         env: { ADMIN_BASE_URL: '${{ vars.ADMIN_BASE_URL }}', EXPECT_SHA: '${{ needs.image.outputs.sha }}' }
-        run: npx playwright install --with-deps chromium && npm run e2e
+        run: pnpm exec playwright install --with-deps chromium && pnpm e2e
 
   production:
     if: inputs.target == 'production'
@@ -136,6 +142,7 @@ jobs:
       RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
       SERVICE_ID: ${{ vars[format('{0}_PRODUCTION', inputs.service_var)] }}
       STAGING_SERVICE_ID: ${{ vars[format('{0}_STAGING', inputs.service_var)] }}
+      WORKER_SERVICE_ID: ${{ inputs.worker_service_var != '' && vars[format('{0}_PRODUCTION', inputs.worker_service_var)] || '' }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -167,11 +174,14 @@ jobs:
       - name: Production serves this commit
         if: inputs.health_path != ''
         run: node scripts/ci/src/wait-for-release.mjs "${{ vars[inputs.base_url_var] }}${{ inputs.health_path }}" "${{ steps.rel.outputs.sha }}"
+      - name: Deploy the same image to the worker service
+        if: inputs.worker_service_var != ''
+        run: node scripts/ci/src/render-deploy.mjs deploy "$WORKER_SERVICE_ID" "${{ steps.rel.outputs.image }}@${{ steps.img.outputs.digest }}"
       - name: Admin smoke tests
         if: inputs.app == 'admin'
-        working-directory: apps/admin-web
+        working-directory: admin
         env: { ADMIN_BASE_URL: '${{ vars.ADMIN_BASE_URL }}', EXPECT_SHA: '${{ steps.rel.outputs.sha }}' }
-        run: npx playwright install --with-deps chromium && npm run e2e
+        run: pnpm exec playwright install --with-deps chromium && pnpm e2e
       - name: Release summary
         run: |
           echo "### ${{ inputs.app }} ${{ steps.rel.outputs.version }} → production" >> "$GITHUB_STEP_SUMMARY"

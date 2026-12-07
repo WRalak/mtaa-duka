@@ -12,11 +12,11 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@mtaani/api-client": "*",
-    "@mtaani/design-system": "*",
-    "@mtaani/shared-utils": "*",
-    "@mtaani/supabase": "*",
-    "@mtaani/types": "*"
+    "@mtaani/api-client": "workspace:*",
+    "@mtaani/design-system": "workspace:*",
+    "@mtaani/utils": "workspace:*",
+    "@mtaani/supabase-client": "workspace:*",
+    "@mtaani/types": "workspace:*"
   },
   "peerDependencies": {
     "expo-application": "*",
@@ -27,7 +27,7 @@
     "react-native": "*"
   },
   "devDependencies": {
-    "@mtaani/config": "*",
+    "@mtaani/config": "workspace:*",
     "@types/react": "^19.0.0",
     "expo-application": "~58.1.2",
     "expo-constants": "~58.0.16",

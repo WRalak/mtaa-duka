@@ -1,6 +1,6 @@
 import { CodeEntry, apiErrorMessage, useAuth } from '@mtaani/auth';
 import { Card, Text, Toast } from '@mtaani/design-system/native';
-import { formatPhone } from '@mtaani/shared-utils';
+import { formatPhone } from '@mtaani/utils';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';

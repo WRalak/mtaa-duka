@@ -3,7 +3,7 @@ import { PageHeader, Td, Th } from '@/components/PageHeader';
 import { roleLabel } from '@mtaani/permissions';
 import { apiFor, unwrap } from '@/services/api';
 import { requireStaffSession } from '@/services/session';
-import { formatWhenEat } from '@mtaani/shared-utils';
+import { formatWhenEat } from '@mtaani/utils';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { randomUUID } from 'node:crypto';

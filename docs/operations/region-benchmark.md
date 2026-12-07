@@ -21,17 +21,17 @@ about Kenyan users. Someone in Kenya runs the steps below (about 1 hour includin
 2. **Seed** each project: SQL editor → paste `tools/region-benchmark/seed.sql` → Run.
 3. **Collect keys** from Project Settings → API (URL, `anon`, `service_role`) and Database → connection string
    (Transaction pooler). Keep them in a local shell only; they are deleted with the project.
-4. **Install** (laptop on the Kenyan network): `npm install`, then `cd tools/region-benchmark`.
+4. **Install** (laptop on the Kenyan network): `pnpm install`, then `cd scripts/region-benchmark`.
 5. **Run**, for each network you care about (at least Safaricom 4G; ideally also Airtel 4G and a fixed line), at a quiet
    time and again at peak (5–8 pm EAT):
    ```bash
-   npm run bench --label frankfurt --network "Safaricom 4G, Nairobi, peak" --url https://<fra-ref>.supabase.co --anon-key <anon> --service-key <service_role> --db-url "<pooler url>" --n 100
+   pnpm bench --label frankfurt --network "Safaricom 4G, Nairobi, peak" --url https://<fra-ref>.supabase.co --anon-key <anon> --service-key <service_role> --db-url "<pooler url>" --n 100
    ```
    ```bash
-   npm run bench --label singapore --network "Safaricom 4G, Nairobi, peak" --url https://<sin-ref>.supabase.co --anon-key <anon> --service-key <service_role> --db-url "<pooler url>" --n 100
+   pnpm bench --label singapore --network "Safaricom 4G, Nairobi, peak" --url https://<sin-ref>.supabase.co --anon-key <anon> --service-key <service_role> --db-url "<pooler url>" --n 100
    ```
    Optional: deploy the API's `/health/ready` to a test host in each region and add `--api-url`.
-6. **Compare**: `npm run compare results/frankfurt-….json results/singapore-….json` and paste the table into
+6. **Compare**: `pnpm compare results/frankfurt-….json results/singapore-….json` and paste the table into
    `docs/security/hosting-data-protection.md` §9.7 with the date, network and device.
 7. **Delete both projects** (Project Settings → General → Delete project). Record in §9.7: project refs, deletion time,
    who deleted, and confirm both no longer appear in the organisation's project list.

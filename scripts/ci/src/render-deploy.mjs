@@ -1,7 +1,7 @@
 // Deploys a container image (by digest) to a Render service and waits until it is live, or fails the job.
 // Also answers "was this image ever live on that service?" — the staging-before-production gate.
 //
-//   node render-deploy.mjs deploy  <serviceId> <imageRef>     imageRef = ghcr.io/org/mtaani-api@sha256:...
+//   node render-deploy.mjs deploy  <serviceId> <imageRef>     imageRef = ghcr.io/org/mtaani-backend@sha256:...
 //   node render-deploy.mjs was-live <serviceId> <digest>
 //
 // RENDER_API_KEY must be set. Render API: https://api-docs.render.com (deploys of image-backed services).

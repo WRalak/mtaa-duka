@@ -1,4 +1,4 @@
-import { normaliseKenyanPhone } from '@mtaani/shared-utils';
+import { normaliseKenyanPhone } from '@mtaani/utils';
 import { useState } from 'react';
 import { TextInput, View } from 'react-native';
 import { Badge } from './Badge';

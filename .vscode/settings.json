@@ -9,19 +9,19 @@
   "eslint.workingDirectories": [{ "mode": "auto" }],
   // NativeWind and the admin share one Tailwind preset; class suggestions work in every app.
   "tailwindCSS.experimental.configFile": {
-    "apps/admin-web/tailwind.config.ts": "apps/admin-web/**",
-    "apps/customer-mobile/tailwind.config.ts": "apps/customer-mobile/**",
-    "apps/shop-mobile/tailwind.config.ts": "apps/shop-mobile/**",
-    "apps/rider-mobile/tailwind.config.ts": "apps/rider-mobile/**"
+    "admin/tailwind.config.ts": "admin/**",
+    "customer/tailwind.config.ts": "customer/**",
+    "shop/tailwind.config.ts": "shop/**",
+    "rider/tailwind.config.ts": "rider/**"
   },
   // Jest runs only in the mobile apps; Vitest everywhere else.
   "jest.runMode": "on-demand",
   "jest.virtualFolders": [
-    { "name": "customer-mobile", "rootPath": "apps/customer-mobile" },
-    { "name": "shop-mobile", "rootPath": "apps/shop-mobile" },
-    { "name": "rider-mobile", "rootPath": "apps/rider-mobile" }
+    { "name": "customer", "rootPath": "customer" },
+    { "name": "shop", "rootPath": "shop" },
+    { "name": "rider", "rootPath": "rider" }
   ],
   "files.exclude": { "**/.turbo": true, "**/dist": true, "**/.expo": true },
-  "search.exclude": { "**/node_modules": true, "**/.next": true, "design/screens": true },
+  "search.exclude": { "**/node_modules": true, "**/.next": true, "docs/design/screens": true },
   "[sql]": { "editor.formatOnSave": false }
 }

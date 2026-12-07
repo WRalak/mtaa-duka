@@ -11,7 +11,7 @@ export interface ClientOptions {
   clientHeader?: string;
 }
 
-/** Typed client generated from apps/api/openapi/openapi.json. Regenerate with `npm run openapi`. */
+/** Typed client generated from backend/openapi/openapi.json. Regenerate with `pnpm openapi`. */
 export function createMtaaniClient({ baseUrl, getAccessToken, clientHeader }: ClientOptions) {
   const client = createClient<paths>({ baseUrl });
   const auth: Middleware = {

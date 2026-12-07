@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { clientReadableColumns } from '../src';
 import { resetTestDatabase, testDatabaseUrl } from '../src/testing';
 
-const root = join(import.meta.dirname, '..', '..', '..', 'infrastructure', 'supabase');
+const root = join(import.meta.dirname, '..', '..', '..', 'supabase');
 const norm = (s: string) => s.replace(/--[^\n]*/g, '').replace(/\s+/g, ' ').trim();
 const migrations = norm(readdirSync(join(root, 'migrations')).filter((f) => f.endsWith('.sql')).sort()
   .map((f) => readFileSync(join(root, 'migrations', f), 'utf8')).join('\n'));

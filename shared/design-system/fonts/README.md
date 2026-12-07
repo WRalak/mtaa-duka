@@ -2,7 +2,7 @@
 
 Decision D-12: Satoshi is the required brand typeface. The owner supplies the original files.
 
-Place these files here, then run `npm run fonts:sync -w @mtaani/design-system`:
+Place these files here, then run `pnpm --filter @mtaani/design-system fonts:sync`:
 
 - `Satoshi-Regular.otf` (400)
 - `Satoshi-Medium.otf` (500)

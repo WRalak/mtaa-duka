@@ -1,5 +1,5 @@
 {
-  "name": "@mtaani/rider-mobile",
+  "name": "@mtaani/rider",
   "version": "0.1.0",
   "private": true,
   "main": "expo-router/entry",
@@ -10,13 +10,13 @@
     "test": "jest"
   },
   "dependencies": {
-    "@mtaani/api-client": "*",
-    "@mtaani/auth": "*",
-    "@mtaani/design-system": "*",
-    "@mtaani/shared-utils": "*",
-    "@mtaani/supabase": "*",
-    "@mtaani/types": "*",
-    "@mtaani/validation": "*",
+    "@mtaani/api-client": "workspace:*",
+    "@mtaani/auth": "workspace:*",
+    "@mtaani/design-system": "workspace:*",
+    "@mtaani/utils": "workspace:*",
+    "@mtaani/supabase-client": "workspace:*",
+    "@mtaani/types": "workspace:*",
+    "@mtaani/validation": "workspace:*",
     "@tanstack/react-query": "^5.90.0",
     "expo": "~58.1.0",
     "expo-application": "~58.1.2",
@@ -39,7 +39,7 @@
     "react-native-worklets": "0.13.0"
   },
   "devDependencies": {
-    "@mtaani/config": "*",
+    "@mtaani/config": "workspace:*",
     "@react-native/jest-preset": "0.88.1",
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^30.0.0",

@@ -9,7 +9,6 @@
 !**/.env.example
 .git
 .tmp
-design
 docs
 **/test-results
 **/playwright-report

@@ -1,4 +1,4 @@
-/** Colours from design/mtaani.css (Mtaani Design System v1). Do not add colours here without a design change. */
+/** Colours from docs/design/mtaani.css (Mtaani Design System v1). Do not add colours here without a design change. */
 export const colors = {
   green900: '#06382A',
   green800: '#08503C',

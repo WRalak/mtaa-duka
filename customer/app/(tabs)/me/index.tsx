@@ -1,7 +1,7 @@
 import { colors } from '@mtaani/design-system';
 import { apiErrorMessage, useAuth } from '@mtaani/auth';
 import { Badge, Button, Card, Text, Toast } from '@mtaani/design-system/native';
-import { formatPhone } from '@mtaani/shared-utils';
+import { formatPhone } from '@mtaani/utils';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';

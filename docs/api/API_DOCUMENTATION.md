@@ -1,13 +1,13 @@
 # API documentation
 
-The API (`apps/api`, `https://api.mtaani.co.ke`, staging `https://api.staging.mtaani.co.ke`) is the **only writer of
+The API (`backend`, `https://api.mtaani.co.ke`, staging `https://api.staging.mtaani.co.ke`) is the **only writer of
 business state**. Mobile apps and the admin call it with the user's Supabase access token.
 
 ## The contract
 
-- **Source:** Zod schemas in `packages/validation`, registered with `zod-to-openapi`.
-- **Document:** `apps/api/openapi/openapi.json` (OpenAPI 3.1), checked in. Regenerate with `npm run openapi`, which also
-  regenerates the typed client `packages/api-client` (`openapi-fetch`). CI fails if either is out of date.
+- **Source:** Zod schemas in `shared/validation`, registered with `zod-to-openapi`.
+- **Document:** `backend/openapi/openapi.json` (OpenAPI 3.1), checked in. Regenerate with `pnpm openapi`, which also
+  regenerates the typed client `shared/api-client` (`openapi-fetch`). CI fails if either is out of date.
 - **Browse:** Swagger UI at `/docs` and the raw document at `/openapi.json` in development and staging
   (`API_DOCS_ENABLED`, off by default in production).
 - Endpoint requirements for later slices: [api-requirements.md](api-requirements.md); data per screen:
@@ -17,9 +17,9 @@ business state**. Mobile apps and the admin call it with the user's Supabase acc
 
 | Topic | Rule |
 |---|---|
-| Versioning | Everything under `/v1`. Within `/v1` changes are **additive only** (new endpoints, new optional fields, new enum values clients tolerate). A breaking change needs `/v2` running alongside `/v1` until supported app versions stop using it. CI runs `oasdiff breaking` against the last `api@` release |
+| Versioning | Everything under `/v1`. Within `/v1` changes are **additive only** (new endpoints, new optional fields, new enum values clients tolerate). A breaking change needs `/v2` running alongside `/v1` until supported app versions stop using it. CI runs `oasdiff breaking` against the last `backend@` release |
 | Auth | `Authorization: Bearer <Supabase access token>`. Staff routes (`/v1/admin/*`) also need an active staff record and an MFA (AAL2) session |
-| Errors | `{ "error": { "code", "message", "requestId", "details?" } }`. Codes are listed in `packages/types` (`ERROR_CODES`); messages are safe to show |
+| Errors | `{ "error": { "code", "message", "requestId", "details?" } }`. Codes are listed in `shared/types` (`ERROR_CODES`); messages are safe to show |
 | Request id | `X-Request-Id` accepted or generated, returned on every response and logged |
 | Idempotency | `Idempotency-Key` required on decisions, money, claims and payouts. Same key + same body replays the stored response; same key + different body → 409 |
 | Client version | Mobile apps send `X-Client: customer/1.2.0 (34) android`. When `clients.min_supported` is published, older apps get **426 `UPGRADE_REQUIRED`** (the update screens CP-17, SP-10, RP-12 must be designed first) |

@@ -1,4 +1,4 @@
--- Readable copy of a function defined in infrastructure/supabase/migrations. Edit the migration; a test checks they match.
+-- Readable copy of a function defined in supabase/migrations. Edit the migration; a test checks they match.
 create or replace function app.audit_row_digest(r public.audit_log) returns text language sql immutable as $$
   select encode(extensions.digest(
     coalesce(r.prev_hash, '') || '|' || to_char(r.at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US') || '|' ||

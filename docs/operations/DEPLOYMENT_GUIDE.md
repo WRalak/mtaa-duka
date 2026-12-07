@@ -1,18 +1,20 @@
 # Deployment guide
 
-Mtaani is one repository and **seven independent deployables**. Each is built, configured, versioned, released and
-rolled back on its own; a change to one app never redeploys another. Approved architecture:
+Mtaani is one repository with **five applications** (`customer/`, `shop/`, `rider/`, `admin/`, `backend/`) plus the
+database (`supabase/`). Each is built, configured, versioned, released and rolled back on its own; a change to one
+application never redeploys another. The backend is one build that runs as two Render services (API and worker),
+always on the same release; layout in ADR 0004. Approved architecture:
 [deployment proposal](../decisions/reviews/2026-12-07-deployment-architecture-proposal.md) (H-1…H-10), ADR 0003.
 
 | Deployable | Where it runs | Workflow | Release tag | Production URL / channel |
 |---|---|---|---|---|
-| API | Render web service (container) | `deploy-api.yml` | `api@x.y.z` | `https://api.mtaani.co.ke` |
-| Worker | Render background worker (container) | `deploy-worker.yml` | `worker@x.y.z` | — |
+| Backend — API | Render web service, backend image (`node dist/server.js`) | `deploy-backend.yml` | `backend@x.y.z` | `https://api.mtaani.co.ke` |
+| Backend — worker | Render background worker, same image digest (`node dist/worker.js`) | `deploy-backend.yml` (same run) | `backend@x.y.z` | — |
 | Admin (Mtaani Ops) | Render web service (container) | `deploy-admin.yml` | `admin@x.y.z` | `https://admin.mtaani.co.ke` |
-| Customer app | EAS Build → Google Play (iOS later, H-9) | `build-customer-mobile.yml` | `customer@x.y.z` | EAS channel `production` |
-| Shop app | EAS → Google Play | `build-shop-mobile.yml` | `shop@x.y.z` | EAS channel `production` |
-| Rider app | EAS → Google Play | `build-rider-mobile.yml` | `rider@x.y.z` | EAS channel `production` |
-| Database | Supabase (migrations, `send-sms` Edge Function, auth config) | `database-migrations.yml` | — (by dispatch) | Supabase project of the environment |
+| Customer app | EAS Build → Google Play (iOS later, H-9) | `deploy-customer.yml` | `customer@x.y.z` | EAS channel `production` |
+| Shop app | EAS → Google Play | `deploy-shop.yml` | `shop@x.y.z` | EAS channel `production` |
+| Rider app | EAS → Google Play | `deploy-rider.yml` | `rider@x.y.z` | EAS channel `production` |
+| Database | Supabase (migrations, `send-sms` Edge Function, auth config) | `deploy-database.yml` | — (by dispatch) | Supabase project of the environment |
 
 Staging mirrors production: `api.staging.mtaani.co.ke`, `admin.staging.mtaani.co.ke`, EAS channel `staging`
 (Play internal testing track), a separate Supabase project with fake data only. Nothing is released to production
@@ -20,13 +22,13 @@ that has not run on staging.
 
 ## How a change flows
 
-1. **Pull request.** `ci.yml` checks the repository rules and the affected workspaces. Each deploy/build workflow
-   whose app (or a package it uses) changed runs its verify job: typecheck, tests, production build, client bundle scan.
+1. **Pull request.** `ci.yml` checks the repository rules and the affected workspaces. Each deploy workflow
+   whose application (or a shared package it uses) changed runs its verify job: typecheck, tests, production build, client bundle scan.
 2. **Merge to `main`.** Only the workflows whose paths changed run. Containers: build
-   `ghcr.io/<owner>/mtaani-<app>:sha-<commit>`, deploy that digest to staging, wait until staging reports the commit,
-   run admin smoke tests. Mobile: OTA update to `staging` if the native runtime (fingerprint) is unchanged, otherwise a
+   `ghcr.io/<owner>/mtaani-<app>:sha-<commit>` (`mtaani-backend`, `mtaani-admin`), deploy that digest to staging, wait
+   until staging reports the commit (backend: then the same digest to the worker service), run admin smoke tests. Mobile: OTA update to `staging` if the native runtime (fingerprint) is unchanged, otherwise a
    new staging build submitted to Play internal testing. Database: migrations, function and auth config to staging.
-3. **Release to production.** Bump the app's `package.json` version, merge, then push the tag (e.g. `api@1.4.0`),
+3. **Release to production.** Bump the app's `package.json` version, merge, then push the tag (e.g. `backend@1.4.0`),
    or run the workflow manually with `environment=production`. The `production` GitHub Environment requires a reviewer
    who is not the person who started it (H-7). Containers: the exact image digest that ran on staging is deployed —
    nothing is rebuilt. Mobile: `mode=build` (store build, 5 % staged rollout) or `mode=update` (OTA, only if a
@@ -41,7 +43,7 @@ that has not run on staging.
 
 ## API and app compatibility
 
-- `/v1` changes are additive only; CI blocks breaking changes against the last `api@` release (oasdiff).
+- `/v1` changes are additive only; CI blocks breaking changes against the last `backend@` release (oasdiff).
 - Old app versions keep working. When an app version must stop working, publish `clients.min_supported` (through
   config approval) — older apps then receive `426 UPGRADE_REQUIRED`. This stays off until the update screens
   CP-17, SP-10 and RP-12 are designed and shipped (D-19, H-8).
@@ -62,7 +64,7 @@ On shutdown the API stops reporting ready, finishes in-flight requests and exits
 
 | Deployable | How | Time |
 |---|---|---|
-| API, worker, admin | Actions → `deploy-<app>` → Run workflow → `environment=production`, `ref=<previous tag>` (redeploys that image digest). In an emergency, Render → service → Deploys → roll back | Minutes |
+| Backend (API and worker together), admin | Actions → `deploy-backend` / `deploy-admin` → Run workflow → `environment=production`, `ref=<previous tag>` (redeploys that image digest). In an emergency, Render → service → Deploys → roll back | Minutes |
 | Mobile, OTA update | `eas update:rollback` or republish the previous tag with `mode=update` | Minutes; devices pick it up on next launch |
 | Mobile, store build | Halt the staged rollout in Play Console; fix forward with a new build | Hours |
 | Database | Fix forward with a new migration. Data loss or corruption: point-in-time restore of the Supabase project, then redeploy the matching API version | Depends on restore |

@@ -7,8 +7,8 @@ Nothing here holds a secret: DSNs are set per service and environment in the hos
 
 | Deployable | Errors / traces | Liveness | Release marker |
 |---|---|---|---|
-| API | Sentry project `mtaani-api` (`SENTRY_DSN`), phones masked and query strings stripped before sending | Render health check `/health/ready`; Sentry uptime monitor on `https://api.mtaani.co.ke/health/ready` | `x-mtaani-version` header and `version`/`sha` in health responses |
-| Worker | Sentry project `mtaani-worker` | Redis key `mtaani:worker:heartbeat` (written every 30 s, expires after 90 s); the API's `/health/ready` reports it once the worker runs jobs that users wait on | `release` field of the heartbeat |
+| Backend API | Sentry project `mtaani-api` (`SENTRY_DSN`), phones masked and query strings stripped before sending | Render health check `/health/ready`; Sentry uptime monitor on `https://api.mtaani.co.ke/health/ready` | `x-mtaani-version` header and `version`/`sha` in health responses |
+| Backend worker (worker service, backend image) | Sentry project `mtaani-worker` | Redis key `mtaani:worker:heartbeat` (written every 30 s, expires after 90 s); the API's `/health/ready` reports it once the worker runs jobs that users wait on | `release` field of the heartbeat |
 | Admin | Sentry project `mtaani-admin` (server errors via `instrumentation.ts`) | Render health check and uptime monitor on `/api/health` | `x-mtaani-version` header |
 | Mobile apps | Deferred: `@sentry/react-native` needs a DSN and a native build to verify; added before the first store release (decision register) | — | `X-Client` header in API logs |
 | Database | Supabase dashboard: CPU, connections, slow queries; daily backups / PITR | Supabase status | migration history |

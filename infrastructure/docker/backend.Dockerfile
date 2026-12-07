@@ -1,7 +1,10 @@
 # syntax=docker/dockerfile:1.7
-# Mtaani API image. Build from the repository root:
-#   docker build -f infrastructure/docker/api.Dockerfile --build-arg APP_VERSION=1.2.0 --build-arg GIT_SHA=$(git rev-parse HEAD) -t mtaani-api .
-# Only this app and the workspace packages it imports are copied in (turbo prune). The build bundles those packages
+# Mtaani backend image: ONE image for both backend processes. Build from the repository root:
+#   docker build -f infrastructure/docker/backend.Dockerfile --build-arg APP_VERSION=1.2.0 --build-arg GIT_SHA=$(git rev-parse HEAD) -t mtaani-backend .
+# Default command runs the HTTP API (dist/server.js). The worker runs from the same image with the command
+#   node dist/worker.js
+# (Render: the worker service's dockerCommand), so the API and worker of a release are always the same build.
+# Only the backend and the shared packages it imports are copied in (turbo prune). The build bundles those packages
 # into dist/, so the image holds dist/ plus production dependencies. No secrets are baked in: every
 # environment-specific value is an environment variable at runtime.
 ARG NODE_IMAGE=mirror.gcr.io/library/node:22-bookworm-slim
@@ -9,38 +12,42 @@ ARG NODE_IMAGE=mirror.gcr.io/library/node:22-bookworm-slim
 FROM ${NODE_IMAGE} AS base
 ENV CI=1 npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false
 WORKDIR /repo
+RUN --mount=type=secret,id=extra_ca,required=false \
+    NODE_EXTRA_CA_CERTS=$([ -f /run/secrets/extra_ca ] && echo /run/secrets/extra_ca) \
+    npm install -g pnpm@10.28.0
 
 FROM base AS prune
 COPY . .
 RUN --mount=type=secret,id=extra_ca,required=false \
     NODE_EXTRA_CA_CERTS=$([ -f /run/secrets/extra_ca ] && echo /run/secrets/extra_ca) \
-    npx -y turbo@2.11.14 prune @mtaani/api --docker
+    pnpm dlx turbo@2.11.14 prune @mtaani/backend --docker
 
 FROM base AS build
 COPY --from=prune /repo/out/json/ .
 RUN --mount=type=secret,id=extra_ca,required=false \
     NODE_EXTRA_CA_CERTS=$([ -f /run/secrets/extra_ca ] && echo /run/secrets/extra_ca) \
-    npm ci
+    pnpm install --frozen-lockfile
 COPY --from=prune /repo/out/full/ .
-RUN npm run build -w @mtaani/api
+RUN pnpm --filter @mtaani/backend build
 
 FROM base AS prod-deps
 COPY --from=prune /repo/out/json/ .
 RUN --mount=type=secret,id=extra_ca,required=false \
     NODE_EXTRA_CA_CERTS=$([ -f /run/secrets/extra_ca ] && echo /run/secrets/extra_ca) \
-    npm ci --omit=dev
+    pnpm install --frozen-lockfile --prod
 
 FROM ${NODE_IMAGE} AS run
 ARG APP_VERSION=0.0.0
 ARG GIT_SHA=unknown
 ENV NODE_ENV=production APP_VERSION=${APP_VERSION} GIT_SHA=${GIT_SHA} PORT=4000
-LABEL org.opencontainers.image.title="mtaani-api" org.opencontainers.image.version="${APP_VERSION}" org.opencontainers.image.revision="${GIT_SHA}"
+LABEL org.opencontainers.image.title="mtaani-backend" org.opencontainers.image.version="${APP_VERSION}" org.opencontainers.image.revision="${GIT_SHA}"
 WORKDIR /app
 COPY --from=prod-deps --chown=node:node /repo/node_modules ./node_modules
-COPY --from=build --chown=node:node /repo/apps/api/package.json ./apps/api/package.json
-COPY --from=build --chown=node:node /repo/apps/api/dist ./apps/api/dist
-WORKDIR /app/apps/api
+COPY --from=build --chown=node:node /repo/backend/package.json ./backend/package.json
+COPY --from=build --chown=node:node /repo/backend/dist ./backend/dist
+WORKDIR /app/backend
 USER node
 EXPOSE 4000
-HEALTHCHECK --interval=15s --timeout=3s --start-period=20s CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+# The API answers /health/live; the worker has no HTTP port, its liveness is the Redis heartbeat (infrastructure/monitoring).
+HEALTHCHECK --interval=15s --timeout=3s --start-period=20s CMD node -e "if(require('fs').readFileSync('/proc/1/cmdline','utf8').includes('worker.js'))process.exit(0);fetch('http://127.0.0.1:'+process.env.PORT+'/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node", "dist/server.js"]

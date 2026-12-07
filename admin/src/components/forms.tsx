@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react';
 
-/** `.btn` from design/mtaani.css: primary, sec, gh, danger; `sm` = 40 px admin size. */
+/** `.btn` from docs/design/mtaani.css: primary, sec, gh, danger; `sm` = 40 px admin size. */
 export function Button({ kind = 'primary', size = 'md', className = '', ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { kind?: 'primary' | 'secondary' | 'ghost' | 'danger'; size?: 'sm' | 'md' }) {
   const k = {
     primary: 'bg-green-700 text-white hover:bg-green-800',
