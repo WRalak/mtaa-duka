@@ -1,0 +1,13 @@
+{
+  "name": "@mtaani/constants",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fixed technical values every deployable must agree on (header names, API version, environments, client apps). Business values that may change (fees, timeouts, limits) live in config_values, never here.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json", "test": "vitest run" },
+  "dependencies": { "@mtaani/types": "workspace:*" },
+  "devDependencies": { "@mtaani/config": "workspace:*", "@types/node": "^22.0.0", "typescript": "5.9.3", "vitest": "^5.1.2" }
+}

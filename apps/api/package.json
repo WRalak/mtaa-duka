@@ -13,9 +13,11 @@
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^9.1.0",
-    "@mtaani/schemas": "workspace:*",
+    "@mtaani/constants": "workspace:*",
+    "@mtaani/permissions": "workspace:*",
+    "@mtaani/shared-utils": "workspace:*",
     "@mtaani/types": "workspace:*",
-    "@mtaani/utils": "workspace:*",
+    "@mtaani/validation": "workspace:*",
     "@socket.io/redis-adapter": "^8.3.0",
     "@supabase/supabase-js": "^2.120.0",
     "express": "^5.3.0",

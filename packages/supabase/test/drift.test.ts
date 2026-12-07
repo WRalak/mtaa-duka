@@ -5,17 +5,17 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { clientReadableColumns } from '../src';
 import { resetTestDatabase, testDatabaseUrl } from '../src/testing';
 
-const root = join(import.meta.dirname, '..', '..', '..', 'supabase');
+const root = join(import.meta.dirname, '..', '..', '..', 'infrastructure', 'supabase');
 const norm = (s: string) => s.replace(/--[^\n]*/g, '').replace(/\s+/g, ' ').trim();
 const migrations = norm(readdirSync(join(root, 'migrations')).filter((f) => f.endsWith('.sql')).sort()
   .map((f) => readFileSync(join(root, 'migrations', f), 'utf8')).join('\n'));
 
 describe('readable copies match the migrations', () => {
-  it.each(readdirSync(join(root, 'functions')).filter((f) => f.endsWith('.sql')))('functions/%s', (f) => {
-    expect(migrations).toContain(norm(readFileSync(join(root, 'functions', f), 'utf8')));
+  it.each(readdirSync(join(root, 'schema', 'functions')).filter((f) => f.endsWith('.sql')))('functions/%s', (f) => {
+    expect(migrations).toContain(norm(readFileSync(join(root, 'schema', 'functions', f), 'utf8')));
   });
-  it.each(readdirSync(join(root, 'policies')).filter((f) => f.endsWith('.sql')))('policies/%s', (f) => {
-    const stmts = readFileSync(join(root, 'policies', f), 'utf8').replace(/--[^\n]*/g, '').split(';').map(norm).filter(Boolean);
+  it.each(readdirSync(join(root, 'schema', 'policies')).filter((f) => f.endsWith('.sql')))('policies/%s', (f) => {
+    const stmts = readFileSync(join(root, 'schema', 'policies', f), 'utf8').replace(/--[^\n]*/g, '').split(';').map(norm).filter(Boolean);
     for (const s of stmts) expect(migrations).toContain(s);
   });
 });

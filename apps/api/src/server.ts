@@ -1,11 +1,11 @@
 import { createServer } from 'node:http';
 import { createApp } from './app';
 import { loadEnv } from './config/env';
-import { createPool } from './lib/db';
-import { createLogger } from './lib/logger';
-import { createRedis } from './lib/redis';
+import { createPool } from './database/db';
+import { createLogger } from './common/logging/logger';
+import { createRedis } from './database/redis';
 import { AfricasTalkingSms, UnconfiguredSms } from './integrations/sms';
-import { createAuthAdmin, unconfiguredAuthAdmin } from './lib/supabase-admin';
+import { createAuthAdmin, unconfiguredAuthAdmin } from './integrations/supabase/auth-admin';
 import { attachRealtime } from './realtime';
 
 const env = loadEnv();

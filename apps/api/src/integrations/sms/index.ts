@@ -1,4 +1,4 @@
-import { AppError } from '../../lib/errors';
+import { AppError } from '../../common/errors';
 
 /** Outgoing SMS (critical notices, fallbacks). OTP codes are sent by Supabase Auth's send-SMS hook instead. */
 export interface SmsSender {

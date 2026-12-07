@@ -3,8 +3,8 @@ import { createAdapter } from '@socket.io/redis-adapter';
 import type { Redis } from 'ioredis';
 import { Server } from 'socket.io';
 import type { Env } from '../config/env';
-import type { Logger } from '../lib/logger';
-import { verifyAccessToken } from '../middleware/auth';
+import type { Logger } from '../common/logging/logger';
+import { verifyAccessToken } from '../common/security/authenticate';
 
 /**
  * Socket.IO for high-frequency rider location (decision in 01 plan §1.3). Phase 0: authenticated handshake only.

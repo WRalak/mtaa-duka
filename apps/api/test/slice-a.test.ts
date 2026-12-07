@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { createAuthUser } from '@mtaani/supabase/testing';
 import request from 'supertest';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import type { Db } from '../src/lib/db';
+import type { Db } from '../src/database/db';
 import { setup, staffUser, token } from './helpers';
 
 let ctx: Awaited<ReturnType<typeof setup>>;

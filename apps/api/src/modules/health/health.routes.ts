@@ -1,4 +1,4 @@
-import type { Db } from '../../lib/db';
+import type { Db } from '../../database/db';
 import { Router } from 'express';
 import type { Redis } from 'ioredis';
 

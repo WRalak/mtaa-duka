@@ -1,4 +1,4 @@
-import type { Queryable } from '../lib/db';
+import type { Queryable } from '../database/db';
 
 /** Published value of a config key (global scope unless given). Throws if missing: no hidden code defaults. */
 export async function getConfig<T>(

@@ -1,4 +1,4 @@
-import { assertWholeKsh, MoneyError, roundHalfUpKsh } from '@mtaani/utils';
+import { assertWholeKsh, MoneyError, roundHalfUpKsh } from '@mtaani/shared-utils';
 
 /**
  * Commission (decisions D-2, D-3): flat rate (pilot 8%, config `commission.rate_bp`) on each shop sub-order's

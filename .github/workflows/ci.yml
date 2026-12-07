@@ -34,6 +34,6 @@ jobs:
         run: |
           pnpm openapi
           git diff --exit-code -- apps/api/openapi packages/api-client/src/schema.d.ts
-      - run: pnpm --filter @mtaani/admin build
+      - run: pnpm --filter @mtaani/admin-web build
       - run: pnpm --filter @mtaani/api build
       - run: pnpm --filter @mtaani/worker build

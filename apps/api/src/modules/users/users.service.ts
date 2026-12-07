@@ -1,10 +1,10 @@
 import type { ClientApp } from '@mtaani/types';
-import { maskPhone, normaliseKenyanPhone } from '@mtaani/utils';
-import type { AuthContext } from '../../lib/context';
-import { withTx } from '../../lib/db';
-import type { AppDeps } from '../../lib/deps';
-import { AppError } from '../../lib/errors';
-import { recordAudit } from '../audit/audit.repository';
+import { maskPhone, normaliseKenyanPhone } from '@mtaani/shared-utils';
+import type { AuthContext } from '../../common/security/auth-context';
+import { withTx } from '../../database/db';
+import type { AppDeps } from '../../config/deps';
+import { AppError } from '../../common/errors';
+import { recordAudit } from '../audit-logs/audit.repository';
 import * as repo from './users.repository';
 
 /** Supabase puts the verified phone in the token as digits without "+" (e.g. 254712345678). */

@@ -1,5 +1,5 @@
 import { getConfig } from '../../config/pilot-settings';
-import type { Queryable } from '../../lib/db';
+import type { Queryable } from '../../database/db';
 import type { PaymentsMode } from '@mtaani/types';
 
 /**

@@ -43,7 +43,7 @@ describe('approval-escalation', () => {
 
   it('runs through BullMQ against Redis', async () => {
     const url = process.env.TEST_REDIS_URL;
-    if (!url) return; // Redis-backed check runs locally (infra/scripts/test-db.sh) and in CI.
+    if (!url) return; // Redis-backed check runs locally (scripts/test-db.sh) and in CI.
     const connection = new Redis(url, { maxRetriesPerRequest: null });
     const name = `approvals-test-${Date.now()}`;
     const q = new Queue(name, { connection });

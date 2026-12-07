@@ -1,5 +1,5 @@
 /**
- * Domain enums and types: the single list of allowed values. `@mtaani/schemas` builds its Zod enums from
+ * Domain enums and types: the single list of allowed values. `@mtaani/validation` builds its Zod enums from
  * these arrays, so a value is added in exactly one place.
  */
 

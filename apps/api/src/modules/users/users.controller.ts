@@ -1,6 +1,6 @@
-import { ConsentBody, PhoneChangeCheckBody, RegisterBody, UpdateProfileBody } from '@mtaani/schemas';
+import { ConsentBody, PhoneChangeCheckBody, RegisterBody, UpdateProfileBody } from '@mtaani/validation';
 import type { RequestHandler } from 'express';
-import type { AppDeps } from '../../lib/deps';
+import type { AppDeps } from '../../config/deps';
 import * as svc from './users.service';
 
 export function usersController(deps: AppDeps) {

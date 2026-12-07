@@ -4,10 +4,10 @@ import { createAuthUser, resetTestDatabase, testDatabaseUrl } from '@mtaani/supa
 import { SignJWT } from 'jose';
 import { createApp } from '../src/app';
 import { loadEnv } from '../src/config/env';
-import { createPool, type Db } from '../src/lib/db';
-import { createLogger } from '../src/lib/logger';
+import { createPool, type Db } from '../src/database/db';
+import { createLogger } from '../src/common/logging/logger';
 import type { SmsSender } from '../src/integrations/sms';
-import type { AuthAdmin } from '../src/lib/supabase-admin';
+import type { AuthAdmin } from '../src/integrations/supabase/auth-admin';
 
 export const SECRET = 'test-secret-test-secret-test-secret-123';
 

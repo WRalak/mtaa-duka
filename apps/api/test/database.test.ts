@@ -1,12 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { getConfig } from '../src/config/pilot-settings';
-import { beginIdempotent, completeIdempotent } from '../src/lib/idempotency-store';
-import { createPool, type Db } from '../src/lib/db';
-import { queryAudit, recordAudit, verifyAuditChain } from '../src/modules/audit/audit.repository';
+import { beginIdempotent, completeIdempotent } from '../src/database/idempotency-store';
+import { createPool, type Db } from '../src/database/db';
+import { queryAudit, recordAudit, verifyAuditChain } from '../src/modules/audit-logs/audit.repository';
 import {
   ApprovalDecisionError, decideApproval, escalateOverdue, getApproval, listApprovals, requestApproval as createApproval,
-} from '../src/modules/staff/approvals.service';
+} from '../src/modules/administration/approvals.service';
 import { createAuthUser, resetTestDatabase, testDatabaseUrl } from '@mtaani/supabase/testing';
 
 let db: Db;

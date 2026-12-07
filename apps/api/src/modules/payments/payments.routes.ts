@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import type { Db } from '../../lib/db';
+import type { Db } from '../../database/db';
 import { paymentsController } from './payments.controller';
 
 /** Admin payments routes. Daraja integration (sandbox only until the D-17 gate) arrives in slice D. */

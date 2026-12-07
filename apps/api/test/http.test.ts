@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { createAuthUser } from '@mtaani/supabase/testing';
-import type { Db } from '../src/lib/db';
-import { recordAudit } from '../src/modules/audit/audit.repository';
-import { requestApproval as createApproval } from '../src/modules/staff/approvals.service';
+import type { Db } from '../src/database/db';
+import { recordAudit } from '../src/modules/audit-logs/audit.repository';
+import { requestApproval as createApproval } from '../src/modules/administration/approvals.service';
 import request from 'supertest';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { setup, staffUser, token } from './helpers';

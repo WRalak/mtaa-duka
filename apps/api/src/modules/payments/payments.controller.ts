@@ -1,5 +1,5 @@
 import type { RequestHandler } from 'express';
-import type { Db } from '../../lib/db';
+import type { Db } from '../../database/db';
 import { currentPaymentsMode } from './payments-mode.service';
 
 export function paymentsController(db: Db) {

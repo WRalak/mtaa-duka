@@ -1,5 +1,5 @@
 import type { AppRole } from '@mtaani/types';
-import { withUserScope, type Db, type Queryable } from '../../lib/db';
+import { withUserScope, type Db, type Queryable } from '../../database/db';
 
 export interface ProfileRow {
   id: string;

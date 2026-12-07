@@ -1,5 +1,5 @@
 import { extendZodWithOpenApi, OpenApiGeneratorV31, OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
-import * as S from '@mtaani/schemas';
+import * as S from '@mtaani/validation';
 import { z } from 'zod';
 
 extendZodWithOpenApi(z);

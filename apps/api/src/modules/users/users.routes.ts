@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import type { AppDeps } from '../../lib/deps';
-import { rateLimit } from '../../middleware/rate-limit';
+import type { AppDeps } from '../../config/deps';
+import { rateLimit } from '../../common/security/rate-limit';
 import { usersController } from './users.controller';
 
 export function usersRoutes(deps: AppDeps): Router {
