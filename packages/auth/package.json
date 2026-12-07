@@ -5,7 +5,9 @@
   "description": "Mobile sign-in shared by the customer, shop and rider apps: Supabase phone-code session kept in SecureStore, AuthProvider, AuthStack, phone and code entry.",
   "main": "src/index.ts",
   "types": "src/index.ts",
-  "exports": { ".": "./src/index.ts" },
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"
   },
@@ -17,6 +19,8 @@
     "@mtaani/types": "workspace:*"
   },
   "peerDependencies": {
+    "expo-application": "*",
+    "expo-constants": "*",
     "expo-router": "*",
     "expo-secure-store": "*",
     "react": "*",
@@ -25,6 +29,8 @@
   "devDependencies": {
     "@mtaani/config": "workspace:*",
     "@types/react": "^19.0.0",
+    "expo-application": "~58.1.2",
+    "expo-constants": "~58.0.16",
     "expo-router": "~58.0.33",
     "expo-secure-store": "~58.0.3",
     "nativewind": "4.2.7",

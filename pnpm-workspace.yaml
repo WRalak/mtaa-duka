@@ -2,3 +2,4 @@ packages:
   - "apps/*"
   - "packages/*"
   - "scripts/region-benchmark"
+  - "scripts/ci"

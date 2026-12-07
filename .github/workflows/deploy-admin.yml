@@ -1,0 +1,66 @@
+# Admin dashboard (admin.mtaani.co.ke). Server-side configuration only: no NEXT_PUBLIC_* variables.
+# pull request → verify · push to main → staging · tag admin@x.y.z → production (approval) · manual → either, or rollback.
+# Rollback: Actions → deploy-admin → Run workflow → environment=production, ref=<previous admin@ tag>.
+name: deploy-admin
+
+on:
+  push:
+    branches: [main]
+    tags: ['admin@*'] # path filters do not apply to tag pushes
+    paths:
+      - 'apps/admin-web/**'
+      - 'packages/api-client/**'
+      - 'packages/config/**'
+      - 'packages/constants/**'
+      - 'packages/design-system/**'
+      - 'packages/permissions/**'
+      - 'packages/shared-utils/**'
+      - 'packages/types/**'
+      - 'packages/validation/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/deploy-admin.yml'
+      - 'infrastructure/docker/admin-web.Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/_container-release.yml'
+      - '.github/actions/setup/**'
+  pull_request:
+    paths:
+      - 'apps/admin-web/**'
+      - 'packages/api-client/**'
+      - 'packages/config/**'
+      - 'packages/constants/**'
+      - 'packages/design-system/**'
+      - 'packages/permissions/**'
+      - 'packages/shared-utils/**'
+      - 'packages/types/**'
+      - 'packages/validation/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/deploy-admin.yml'
+      - 'infrastructure/docker/admin-web.Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/_container-release.yml'
+      - '.github/actions/setup/**'
+  workflow_dispatch:
+    inputs:
+      environment: { type: choice, options: [staging, production], default: staging }
+      ref: { type: string, required: false, description: 'production: release tag (admin@x.y.z) or commit on main; staging: any commit on main' }
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  release:
+    uses: ./.github/workflows/_container-release.yml
+    secrets: inherit
+    with:
+      app: admin
+      package: '@mtaani/admin-web'
+      dir: apps/admin-web
+      dockerfile: infrastructure/docker/admin-web.Dockerfile
+      service_var: RENDER_SERVICE_ADMIN
+      health_path: '/api/health'
+      base_url_var: 'ADMIN_BASE_URL'
+      scan_dirs: 'apps/admin-web/.next/static'
+      target: ${{ github.event_name == 'pull_request' && 'verify' || ((github.ref_type == 'tag' || inputs.environment == 'production') && 'production' || 'staging') }}
+      ref: ${{ github.ref_type == 'tag' && github.ref_name || inputs.ref || '' }}

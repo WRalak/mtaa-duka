@@ -1,0 +1,62 @@
+# Rider app (Android first; iOS after the pilot). Builds and publishes ONLY this app.
+# pull request → verify + client bundle scan · push to main → staging (OTA update if the native runtime is unchanged,
+# else a new build on the Play internal track) · tag rider@x.y.z or manual → production (approval).
+# Rollback: an OTA update is rolled back with `eas update:rollback` or by re-running this workflow with mode=update and the
+# previous tag; a store build is rolled back by halting the staged rollout in Play Console (docs/operations/DEPLOYMENT_GUIDE.md).
+name: build-rider-mobile
+
+on:
+  push:
+    branches: [main]
+    tags: ['rider@*']
+    paths:
+      - 'apps/rider-mobile/**'
+      - 'packages/api-client/**'
+      - 'packages/auth/**'
+      - 'packages/config/**'
+      - 'packages/constants/**'
+      - 'packages/design-system/**'
+      - 'packages/shared-utils/**'
+      - 'packages/supabase/**'
+      - 'packages/types/**'
+      - 'packages/validation/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/build-rider-mobile.yml'
+      - '.github/workflows/_mobile-release.yml'
+      - '.github/actions/setup/**'
+  pull_request:
+    paths:
+      - 'apps/rider-mobile/**'
+      - 'packages/api-client/**'
+      - 'packages/auth/**'
+      - 'packages/config/**'
+      - 'packages/constants/**'
+      - 'packages/design-system/**'
+      - 'packages/shared-utils/**'
+      - 'packages/supabase/**'
+      - 'packages/types/**'
+      - 'packages/validation/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/build-rider-mobile.yml'
+      - '.github/workflows/_mobile-release.yml'
+      - '.github/actions/setup/**'
+  workflow_dispatch:
+    inputs:
+      environment: { type: choice, options: [staging, production], default: staging }
+      mode: { type: choice, options: [auto, build, update], default: auto, description: 'auto: OTA update when a build with the same runtime exists, else a new build' }
+      ref: { type: string, required: false, description: 'production: release tag (rider@x.y.z) or commit on main' }
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: ./.github/workflows/_mobile-release.yml
+    secrets: inherit
+    with:
+      app: rider
+      package: '@mtaani/rider-mobile'
+      dir: apps/rider-mobile
+      target: ${{ github.event_name == 'pull_request' && 'verify' || ((github.ref_type == 'tag' || inputs.environment == 'production') && 'production' || 'staging') }}
+      mode: ${{ inputs.mode || 'auto' }}
+      ref: ${{ github.ref_type == 'tag' && github.ref_name || inputs.ref || '' }}

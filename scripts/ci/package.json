@@ -1,0 +1,15 @@
+{
+  "name": "@mtaani/ci-scripts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks run by the GitHub Actions workflows: client bundle secret scan, workflow path filters, migration rules.",
+  "scripts": {
+    "scan-bundles": "node src/scan-client-bundles.mjs",
+    "check-workflow-paths": "node src/check-workflow-paths.mjs",
+    "check-migrations": "node src/check-migrations.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": { "yaml": "^2.9.1" },
+  "devDependencies": { "@types/node": "^22.0.0", "vitest": "^5.1.2" }
+}

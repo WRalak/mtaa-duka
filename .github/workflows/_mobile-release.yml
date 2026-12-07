@@ -1,0 +1,114 @@
+# Reusable: check, build and publish ONE mobile app with EAS. Called by build-{customer,shop,rider}-mobile.yml.
+#
+#   target: verify     — pull request: lint, typecheck, test, JS bundle export and client bundle scan
+#   target: staging    — main: OTA update on channel "staging" when a build with the same native runtime (fingerprint)
+#                        exists, else a new store build submitted to the Play internal track
+#   target: production — tag <app>@x.y.z or manual, with approval: mode=build → store build, 5 % staged rollout;
+#                        mode=update → OTA update on channel "production" (only if a production build has this runtime)
+#
+# Repository variables: EXPO_OWNER, EAS_PROJECT_ID_<APP> (e.g. EAS_PROJECT_ID_CUSTOMER)
+# Environment secrets:  EXPO_TOKEN (staging, production). Public app configuration (EXPO_PUBLIC_*) lives in the EAS
+#                       environments "preview" and "production", never in this repository. Play submission uses the
+#                       service account key uploaded to EAS.
+# Optional secret:      CLIENT_SCAN_SECRET_VALUES — real server secret values the bundle must not contain.
+name: _mobile-release
+
+on:
+  workflow_call:
+    inputs:
+      app: { type: string, required: true, description: 'customer | shop | rider' }
+      package: { type: string, required: true }
+      dir: { type: string, required: true }
+      target: { type: string, required: true }
+      mode: { type: string, default: auto }
+      ref: { type: string, default: '' }
+      platform: { type: string, default: android }
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: inputs.target != 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.ref || github.sha }}' }
+      - uses: ./.github/actions/setup
+      - run: pnpm lint
+      - name: Typecheck and test the app and every package it uses
+        run: pnpm turbo run typecheck test --filter='${{ inputs.package }}...' --concurrency=1
+      - name: Export the JavaScript bundle
+        working-directory: ${{ inputs.dir }}
+        run: npx expo export --platform ${{ inputs.platform }} --output-dir dist
+      - name: No server-only configuration in the bundle
+        env: { CLIENT_SCAN_SECRET_VALUES: '${{ secrets.CLIENT_SCAN_SECRET_VALUES }}' }
+        run: node scripts/ci/src/scan-client-bundles.mjs ${{ inputs.dir }}/dist
+
+  publish:
+    needs: verify
+    if: always() && inputs.target != 'verify' && (needs.verify.result == 'success' || (inputs.target == 'production' && needs.verify.result == 'skipped'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # production: required reviewers with "prevent self-review" (maker-checker, D-6).
+    environment: ${{ inputs.target }}
+    concurrency: { group: 'mobile-${{ inputs.app }}-${{ inputs.target }}', cancel-in-progress: false }
+    env:
+      EXPO_OWNER: ${{ vars.EXPO_OWNER }}
+      EAS_PROJECT_ID: ${{ vars[format('EAS_PROJECT_ID_{0}', inputs.app)] }}
+      PROFILE: ${{ inputs.target }}
+      CHANNEL: ${{ inputs.target }}
+      EAS_ENV: ${{ inputs.target == 'production' && 'production' || 'preview' }}
+    defaults:
+      run: { working-directory: '${{ inputs.dir }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Resolve the release
+        id: rel
+        working-directory: .
+        run: |
+          REF='${{ inputs.ref }}'
+          SHA=$(git rev-parse "${REF:-$GITHUB_SHA}^{commit}")
+          git merge-base --is-ancestor "$SHA" origin/main || { echo "::error::$SHA is not on main"; exit 1; }
+          VERSION=$(git show "$SHA:${{ inputs.dir }}/package.json" | node -p "JSON.parse(require('fs').readFileSync(0)).version")
+          if [[ "$REF" == ${{ inputs.app }}@* && "$REF" != "${{ inputs.app }}@$VERSION" ]]; then
+            echo "::error::tag $REF does not match ${{ inputs.dir }}/package.json version $VERSION"; exit 1
+          fi
+          git checkout -q "$SHA"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/setup
+      - uses: expo/expo-github-action@v8
+        with: { eas-version: latest, token: '${{ secrets.EXPO_TOKEN }}' }
+      - name: Native runtime (fingerprint) of this commit
+        id: rt
+        run: |
+          RT=$(APP_ENV=$PROFILE npx expo-updates runtimeversion:resolve --platform ${{ inputs.platform }} | node -p "JSON.parse(require('fs').readFileSync(0)).runtimeVersion")
+          echo "runtime=$RT" >> "$GITHUB_OUTPUT"
+          BUILDS=$(eas build:list --platform ${{ inputs.platform }} --build-profile "$PROFILE" --runtime-version "$RT" --status finished --limit 1 --json --non-interactive || echo '[]')
+          echo "has_build=$(node -p "JSON.parse(process.argv[1]).length > 0" "$BUILDS")" >> "$GITHUB_OUTPUT"
+      - name: Choose build or OTA update
+        id: how
+        run: |
+          MODE='${{ inputs.mode }}'
+          HAS='${{ steps.rt.outputs.has_build }}'
+          if [[ "$MODE" == auto ]]; then MODE=$([[ "$HAS" == true ]] && echo update || echo build); fi
+          if [[ "$MODE" == update && "$HAS" != true ]]; then
+            echo "::error::no $PROFILE build has runtime ${{ steps.rt.outputs.runtime }}: native code changed, so this release needs mode=build"; exit 1
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+      - name: Store build (${{ inputs.target }}) and submit
+        if: steps.how.outputs.mode == 'build'
+        run: eas build --profile "$PROFILE" --platform ${{ inputs.platform }} --auto-submit-with-profile "$PROFILE" --non-interactive --no-wait --message "${{ inputs.app }} ${{ steps.rel.outputs.version }} ${{ steps.rel.outputs.sha }}"
+      - name: OTA update (${{ inputs.target }})
+        if: steps.how.outputs.mode == 'update'
+        run: eas update --channel "$CHANNEL" --environment "$EAS_ENV" --platform ${{ inputs.platform }} --non-interactive --message "${{ inputs.app }} ${{ steps.rel.outputs.version }} ${{ steps.rel.outputs.sha }}"
+      - name: Release summary
+        run: |
+          {
+            echo "### ${{ inputs.app }} ${{ steps.rel.outputs.version }} → ${{ inputs.target }} (${{ steps.how.outputs.mode }})"
+            echo "Commit \`${{ steps.rel.outputs.sha }}\`, runtime \`${{ steps.rt.outputs.runtime }}\`."
+            echo "Store builds are submitted by EAS; production starts at a 5 % staged rollout in Play Console."
+          } >> "$GITHUB_STEP_SUMMARY"

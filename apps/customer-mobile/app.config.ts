@@ -1,14 +1,16 @@
 import type { ExpoConfig } from 'expo/config';
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { withEnvironment } = require('@mtaani/config/expo-app-config') as { withEnvironment: (c: ExpoConfig, pkg: { version: string }) => ExpoConfig };
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const pkg = require('./package.json') as { version: string };
 
 // Foreground location only (coverage, drop pin). No background location.
 // App icon and splash artwork are awaited from the owner (A-5); Expo defaults are used until then.
-const env = process.env.APP_ENV ?? 'development';
-
+/** Production identity. Environment name, package-id suffix, version, runtime version and update channel: withEnvironment. */
 const config: ExpoConfig = {
-  name: env === 'production' ? 'Mtaani' : 'Mtaani ({env})'.replace('{env}', env),
+  name: 'Mtaani',
   slug: 'mtaani-customer',
   scheme: 'mtaani',
-  version: '0.1.0',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
   android: {
@@ -32,7 +34,7 @@ const config: ExpoConfig = {
     ] as [string, Record<string, unknown>][]),
   ],
   experiments: { typedRoutes: true },
-  extra: { appEnv: env, apiUrl: process.env.EXPO_PUBLIC_API_URL ?? null },
+  extra: { apiUrl: process.env.EXPO_PUBLIC_API_URL ?? null },
 };
 
-export default config;
+export default withEnvironment(config, pkg);

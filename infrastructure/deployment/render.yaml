@@ -1,0 +1,106 @@
+# Render Blueprint: the server side of ONE Mtaani environment (H-1, H-2). Apply it once per environment as its own
+# Blueprint (staging first), replacing ENV with staging or production. The Blueprint creates the services; it does NOT
+# deploy code. Each service then receives image digests only from its own GitHub workflow (deploy-api.yml,
+# deploy-worker.yml, deploy-admin.yml) through the Render API, so one service never redeploys another.
+#
+# Region: the same as this environment's Supabase project (frankfurt or singapore, D-13/D-20). Change `region` on
+# every service before applying if the benchmark favours Singapore.
+#
+# Images are private in GHCR: create a Render registry credential "ghcr-mtaani" (a GitHub token with read:packages).
+# Secrets are `sync: false`: Render asks for them when the Blueprint is applied, they live only in Render, and they
+# differ per environment. Never put a value in this file.
+# After applying, copy the three service ids into the repository variables
+# RENDER_SERVICE_{API,WORKER,ADMIN}_{STAGING,PRODUCTION} used by the deploy workflows.
+
+previews:
+  generation: off
+
+services:
+  - type: web
+    name: mtaani-api-ENV
+    runtime: image
+    image: { url: ghcr.io/wralak/mtaani-api:bootstrap, creds: { fromRegistryCreds: { name: ghcr-mtaani } } } # replaced by the first deploy-api.yml run
+    region: frankfurt
+    plan: standard
+    numInstances: 2 # zero-downtime deploys and one spare during a crash
+    healthCheckPath: /health/ready
+    autoDeploy: false
+    domains: [api.ENV.mtaani.co.ke] # production: api.mtaani.co.ke
+    envVars:
+      - fromGroup: mtaani-api-ENV
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: mtaani-redis-ENV, property: connectionString }
+
+  - type: worker
+    name: mtaani-worker-ENV
+    runtime: image
+    image: { url: ghcr.io/wralak/mtaani-worker:bootstrap, creds: { fromRegistryCreds: { name: ghcr-mtaani } } }
+    region: frankfurt
+    plan: starter
+    numInstances: 1
+    autoDeploy: false
+    envVars:
+      - fromGroup: mtaani-worker-ENV
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: mtaani-redis-ENV, property: connectionString }
+
+  - type: web
+    name: mtaani-admin-ENV
+    runtime: image
+    image: { url: ghcr.io/wralak/mtaani-admin:bootstrap, creds: { fromRegistryCreds: { name: ghcr-mtaani } } }
+    region: frankfurt
+    plan: starter
+    numInstances: 1
+    healthCheckPath: /api/health
+    autoDeploy: false
+    domains: [admin.ENV.mtaani.co.ke] # production: admin.mtaani.co.ke
+    envVars:
+      - fromGroup: mtaani-admin-ENV
+
+  - type: keyvalue
+    name: mtaani-redis-ENV
+    region: frankfurt
+    plan: starter
+    maxmemoryPolicy: noeviction # BullMQ jobs must never be evicted
+    ipAllowList: [] # private network only
+
+envVarGroups:
+  # API: every variable in apps/api/.env.example. Only the API holds the service-role key and payment credentials.
+  - name: mtaani-api-ENV
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: APP_ENV, value: ENV }
+      - { key: LOG_LEVEL, value: info }
+      - { key: CORS_ORIGINS, value: '' }
+      - { key: ADMIN_URL, value: https://admin.ENV.mtaani.co.ke }
+      - { key: MPESA_ENV, value: sandbox } # production only after the D-17 gate
+      - { key: MPESA_CALLBACK_BASE_URL, value: https://api.ENV.mtaani.co.ke }
+      - { key: SENTRY_TRACES_SAMPLE_RATE, value: '0.1' }
+      - { key: DATABASE_URL, sync: false }
+      - { key: SUPABASE_URL, sync: false }
+      - { key: SUPABASE_JWKS_URL, sync: false }
+      - { key: SUPABASE_JWT_ISSUER, sync: false }
+      - { key: SUPABASE_SERVICE_ROLE_KEY, sync: false }
+      - { key: AT_USERNAME, sync: false }
+      - { key: AT_API_KEY, sync: false }
+      - { key: AT_SENDER_ID, sync: false }
+      - { key: MPESA_CONSUMER_KEY, sync: false }
+      - { key: MPESA_CONSUMER_SECRET, sync: false }
+      - { key: MPESA_PASSKEY, sync: false }
+      - { key: MPESA_SHORTCODE, sync: false }
+      - { key: GOOGLE_MAPS_API_KEY, sync: false }
+      - { key: SENTRY_DSN, sync: false }
+  - name: mtaani-worker-ENV
+    envVars:
+      - { key: APP_ENV, value: ENV }
+      - { key: LOG_LEVEL, value: info }
+      - { key: DATABASE_URL, sync: false }
+      - { key: SENTRY_DSN, sync: false }
+  # Admin: server-side runtime configuration. The anon key is public by design; no service-role key here.
+  - name: mtaani-admin-ENV
+    envVars:
+      - { key: APP_ENV, value: ENV }
+      - { key: API_URL, value: https://api.ENV.mtaani.co.ke }
+      - { key: SUPABASE_URL, sync: false }
+      - { key: SUPABASE_ANON_KEY, sync: false }
+      - { key: SENTRY_DSN, sync: false }

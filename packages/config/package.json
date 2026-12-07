@@ -7,14 +7,16 @@
     "tsconfig.node.json",
     "tsconfig.react.json",
     "eslint.base.mjs",
-    "prettier.json"
+    "prettier.json",
+    "expo-app-config.cjs"
   ],
   "exports": {
     "./eslint": "./eslint.base.mjs",
     "./prettier": "./prettier.json",
     "./tsconfig.base.json": "./tsconfig.base.json",
     "./tsconfig.node.json": "./tsconfig.node.json",
-    "./tsconfig.react.json": "./tsconfig.react.json"
+    "./tsconfig.react.json": "./tsconfig.react.json",
+    "./expo-app-config": "./expo-app-config.cjs"
   },
   "type": "module",
   "dependencies": {

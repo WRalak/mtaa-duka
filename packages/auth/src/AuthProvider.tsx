@@ -4,6 +4,7 @@ import type { ClientApp } from '@mtaani/types';
 import type { Session } from '@mtaani/supabase';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Screen, StateMessage } from '@mtaani/design-system/native';
+import { clientHeaderFor } from './clientInfo';
 import { secureSessionStorage } from './secureStorage';
 
 /** Terms/Privacy versions recorded with consent. Final legal text is pending (B-18); bump when it is published. */
@@ -68,8 +69,13 @@ export function AuthProvider({ app, config, children }: { app: ClientApp; config
 function ConfiguredAuth({ app, url, anonKey, apiUrl, children }: { app: ClientApp; url: string; anonKey: string; apiUrl: string; children: React.ReactNode }) {
   const supabase = useMemo(() => createSupabaseClient(url, anonKey, secureSessionStorage), [url, anonKey]);
   const api = useMemo(
-    () => createMtaaniClient({ baseUrl: apiUrl, getAccessToken: async () => (await supabase.auth.getSession()).data.session?.access_token ?? null }),
-    [supabase, apiUrl],
+    () =>
+      createMtaaniClient({
+        baseUrl: apiUrl,
+        getAccessToken: async () => (await supabase.auth.getSession()).data.session?.access_token ?? null,
+        clientHeader: clientHeaderFor(app),
+      }),
+    [supabase, apiUrl, app],
   );
   const [session, setSession] = useState<Session | null>(null);
   const [status, setStatus] = useState<AuthValue['status']>('loading');

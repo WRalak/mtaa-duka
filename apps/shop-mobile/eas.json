@@ -4,33 +4,44 @@
     "appVersionSource": "remote"
   },
   "build": {
+    "base": {
+      "node": "22.20.0",
+      "pnpm": "10.28.0",
+      "android": { "image": "latest" }
+    },
     "development": {
+      "extends": "base",
       "developmentClient": true,
       "distribution": "internal",
-      "env": {
-        "APP_ENV": "development"
-      }
+      "channel": "development",
+      "environment": "development",
+      "env": { "APP_ENV": "development" }
     },
-    "preview": {
-      "distribution": "internal",
-      "android": {
-        "buildType": "apk"
-      },
-      "env": {
-        "APP_ENV": "preview"
-      }
+    "staging": {
+      "extends": "base",
+      "distribution": "store",
+      "channel": "staging",
+      "environment": "preview",
+      "autoIncrement": true,
+      "android": { "buildType": "app-bundle" },
+      "env": { "APP_ENV": "staging" }
     },
     "production": {
-      "android": {
-        "buildType": "app-bundle"
-      },
-      "env": {
-        "APP_ENV": "production"
-      },
-      "autoIncrement": true
+      "extends": "base",
+      "distribution": "store",
+      "channel": "production",
+      "environment": "production",
+      "autoIncrement": true,
+      "android": { "buildType": "app-bundle" },
+      "env": { "APP_ENV": "production" }
     }
   },
   "submit": {
-    "production": {}
+    "staging": {
+      "android": { "track": "internal", "releaseStatus": "completed" }
+    },
+    "production": {
+      "android": { "track": "production", "releaseStatus": "inProgress", "rollout": 0.05 }
+    }
   }
 }

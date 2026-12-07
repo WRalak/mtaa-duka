@@ -1,0 +1,64 @@
+# API (api.mtaani.co.ke). Deploys only the API; the worker and admin have their own workflows.
+# pull request → verify · push to main → staging · tag api@x.y.z → production (approval) · manual → either, or rollback.
+# Rollback: Actions → deploy-api → Run workflow → environment=production, ref=<previous api@ tag>.
+name: deploy-api
+
+on:
+  push:
+    branches: [main]
+    tags: ['api@*'] # path filters do not apply to tag pushes
+    paths:
+      - 'apps/api/**'
+      - 'packages/config/**'
+      - 'packages/constants/**'
+      - 'packages/permissions/**'
+      - 'packages/shared-utils/**'
+      - 'packages/supabase/**'
+      - 'packages/types/**'
+      - 'packages/validation/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/deploy-api.yml'
+      - 'infrastructure/docker/api.Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/_container-release.yml'
+      - '.github/actions/setup/**'
+  pull_request:
+    paths:
+      - 'apps/api/**'
+      - 'packages/config/**'
+      - 'packages/constants/**'
+      - 'packages/permissions/**'
+      - 'packages/shared-utils/**'
+      - 'packages/supabase/**'
+      - 'packages/types/**'
+      - 'packages/validation/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/deploy-api.yml'
+      - 'infrastructure/docker/api.Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/_container-release.yml'
+      - '.github/actions/setup/**'
+  workflow_dispatch:
+    inputs:
+      environment: { type: choice, options: [staging, production], default: staging }
+      ref: { type: string, required: false, description: 'production: release tag (api@x.y.z) or commit on main; staging: any commit on main' }
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  release:
+    uses: ./.github/workflows/_container-release.yml
+    secrets: inherit
+    with:
+      app: api
+      package: '@mtaani/api'
+      dir: apps/api
+      dockerfile: infrastructure/docker/api.Dockerfile
+      service_var: RENDER_SERVICE_API
+      health_path: '/health/ready'
+      base_url_var: 'API_BASE_URL'
+      scan_dirs: ''
+      target: ${{ github.event_name == 'pull_request' && 'verify' || ((github.ref_type == 'tag' || inputs.environment == 'production') && 'production' || 'staging') }}
+      ref: ${{ github.ref_type == 'tag' && github.ref_name || inputs.ref || '' }}

@@ -1,19 +1,45 @@
+# Repository checks on every pull request and claude/** push. Checks only what a change affects, and deploys nothing:
+# each app has its own deploy/build workflow (deploy-*.yml, build-*-mobile.yml, database-migrations.yml).
 name: CI
+
 on:
   push:
-    branches: [main, 'claude/**']
+    branches: ['claude/**']
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency: { group: 'ci-${{ github.ref }}', cancel-in-progress: true }
+
 jobs:
-  check:
+  repository:
+    name: Repository rules
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: ./.github/actions/setup
+      - name: Lint, including import boundaries between apps and packages
+        run: pnpm lint
+      - name: CI scripts tests
+        run: pnpm --filter @mtaani/ci-scripts test
+      - name: Each deploy/build workflow triggers on its app and every package it uses
+        run: node scripts/ci/src/check-workflow-paths.mjs
+      - name: Migration rules
+        run: node scripts/ci/src/check-migrations.mjs "$(git merge-base origin/main HEAD)"
+
+  affected:
+    name: Typecheck and test affected workspaces
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     services:
       postgres:
         image: postgres:16
         env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: mtaani_test }
         ports: ['5432:5432']
-        options: >-
-          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
       redis:
         image: redis:7
         ports: ['6379:6379']
@@ -23,17 +49,26 @@ jobs:
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
-      - name: OpenAPI contract and client are up to date
+        with: { fetch-depth: 0 }
+      - uses: ./.github/actions/setup
+      - name: Workspaces changed since main, and everything that depends on them
+        run: pnpm turbo run typecheck test --filter='...[origin/main]' --concurrency=1
+
+  api-contract:
+    name: API contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: ./.github/actions/setup
+      - name: OpenAPI document and typed client are regenerated
         run: |
           pnpm openapi
           git diff --exit-code -- apps/api/openapi packages/api-client/src/schema.d.ts
-      - run: pnpm --filter @mtaani/admin-web build
-      - run: pnpm --filter @mtaani/api build
-      - run: pnpm --filter @mtaani/worker build
+      - name: No breaking change to /v1 since the last production API release
+        run: |
+          LAST=$(git tag -l 'api@*' --sort=-v:refname | head -1)
+          if [ -z "$LAST" ]; then echo "No api@ release yet: nothing to compare against."; exit 0; fi
+          git show "$LAST:apps/api/openapi/openapi.json" > /tmp/released.json
+          docker run --rm -v /tmp:/base -v "$PWD/apps/api/openapi:/rev" tufin/oasdiff:stable breaking /base/released.json /rev/openapi.json --fail-on ERR
