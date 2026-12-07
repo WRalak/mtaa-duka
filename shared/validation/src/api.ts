@@ -222,6 +222,8 @@ export const CoverageResponse = z.object({
     extraShopFeeKsh: z.number().nullable(),
   }).nullable(),
   city: z.object({ name: z.string() }).nullable(),
+  /** Names of live areas taking orders, for C06's "Mtaani is starting in …". Empty when none is live. */
+  liveAreaNames: z.array(z.string()),
   onWaitlist: z.boolean(),
 });
 export const WaitlistBody = z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180), join: z.boolean() });

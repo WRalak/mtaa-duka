@@ -1798,6 +1798,7 @@ export interface paths {
                             city: {
                                 name: string;
                             } | null;
+                            liveAreaNames: string[];
                             onWaitlist: boolean;
                         };
                     };

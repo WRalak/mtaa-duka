@@ -201,7 +201,10 @@ export async function coverage(deps: AppDeps, auth: AuthContext, lat: number, ln
   const candidates = await repo.activeAreasNear(deps.db, lat, lng);
   const hit = candidates.find((a) => a.boundary && pointInBoundary(a.boundary, { lat, lng }));
   const waiting = await repo.onWaitlist(deps.db, auth.userId);
-  if (!hit) return { served: false, area: null, city: null, onWaitlist: waiting };
+  if (!hit) {
+    const liveAreaNames = (await repo.activeAreas(deps.db)).filter((a) => a.acceptingOrders).map((a) => a.name);
+    return { served: false, area: null, city: null, liveAreaNames, onWaitlist: waiting };
+  }
   const openNow = hit.orderingOpens && hit.orderingCloses ? withinHours(hit.orderingOpens, hit.orderingCloses, clockIn(hit.cityTimezone, now)) : null;
   return {
     served: true,
@@ -210,6 +213,7 @@ export async function coverage(deps: AppDeps, auth: AuthContext, lat: number, ln
       deliveryFeeKsh: hit.deliveryFeeKsh, extraShopFeeKsh: hit.extraShopFeeKsh,
     },
     city: { name: hit.cityName },
+    liveAreaNames: [],
     onWaitlist: waiting,
   };
 }

@@ -48,7 +48,7 @@ describe('Nairobi is the pilot city; no area is active by default (B-1, A-8)', (
     expect((await ctx.db.query('select count(*)::int c from public.service_areas')).rows[0].c).toBe(0);
     const c = await customer();
     const res = await request(ctx.app).get('/v1/coverage?lat=-1.28&lng=36.78').set(bearer(c.t));
-    expect(res.body).toEqual({ served: false, area: null, city: null, onWaitlist: false });
+    expect(res.body).toEqual({ served: false, area: null, city: null, liveAreaNames: [], onWaitlist: false });
   });
 });
 
@@ -109,7 +109,7 @@ describe('service areas (admin)', () => {
     const inside = await request(ctx.app).get('/v1/coverage?lat=-1.295&lng=36.705').set(bearer(c.t));
     expect(inside.body).toMatchObject({ served: true, area: { id: areaId, name: 'Test area A', deliveryFeeKsh: 1, acceptingOrders: true }, city: { name: 'Nairobi' } });
     const outside = await request(ctx.app).get('/v1/coverage?lat=-1.25&lng=36.80').set(bearer(c.t));
-    expect(outside.body.served).toBe(false);
+    expect(outside.body).toMatchObject({ served: false, liveAreaNames: ['Test area A'] });
     const rider = await token({ roles: ['rider'] });
     await request(ctx.app).get('/v1/coverage?lat=-1.295&lng=36.705').set(bearer(rider)).expect(403);
   });

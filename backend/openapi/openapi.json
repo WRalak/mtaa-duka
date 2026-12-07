@@ -4586,6 +4586,12 @@
                         "name"
                       ]
                     },
+                    "liveAreaNames": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
                     "onWaitlist": {
                       "type": "boolean"
                     }
@@ -4594,6 +4600,7 @@
                     "served",
                     "area",
                     "city",
+                    "liveAreaNames",
                     "onWaitlist"
                   ]
                 }
