@@ -2,6 +2,8 @@
 
 > **Status: DRAFT — awaiting review by Kenyan legal counsel.** Nothing in this folder or in `shared/legal` is an
 > approved legal document. Do not publish these texts as final, and do not rely on them as legal advice.
+> They stay marked *draft* until counsel approves them. The 30-day deletion grace period is not legal approval of the
+> retention policy (M-6).
 
 | Item | Where | Status |
 |---|---|---|

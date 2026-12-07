@@ -5,7 +5,7 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 - **Canonical IDs:** `C01–C43` customer, `S01–S26` shop, `R01–R24` rider, `A01–A26` admin = **119 designed screens**, plus layout specs `A16-1024` and `A16-390` (AP-11).
 - **Source:** `docs/design/screens/F-<ID>.dc.html`, mirrored on the design canvas (claude.ai/artifact/Wi2M2iFURrrTYbFd9Hoytb, page "0 · Clickable flow", version 48).
 - **Older numbering** on the boards (N1, J1, Z1, C7-PRD, S4-PRD, A*/F* boards) is historical. Where a board gives a number, it is listed below as "older reference"; it must not be used in new work.
-- **New IDs:** new screens take the next free number in their app (next: C50, S31, R29, A30). An ID is never reused, even if a screen is deleted.
+- **New IDs:** new screens take the next free number in their app (next: C50, S38, R31, A31). An ID is never reused, even if a screen is deleted.
 - **Pending screens** (§1.5) have placeholder IDs (`CP-`, `SP-`, `RP-`, `AP-`). They get a real ID when they are designed.
 
 ### Status legend
@@ -72,7 +72,7 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 | C48 | Update required | `docs/design/screens/F-C48.dc.html` | Awaiting approval · P1 · CP-17 | — | Built (P1) · `ReleaseGate` in `@mtaani/auth` |
 | C49 | Update available (optional, shared by all three apps) | `docs/design/screens/F-C49.dc.html` | Awaiting approval · P1 · H-8 | — | Built (P1) · `ReleaseGate` |
 
-### Shop app — Mtaani Duka (30)
+### Shop app — Mtaani Duka (37)
 
 | ID | Screen | Frame file | Design status | Older reference | Implementation |
 |---|---|---|---|---|---|
@@ -106,8 +106,15 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 | S28 | Delete account — confirm | `docs/design/screens/F-S28.dc.html` | Awaiting approval · P1 · CP-13 (shop) | — | Built (P1) |
 | S29 | Deletion scheduled | `docs/design/screens/F-S29.dc.html` | Awaiting approval · P1 · CP-13 (shop) | — | Built (P1) |
 | S30 | Update required | `docs/design/screens/F-S30.dc.html` | Awaiting approval · P1 · SP-10 | — | Built (P1) · `ReleaseGate` |
+| S31 | Join a shop — invitation | `docs/design/screens/F-S31.dc.html` | Awaiting approval · Slice B · SP-1 | — | Not started |
+| S32 | Application in review | `docs/design/screens/F-S32.dc.html` | Awaiting approval · Slice B · SP-2 | — | Not started |
+| S33 | Application — changes requested | `docs/design/screens/F-S33.dc.html` | Awaiting approval · Slice B · SP-2 | — | Not started |
+| S34 | Application — not approved | `docs/design/screens/F-S34.dc.html` | Awaiting approval · Slice B · SP-2 | — | Not started |
+| S35 | Person — permissions | `docs/design/screens/F-S35.dc.html` | Awaiting approval · Slice B · SP-7 | — | Not started |
+| S36 | Add a person (invite) | `docs/design/screens/F-S36.dc.html` | Awaiting approval · Slice B · SP-7 | — | Not started |
+| S37 | Shop documents — expiring / re-upload | `docs/design/screens/F-S37.dc.html` | Awaiting approval · Slice B · SP-8 | — | Not started |
 
-### Rider app — Mtaani Rider (28)
+### Rider app — Mtaani Rider (30)
 
 | ID | Screen | Frame file | Design status | Older reference | Implementation |
 |---|---|---|---|---|---|
@@ -139,8 +146,10 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 | R26 | Delete account — confirm | `docs/design/screens/F-R26.dc.html` | Awaiting approval · P1 · CP-13 (rider) | — | Built (P1) |
 | R27 | Deletion scheduled | `docs/design/screens/F-R27.dc.html` | Awaiting approval · P1 · CP-13 (rider) | — | Built (P1) |
 | R28 | Update required (waits until the current job ends) | `docs/design/screens/F-R28.dc.html` | Awaiting approval · P1 · RP-12 | — | Built (P1) · `ReleaseGate` with `holdUpdateWhile` (no jobs exist until Slice E) |
+| R29 | Application in review | `docs/design/screens/F-R29.dc.html` | Awaiting approval · Slice B · RP-2 | — | Not started |
+| R30 | Application — not approved | `docs/design/screens/F-R30.dc.html` | Awaiting approval · Slice B · RP-2 | — | Not started |
 
-### Admin web — Mtaani Ops (29)
+### Admin web — Mtaani Ops (30)
 
 | ID | Screen | Frame file | Design status | Older reference | Implementation |
 |---|---|---|---|---|---|
@@ -173,6 +182,7 @@ The single list of screen identifiers (D-1). Use these IDs in tickets, commits, 
 | A27 | Service areas (Nairobi neighbourhoods) | `docs/design/screens/F-A27.dc.html` | Awaiting approval · P1 · AP-8, B-1 | — | Built (P1) · `/neighbourhoods` (approved A13 sidebar entry); GeoJSON paste/upload, map drawing waits for A-9 |
 | A28 | App versions | `docs/design/screens/F-A28.dc.html` | Awaiting approval · P1 · H-8 | — | Built (P1) · `/releases` |
 | A29 | Privacy requests | `docs/design/screens/F-A29.dc.html` | Awaiting approval · P1 · AP-9 | — | Built (P1) · `/privacy-requests` |
+| A30 | Shops list | `docs/design/screens/F-A30.dc.html` | Awaiting approval · Slice B · AP-1 | — | Not started |
 
 ### Admin screens added for the approved decisions
 
@@ -213,14 +223,14 @@ Each needs a design before the slice in brackets. "Blocked by" means a business 
 ### Shop
 | ID | Screen | Blocked by | Slice | Design status | Implementation |
 |---|---|---|---|---|---|
-| SP-1 | Join an existing shop (invite acceptance, from S01) | — | B | Not designed | Not started |
-| SP-2 | Application pending / changes requested / rejected | — | B | Not designed | Not started |
+| SP-1 | Join an existing shop (invite acceptance, from S01) | — | B | Designed as S31 (awaiting approval) | Not started |
+| SP-2 | Application pending / changes requested / rejected | — | B | Designed as S32–S34 (awaiting approval) | Not started |
 | SP-3 | Sold out after payment: choose lines (S11) | — | E | Not designed | Not started |
 | SP-4 | Handover problem; scan rider QR (S13) | B-10 | E | Not designed | Not started |
 | SP-5 | Shop paused or restricted + explain | — | H | Not designed | Not started |
 | SP-6 | Statement, training videos, close account (S19, S21) | — | G | Not designed | Not started |
-| SP-7 | Employee permission editor (S20) | — | B | Not designed | Not started |
-| SP-8 | Document expiry / re-upload | B-13 | B | Not designed | Not started |
+| SP-7 | Employee permission editor (S20) | — | B | Designed as S35–S36 (awaiting approval) | Not started |
+| SP-8 | Document expiry / re-upload | B-13 | B | Designed as S37 (awaiting approval) | Not started |
 | SP-9 | Item removed by customer / quote not used | — | C | Not designed | Not started |
 | SP-10 | Update required (same as CP-17, shop app) | H-8 | P1 | Designed as S30 (awaiting approval) | Built (P1) |
 
@@ -228,7 +238,7 @@ Each needs a design before the slice in brackets. "Blocked by" means a business 
 | ID | Screen | Blocked by | Slice | Design status | Implementation |
 |---|---|---|---|---|---|
 | RP-1 | Phone sign-in in rider styling | — | A | Designed as R23–R24 (awaiting approval) | — |
-| RP-2 | Application pending / rejected | — | B | Not designed | Not started |
+| RP-2 | Application pending / rejected | — | B | Designed as R29–R30 (awaiting approval) | Not started |
 | RP-3 | Job offer expired or taken | — | E | Not designed | Not started |
 | RP-4 | Item missing at shop (R10) | — | E | Not designed | Not started |
 | RP-5 | Code locked; too far from drop pin | B-10 | E | Not designed | Not started |
@@ -243,7 +253,7 @@ Each needs a design before the slice in brackets. "Blocked by" means a business 
 ### Admin
 | ID | Screen | Blocked by | Slice | Design status | Implementation |
 |---|---|---|---|---|---|
-| AP-1 | Shops list (sidebar "Shops" opens a shop detail today) | — | B | Not designed | Not started |
+| AP-1 | Shops list (sidebar "Shops" opens a shop detail today) | — | B | Designed as A30 (awaiting approval) | Not started |
 | AP-2 | Platform settings: draft → approval → publish history | — | C | Not designed | Not started |
 | AP-3 | Staff invite, TOTP enrolment, password reset, sessions | N-17, N-18, N-19 | A | Designed as A22–A26 (built, slice A) | — |
 | AP-4 | Risk rules & thresholds editor | N-1 | H | Not designed | Not started |
@@ -296,6 +306,21 @@ that are not decided (boundary, fees, entity name, retention periods) — nothin
 | C47 | Terms & Privacy reader, draft banner | X-2 entity name, X-3 counsel approval |
 | C48–C49, S30, R28 | Update required; optional update | — (gate off until a policy is set) |
 | A27–A29 | Service areas, app versions, privacy requests | X-4 boundary |
+
+## 1.6b Slice B design status (2026-12-07)
+
+Designed on the owner's instruction ("You are authorised to start designing … SP-1, SP-2, SP-7, SP-8, RP-2, AP-1").
+**Not approved and not implemented**; each frame carries an "Awaiting approval · Slice B" badge. Review pack:
+[slice-b-design-review.md](../design/slice-b-design-review.md).
+
+| Frames | Covers | Open decisions shown as `[…]` on the frames |
+|---|---|---|
+| S31 | SP-1 join a shop by invitation | N-22 invitation expiry |
+| S32–S34 | SP-2 in review, changes requested, not approved | N-9 appeal, N-25 re-application wait, X-1 KYC image retention, A-12 WhatsApp |
+| S35–S36 | SP-7 person permissions, add a person | B-11 further permissions, N-23 one person in several shops, N-24 people per shop |
+| S37 | SP-8 document expiring / re-upload | B-13 effect of expiry, reminder lead time |
+| R29–R30 | RP-2 rider in review, not approved | B-13 required documents, N-26 rider review time, N-9, N-25, X-1 |
+| A30 | AP-1 shops list | B-11 who sees it; L-6 pharmacy |
 
 ## 1.7 States
 

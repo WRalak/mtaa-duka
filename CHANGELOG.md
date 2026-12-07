@@ -4,6 +4,21 @@ Repository-level history. Each application also has its own version (`<app>/pack
 (`backend@x.y.z`, `admin@x.y.z`, `customer@x.y.z`, `shop@x.y.z`, `rider@x.y.z`); nothing has been
 released to production yet (D-13, D-17). Format: newest first; dates are when work landed on the development branch.
 
+## 2026-12-07 — Slice B designs (awaiting approval) and reporting definition
+
+### Added
+- **Slice B design frames, awaiting approval (not implemented):** S31 join a shop (SP-1); S32–S34 application in
+  review, changes requested, not approved (SP-2); S35–S36 staff permissions and invitations (SP-7); S37 document
+  expiry and re-upload (SP-8); R29–R30 rider application states (RP-2); A30 admin shops list (AP-1). Review pack and
+  2× screenshots: `docs/design/slice-b-design-review.md`, `docs/design/previews/slice-b/`. No existing frame changed.
+- **Contribution margin (M-1):** owner's definition and a transparent, configurable method per order, %, category and
+  service area — `docs/product/contribution-margin.md`. Rates not supplied yet (M-1a); reporting is Slice I.
+
+### Changed
+- Decision register §0.11 (M-1…M-7): Roysambu stays proposed, entity name and WhatsApp stay configurable, Kiswahili
+  stays disabled until reviewed translations exist, and the 30-day grace period is not legal approval of retention.
+- Open decisions N-21 resolved; N-22…N-26 added for Slice B rules shown as placeholders.
+
 ## 2026-12-07 — P1: accounts, service areas, legal drafts, mandatory updates
 
 ### Added

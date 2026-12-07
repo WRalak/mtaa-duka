@@ -83,6 +83,11 @@ See the decision register §0.3 for the full L-* and S-* list. **L-1 is launch-b
 | N-18 (pilot assumption adopted, register §0.2) | Staff passwords: minimum length; reset-link expiry; sign out other sessions on reset | A23, A25 | 12 characters + leaked-password check; 30 min links; yes |
 | N-19 (pilot assumption adopted, register §0.2) | Authenticator reset by a Super admin: needs a second approver? | A24, A26 | Yes (maker-checker) |
 | N-20 | Which admin pages each staff role can see (beyond Staff/Roles = Super admin) | all admin | Derive from the A15 matrix once confirmed (B-11) |
-| N-21 | Contribution margin for pilot reporting (K-9): which variable costs count (rider pay, M-Pesa charges, SMS, refunds absorbed, promotions) and per order or per area | A14 | Define with finance before Slice I |
+| N-21 (**decided 2026-12-07 → M-1**) | Contribution margin for pilot reporting: definition given by the owner; method in `docs/product/contribution-margin.md`. Still open: the cost rates themselves (M-1a) and the delivery-fee reading (M-1b) | A14 | Finance to supply rates; owner to confirm M-1b |
+| N-22 | Shop staff invitation: how long an invitation stays valid; can the owner resend or cancel it | S31, S36 | Not proposed — owner to decide |
+| N-23 | Can one person work at more than one shop at the same time | S36 | Not proposed — owner to decide |
+| N-24 | Maximum number of people per shop | S36 | Not proposed — owner to decide |
+| N-25 | Rejected shop or rider applications: waiting period before applying again (with N-9 appeals) | S34, R30 | Not proposed — owner to decide |
+| N-26 | Rider application review time promise (shops: "under 24 hours" is on approved S03) | R29 | Not proposed — owner to decide |
 
 N-13 (NativeWind) is closed: adopted with the repository structure (ADR 0001).

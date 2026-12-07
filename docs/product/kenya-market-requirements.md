@@ -29,11 +29,11 @@ owner, legal or design input first).
 | Kenyan phone validation, +254 | Built | `normaliseKenyanPhone`, `PhoneInput`, API validation; any 07xx or 01xx mobile number (all networks), stored as +254… | — |
 | KSh formatting | Built | `formatKsh` ("KSh 1,250"), whole shillings | — |
 | English | Built | All copy | — |
-| Kiswahili readiness | Partly | `profiles.locale` (`en`/`sw`) stored; switch hidden until copy exists. **Next:** move UI strings to per-app message catalogues so Kiswahili drops in without screen changes | Kiswahili copy (owner) |
+| Kiswahili readiness | Partly | `profiles.locale` (`en`/`sw`) stored; switch hidden and **disabled until reviewed translations exist** (M-5). **Next:** move UI strings to per-app message catalogues so Kiswahili drops in without screen changes | Kiswahili copy (owner) |
 | M-Pesa | Planned | Daraja STK Push (Paybill) + B2C, **sandbox only** (D-10, D-17) | Slice D; L-1, S-1…S-5 for production |
 | Address: estate, apartment, block, floor, house, landmarks, GPS | Planned | Saved places + typed estate search (CP-1, CP-4); fields stored per place, landmark free text, pin from GPS | Slice C; designs CP-1, CP-4 |
 | SMS notifications | Partly | Africa's Talking for sign-in codes, phone change, deletion and waitlist (D-9); order SMS in Slices C–E | — |
-| WhatsApp customer support | Blocked | Planned as a "Chat on WhatsApp" link (`wa.me`) to Mtaani's WhatsApp Business number from Help (C33), R20 and shop help — no message content or personal data sent automatically | A-12 number; B-17 support hours |
+| WhatsApp customer support | Blocked | Planned as a "Chat on WhatsApp" link (`wa.me`) to Mtaani's WhatsApp Business number from Help (C33), R20 and shop help — no message content or personal data sent automatically; stays configurable and hidden until the number is supplied (M-4) | A-12 number; B-17 support hours |
 
 ## Categories
 
@@ -72,7 +72,7 @@ owner, legal or design input first).
 | Refunds | refunds ledger | F, I |
 | Repeat customers | orders per customer | I |
 | Revenue | commission + fees from the ledger | D, I |
-| Contribution margin | revenue minus variable costs — **definition needed** (N-21) | I |
+| Contribution margin | defined (M-1): platform revenue − variable operating costs, per order, %, category, area — [contribution-margin.md](contribution-margin.md); rates pending (M-1a) | I |
 
 All metrics are per service area and per period, so one neighbourhood can be judged before the next opens.
 

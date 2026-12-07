@@ -3,6 +3,9 @@
 > **Proposed periods only.** Every period below is a **proposal for Kenyan counsel to confirm or replace** (X-1).
 > Until confirmed, the apps say "Period set by law — awaiting legal confirmation" and **no retained record is
 > deleted**. The legal bases named are the ones we expect counsel to consider; they have not been confirmed.
+>
+> **The 30-day grace period is a product behaviour, not legal approval of this retention policy** (owner, M-6).
+> Account deletion and retention as a whole remain subject to Kenyan legal review.
 
 ## What happens when someone deletes their account
 

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S36 — Add a person</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1681eac88331e32b6d112ef61a248a25">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0A6B4B}a:hover{color:#06382A}</style>
+</helmet>
+<div style="position:relative;width:360px;height:840px;display:flex;flex-direction:column;gap:14px;font-family:'Satoshi','Plus Jakarta Sans',system-ui,sans-serif;color:#12201A">
+<div style="position:absolute;top:8px;right:8px;z-index:5;background:#FFFBEB;border:1.5px dashed #8A5A00;color:#8A5A00;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:800;letter-spacing:.04em">AWAITING APPROVAL · SLICE B</div>
+<div class="ph w">
+        <div class="top"><a class="ib" aria-label="Back" href="F-S20.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><span class="t1">Add a person</span></div>
+        <div class="bd" style="gap:12px">
+          <div class="col"><h1 class="h1">Who’s helping at the shop?</h1><p class="s">We’ll send them an SMS. They join by signing in to Mtaani Duka with this number.</p></div>
+          <div class="fld"><label for="nm">Their name</label><div class="in" id="nm">Faith Achieng</div></div>
+          <div class="fld"><label for="pn">Their phone number</label><div class="in f" id="pn"><span style="color:#5B6A63">+254</span>&nbsp;722 551 090</div><span class="hint">Safaricom, Airtel or Telkom number</span></div>
+          <span class="xs" style="font-weight:700;letter-spacing:.04em">WHAT THEY CAN DO</span>
+          <div class="card" style="gap:12px">
+            <div class="btw"><span class="t">Answer requests &amp; pack</span><span class="tog on"></span></div>
+            <div class="btw"><span class="t">See money &amp; payouts</span><span class="tog"></span></div>
+          </div>
+          <div class="toast" style="background:#FDE8E6;color:#B42318"><b>!</b><span>Example error: “Check the number — 9 digits after +254.”</span></div>
+          <span style="display:inline-block;border:1.5px dashed #8A5A00;background:#FFFBEB;color:#8A5A00;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700">[Can one person work at more than one shop? — not decided]</span>
+          <span style="display:inline-block;border:1.5px dashed #8A5A00;background:#FFFBEB;color:#8A5A00;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700">[Maximum people per shop — not decided]</span>
+        </div>
+        <div class="ft"><a class="btn" href="F-S20.dc.html">Send invitation</a></div>
+      </div>
+<div style="height:66px;display:flex;align-items:center;gap:10px;background:#12201A;border-radius:18px;padding:0 11px;color:#fff;flex:none">
+<a href="F-S35.dc.html" aria-label="Previous screen" style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#F5B700">SHOP · 36 / 37</span><b style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Add a person</b></div>
+<a href="F-S37.dc.html" aria-label="Next screen" style="width:44px;height:44px;border-radius:12px;background:#F5B700;color:#12201A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":840}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
