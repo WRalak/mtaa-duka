@@ -5,3 +5,6 @@ export * from './PhoneEntry';
 export * from './secureStorage';
 export * from './AuthStack';
 export * from './clientInfo';
+export * from './ReleaseGate';
+export * from './PrivacyAndData';
+export * from './LegalReader';

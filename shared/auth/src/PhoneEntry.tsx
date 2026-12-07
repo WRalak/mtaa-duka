@@ -1,24 +1,23 @@
 import { useState } from 'react';
-import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { Button, PhoneInput, Text, Toast } from '@mtaani/design-system/native';
 
 /**
  * C03 / R23 / shop sign-in: phone number, Terms and Privacy consent, "Send code".
- * Terms and Privacy links open the published URLs once legal supplies them (B-18); until then they are plain text.
+ * Terms and Privacy open the in-app reader (CP-14), which shows the current text from the server — a draft until counsel approves it (B-18).
  */
-export function PhoneEntry({ title, intro, termsUrl, privacyUrl, onSend }: {
+export function PhoneEntry({ title, intro, onOpenLegal, onSend }: {
   title: string;
   intro: string;
-  termsUrl?: string;
-  privacyUrl?: string;
+  onOpenLegal: (id: 'terms' | 'privacy') => void;
   onSend: (phoneE164: string) => Promise<{ error?: string }>;
 }) {
   const [phone, setPhone] = useState<string | null>(null);
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const link = (label: string, url?: string) => (
-    <Text color="green700" weight={700} onPress={url ? () => void Linking.openURL(url) : undefined}>{label}</Text>
+  const link = (label: string, id: 'terms' | 'privacy') => (
+    <Text color="green700" weight={700} accessibilityRole="link" onPress={() => onOpenLegal(id)}>{label}</Text>
   );
   return (
     <ScrollView contentContainerClassName="flex-grow gap-[14px] bg-bg px-5 py-6" keyboardShouldPersistTaps="handled">
@@ -30,7 +29,7 @@ export function PhoneEntry({ title, intro, termsUrl, privacyUrl, onSend }: {
           {agreed ? <Text color="white" weight={800}>✓</Text> : null}
         </View>
         <Text color="ink2" className="flex-1">
-          I agree to Mtaani’s {link('Terms', termsUrl)} and {link('Privacy Policy', privacyUrl)}.
+          I agree to Mtaani’s {link('Terms', 'terms')} and {link('Privacy Policy', 'privacy')}.
         </Text>
       </Pressable>
       {error ? <Toast tone="err" body={error} /> : null}

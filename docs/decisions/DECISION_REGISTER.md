@@ -45,14 +45,14 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 
 | Item | Pilot value | Status | Where |
 |---|---|---|---|
-| Commission | 8% flat, all categories | **Approved for pilot** (D-2) | `commission.rate_bp` (seeded) |
+| Commission | 8% flat, all categories | **Proposed pilot assumption, subject to merchant validation** (D-2, restated by K-6) | `commission.rate_bp` (seeded, configurable with approval) |
 | Float thresholds | Warning < 30% of 7-day forecast; Critical < 15% or < next 48 h approved payouts | **Approved as initial values** (D-18) | `float.thresholds` (seeded) |
 | Payments mode | Sandbox | **Approved** (D-17) until sign-off | `payments.mode` (seeded) |
 | Refund single-approver limit | KSh 2,000 (A15) | Design value; confirm (B-11) | `refunds.single_approver_limit_ksh` (seeded) |
 | Approval due time before escalation | 4 h | Proposal; confirm (N-3) | `approvals.due_seconds` (seeded) |
 | Delivery fee, distance charge, service fee | KSh 130 + 30/extra pickup + 20/km over 2 km; KSh 30 | Design placeholders — **not decided** (B-3) | not seeded |
 | Timeouts (request window, claim hold, quote validity, shop confirm, payment window) | 10 min / 3 min / 15 min / 2 min / ~10 min | Design placeholders — **not decided** (B-5) | not seeded |
-| Pilot area | Kileleshwa | Assumed in designs — **not decided** (B-1) | not seeded |
+| Pilot area | **City: Nairobi — approved** (P-1). **Proposed pilot neighbourhood: Roysambu** (K-2). Boundary: **pending approval** (B-1, A-8, X-4). Kileleshwa in the designs is a sample, not a decision | City decided; boundary pending | `public.cities` seeds Nairobi (`pilot`); **no service area is seeded or active** |
 | Rider pay | KSh 190 sample | Design placeholder — **not decided** (B-7) | not seeded |
 
 **Slice A rules adopted as pilot assumptions (2026-12-01, owner instruction "just build the apps"; recommendations from `docs/decisions/open-decisions.md` §10.7, to confirm after the pilot):**
@@ -64,7 +64,7 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 | N-18 Staff passwords | 12 characters minimum with letters and digits; reset link 24 h (same Supabase limit); other sessions signed out after a reset | `config.toml`; A25 |
 | N-19 Authenticator reset | Maker-checker (`staff.mfa_reset`) | API + A16 |
 
-**Copy held back in the built screens** (the approved frames state rules that are still open): C05 omits "within 3 km" (B-1, DI-4); R01 omits "paid daily" (B-7); S01 omits "Daily" from payouts (B-8); C02 and C38 omit the Kiswahili switch until the Kiswahili copy is supplied; C04/R24 omit "Call me with the code instead" (no voice-code provider connected); Terms/Privacy links open only once `EXPO_PUBLIC_TERMS_URL` / `EXPO_PUBLIC_PRIVACY_URL` are set (B-18).
+**Copy held back in the built screens** (the approved frames state rules that are still open): C05 omits "within 3 km" (B-1, DI-4); R01 omits "paid daily" (B-7); S01 omits "Daily" from payouts (B-8); C02 and C38 omit the Kiswahili switch until the Kiswahili copy is supplied; C04/R24 omit "Call me with the code instead" (no voice-code provider connected). Terms/Privacy links open the in-app reader (CP-14), which shows the **draft** text with a draft banner (B-18). **C06** (P1): the heading says "We’re not in your area yet" instead of naming the customer's neighbourhood, and the map is left out — both need reverse geocoding and maps (A-9); the live area names come from the API, never from the frame; "Own a shop here?" shows only when `EXPO_PUBLIC_SHOP_APP_URL` is set.
 
 ## 0.3 Needs legal or Safaricom confirmation
 
@@ -75,6 +75,7 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 | L-3 | Cross-border transfer basis for the chosen region; any processing that must stay in Kenya; consent for sensitive (biometric) data | Counsel / DPO | Production project (D-13) |
 | L-4 | Tax: VAT on commission, service and delivery fees; eTIMS e-invoicing and receipt content; any withholding on payouts | Tax adviser | Receipts (CP-15), ledger accounts |
 | L-5 | Consent wording for identity documents, selfies, location and device signals | Counsel / DPO | Slice A–B screens |
+| L-6 | Pharmacy: what must be verified before a pharmacy can sell through Mtaani (premises licence, superintendent pharmacist, which products), and with which register (Pharmacy and Poisons Board) | Counsel | Pharmacy category (K-5) |
 | S-1 | Actual settlement path: how Paybill collections settle to Mtaani's bank account, timing and statements | Safaricom + bank | Float process (A20), reconciliation |
 | S-2 | B2C account set-up: shortcode, initiator, security credential, how the B2C float is funded from the bank, charges | Safaricom | Settlements (slice G) |
 | S-3 | Which statement channels and APIs are available (organisation portal exports, statement/transaction status APIs) for Paybill, B2C and bank | Safaricom + bank | Automated reconciliation |
@@ -92,9 +93,10 @@ All live in `config_values` with `label = 'pilot'`, are changed only through mak
 | A-5 | App icons and splash artwork for the three apps | Store builds |
 | A-6 | Supabase organisation access and a person in Kenya to run the region benchmark | Region decision (D-20) |
 | A-7 | Names of at least **two** finance-authorised staff (maker and separate approver) and the first Super admin | Maker-checker in production; float top-ups |
-| A-8 | Pilot boundary (GeoJSON), legal entity name, Terms and Privacy text | Slices A, C (B-1, B-18) |
+| A-8 | Pilot **neighbourhood** boundaries (GeoJSON) — city Nairobi decided (P-1); registered legal entity name; counsel-approved Terms and Privacy text | Going live in any area (X-4); publishing legal text (X-2, X-3) |
 | A-9 | Google Cloud project/billing for Maps; Firebase project; Expo/EAS and Play Console organisation access | Slices C, E; store builds |
 | A-10 | Is `mtaani.co.ke` registered, and who controls its DNS? Needed for `api.`, `admin.` and the `*.staging.` names (H-5) | Staging and production deploys |
+| A-12 | Mtaani's WhatsApp Business support number (K-7) | WhatsApp support links |
 | A-11 | Accounts for the approved hosting: Render workspace, Sentry organisation (EU), GitHub Environments with at least two production approvers (H-7) | First staging deploy |
 
 ## 0.5 Interpretations to confirm
@@ -149,7 +151,7 @@ decision; Q-10 (ADR 0004) moved the applications to five top-level folders, so c
 | H-5 | Staging at `api.staging.` / `admin.staging.mtaani.co.ke` | Waits on A-10 |
 | H-6 | Sentry as error tracking and uptime | [monitoring](../../infrastructure/monitoring/README.md) |
 | H-7 | Production deploys need GitHub Environment approval by a second person (at least two approvers) | Waits on A-11 |
-| H-8 | Minimum-supported app version gate (426) with three update screens, designed before Slice C ships to stores | API gate built and off; screens CP-17, SP-10, RP-12 pending design |
+| H-8 | Minimum-supported app version gate (426) with three update screens, designed before Slice C ships to stores | P1: per-app, per-platform policies (`app_release_policies`, admin A28, maker-checker); `/v1/public/app-release`; update screens built in all three apps (frames C48, S30, R28 await approval). Gate stays off until a policy is approved |
 | H-9 | Android first; iOS profiles kept ready | EAS profiles, mobile workflows |
 | H-10 | Staging Supabase project now, fake data only, in the region the benchmark favours | Waits on A-6 / A-11 |
 | Q-9 | ~~npm workspaces instead of pnpm~~ (owner's choice, 2026-12-07). **Superseded by Q-10** the same day: back to pnpm | — |
@@ -158,3 +160,78 @@ decision; Q-10 (ADR 0004) moved the applications to five top-level folders, so c
 **Deferred:** mobile error tracking (`@sentry/react-native`) needs a DSN and a native build to verify; it is added
 before the first store release.
 
+## 0.8 P1 blocker decisions (approved 2026-12-07)
+
+The owner's "P1 blocker decisions" and "pilot location decision" instructions. What is decided is listed here;
+what still needs someone outside the team is in §0.9. Nothing below invents a boundary, a legal name or a
+retention period.
+
+| ID | Decision | Implemented in |
+|---|---|---|
+| P-1 | **Pilot city: Nairobi, Kenya.** Service areas are neighbourhood polygons configured in admin — never city names, never a radius check, never all of Nairobi as one zone. Expansion to more neighbourhoods and other Kenyan cities needs no code change (a city row, then areas) | `supabase/migrations/0005_*` (`cities`, `service_areas`); `@mtaani/utils` `geo.ts`; API `/v1/admin/service-areas`, `/v1/coverage`; admin `/neighbourhoods` (A13 / A27) |
+| P-2 | **Service areas (B-1, A-8):** create, draw or upload a boundary, edit, activate (maker-checker), deactivate (immediate, reasoned), check delivery coordinates, per-area delivery charges and ordering hours, a pause switch, multiple areas. Customers outside every active area see C06. Mobile apps hold no boundaries | Same; customer `(tabs)/index.tsx` → C06 |
+| P-3 | **Account deletion and export (B-14)** in all three apps from profile settings: signed-in, typed confirmation, **30-day grace period**, cancellable; personal data erased or anonymised at the end; financial, tax, fraud, dispute, consent and audit records kept with restricted access; every request and its status recorded; JSON export on demand | `account_deletion_requests`, `data_export_requests`; API `/v1/me/deletion`, `/v1/me/export`; scheduler; screens C44–C46, S27–S29, R25–R27; admin A29 |
+| P-4 | **Terms and Privacy (B-18):** product name **Mtaani**. The legal entity name is configurable and shows "pending confirmation" until set. Draft Terms and Privacy Policy cover the 12 required topics and are marked **draft — awaiting Kenyan legal review** everywhere they appear | `shared/legal`; API `/v1/public/legal/:id`; env `LEGAL_ENTITY_NAME`; reader C47 |
+| P-5 | **Mandatory updates (H-8):** independent minimum per app (and platform). The API returns installed, minimum, latest, whether mandatory, store link and message. Below the minimum the app is blocked (CP-17, SP-10, RP-12); optional updates offered; failed store opens handled | `app_release_policies`; `/v1/public/app-release`; `ReleaseGate` in `@mtaani/auth`; admin A28 |
+
+**New pilot assumptions under B-11** (who approves what; confirm after the pilot):
+
+| Item | Pilot rule | Where |
+|---|---|---|
+| Activating a service area | Operations manager or Super admin, not the requester | `CHECKER_ROLES['service_area.activate']` |
+| Changing a live area (boundary, fees, hours, limits) | Finance manager or Super admin, with a reason | `CHECKER_ROLES['service_area.change']` |
+| Changing an app version rule | Operations manager or Super admin | `CHECKER_ROLES['app_release.change']` |
+| Who manages areas and version rules | Operations manager, Super admin | `service_areas.manage`, `app_releases.manage` |
+| Who sees privacy requests | Customer support, Super admin (ids masked) | `privacy_requests.view` |
+| Deactivating an area | Immediate, no second approver (stopping is always safe), reason logged | API `deactivate` |
+| Deletion retries | Up to 5 attempts, then marked failed for an engineer | `processDueDeletions` |
+| Shops and riders with unpaid balances | Deletion is to be blocked until paid out — **hook in place, rule built with Slice G** | `deletionBlockers` |
+
+## 0.9 External approval dependencies (P1)
+
+P1 is built and tested; these four items are outside the team's control. Until each is resolved the system
+behaves safely as described.
+
+| ID | Dependency | Who | Until resolved |
+|---|---|---|---|
+| X-1 | **Final legal retention periods** for each kept category | Kenyan counsel | Apps say "Period set by law — awaiting legal confirmation"; kept records are never deleted. Proposed periods: [DATA_RETENTION.md](../legal/DATA_RETENTION.md) |
+| X-2 | **Registered legal entity name** | Owner | `LEGAL_ENTITY_NAME` empty → documents show "[Registered legal entity name — pending confirmation]" |
+| X-3 | **Final legal approval of Terms and Privacy** | Kenyan counsel | Served as `status: draft` with the draft banner; consent records the draft version. On approval: update `shared/legal`, set `LEGAL_STATUS = 'approved'`, bump `LEGAL_VERSIONS` |
+| X-4 | **Approved pilot neighbourhood boundary** | Owner | No area exists or is active; every customer sees C06 and can join the waitlist. Ops adds the approved polygon in admin and requests activation |
+
+## 0.10 Kenyan market requirements (2026-12-07)
+
+From the owner's "Kenyan market product requirements" brief. Item-by-item status and plan:
+[kenya-market-requirements.md](../product/kenya-market-requirements.md).
+
+| ID | Decision | Applied in |
+|---|---|---|
+| K-1 | **Kenya-first, request-first.** Not a generic international or catalogue-first app: customers describe needs, shops confirm and price, one combined order, one rider, several shops | Existing approved flows C08–C16; plan unchanged |
+| K-2 | Pilot: Kenya, KES, Nairobi; **proposed** neighbourhood **Roysambu** — boundary still requires approval (X-4) | P1 service areas; no area seeded |
+| K-3 | Pilot targets: **30 shops, 5–8 riders** | Pilot dashboard targets (A14, Slice I) |
+| K-4 | Launch categories in priority order: groceries; fruits & vegetables; butcheries; household essentials; drinking water; cooking gas. More later as data, without restructuring. Partly answers B-2 | Slice C categories |
+| K-5 | **Pharmacy** stays off until a regulatory verification is defined and recorded (L-6) | Slice B/C activation rules |
+| K-6 | Commission configurable; **8% is a proposed pilot assumption subject to merchant validation** (restates D-2's status) | `commission.rate_bp` |
+| K-7 | Localisation: +254 validation, KSh, English with Kiswahili readiness, M-Pesa, Kenyan addresses (estate, apartment, block, floor, house, landmark, GPS), SMS, WhatsApp support link | See the traceability doc; A-12 |
+| K-8 | Delivery fees transparent and configurable by service area and distance, shown before payment | P1 `service_areas` fee columns; C16 |
+| K-9 | Pilot reporting per area: shops onboarded/active, requests, completed/failed orders, shop response time, rider performance, delivery time, refunds, repeat customers, revenue, contribution margin (definition N-21) | A14 (Slice I) |
+
+## 0.11 Owner decisions — design phase and reporting (2026-12-07)
+
+| ID | Decision | Applied in |
+|---|---|---|
+| M-1 | **Contribution margin = Platform revenue − Variable operating costs.** Included: shop commissions, delivery fees retained, rider payments, M-Pesa charges, SMS costs, refunds and compensation, delivery subsidies and promotions. Fixed overheads excluded. Reported per order, as a percentage, per category and per service area; transparent and configurable. Resolves N-21. Interpretation confirmed in M-1a–M-1e; the rate inputs and B-7 remain outstanding | [contribution-margin.md](../product/contribution-margin.md); A14 (Slice I) |
+| M-1a | **Rates:** no M-Pesa or SMS rate is invented or hardcoded. Actual M-Pesa charges and SMS provider invoices or tariffs are used once available. Rates are configurable, each with effective dates and a recorded source; provisional until verified; any figure using an estimated rate is labelled as such | contribution-margin.md §5 |
+| M-1a (updated) | **Rates come from environment variables** supplied by the owner per environment (`CM_MPESA_COLLECTION_FEES`, `CM_MPESA_PAYOUT_FEES`, `CM_SMS_UNIT_COST`, optional `CM_OTHER_PROVIDER_FEES_PER_ORDER`, with `CM_RATES_SOURCE`, `CM_RATES_EFFECTIVE_FROM`, `CM_RATES_STATUS`). Not hardcoded, not set in admin. Server-only; never sent to apps, API responses, logs or admin. Decimal-safe integer arithmetic. A missing rate marks the margin incomplete and names the variable. Supersedes the "platform settings" wording above | `backend/src/config/env.ts`, `backend/src/modules/reporting/`; ENVIRONMENT_VARIABLES.md |
+| M-1b | **Delivery fees:** the full delivery fee retained by Mtaani is platform revenue; rider payments are a variable cost; rider pay is never subtracted twice | contribution-margin.md §2 |
+| M-1c | **Service fee:** the customer service fee retained by Mtaani is platform revenue. Taxes collected on behalf of the government are excluded | contribution-margin.md §2 |
+| M-1d | **Category split:** shared order costs are allocated by each category's share of the goods total. Original order-level costs stay visible; category amounts are labelled *apportioned*, not directly measured | contribution-margin.md §4 |
+| M-1e | **Rider pay** per order stays pending B-7. No invented rider payment figures; margins without it are labelled incomplete | contribution-margin.md §3 |
+| M-2 | **Roysambu stays the proposed pilot neighbourhood** until its boundary is approved (restates K-2, X-4) | P1 service areas; nothing seeded |
+| M-3 | **Legal entity name stays configurable** (`LEGAL_ENTITY_NAME`); nothing invented (restates X-2) | `shared/legal`, backend env |
+| M-4 | **WhatsApp support stays configurable** until the business number is supplied (A-12). The link is hidden while the number is empty; no number is invented | Help screens (Slice F); frames show `[A-12]` |
+| M-5 | **Kiswahili stays disabled** until reviewed translations exist. `profiles.locale` may hold `sw`, but the switch is hidden and no machine translation is shipped | C02, C38 |
+| M-6 | **Account deletion and data retention remain subject to Kenyan legal review.** The 30-day grace period (P-3) is a product behaviour, **not** legal approval of the retention policy. Legal documents stay marked *draft* until counsel approves them (X-1, X-3) | P1 deletion; legal reader banner |
+| M-7 | Slice B designs authorised: SP-1, SP-2, SP-7, SP-8, RP-2, AP-1, using the approved design system. **Implementation waits for the owner's approval of the frames** | S31–S37, R29–R30, A30 |
+
+M-2 to M-6 confirmed again by the owner on 2026-12-07 as recorded above. Slice B implementation still waits for the owner's explicit approval of the frames (M-7).

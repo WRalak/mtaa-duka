@@ -59,26 +59,46 @@ export async function setDecision(q: Queryable, ref: string, status: 'approved' 
 
 export type ApprovalView = 'waiting_for_me' | 'pending' | 'escalated' | 'approved' | 'rejected' | 'requested_by_me';
 
-export async function listApprovals(q: Queryable, view: ApprovalView, me: { userId: string; staffRole: StaffRole | null }, limit = 50): Promise<ApprovalRow[]> {
-  let where: string;
+export interface ApprovalListOptions {
+  limit?: number;
+  /** Decoded cursor: [created_at as Postgres text, id] of the last row of the previous page. */
+  after?: readonly string[] | null;
+  action?: ApprovalAction;
+}
+
+/** Newest first, keyset-paginated on (created_at, id). Returns up to `limit + 1` rows; see common/utils/pagination. */
+export async function listApprovals(
+  q: Queryable,
+  view: ApprovalView,
+  me: { userId: string; staffRole: StaffRole | null },
+  opts: ApprovalListOptions = {},
+): Promise<(ApprovalRow & { cursorKey: [string, string] })[]> {
+  const limit = opts.limit ?? 50;
   const args: unknown[] = [];
+  const conds: string[] = [];
+  const arg = (v: unknown) => `$${args.push(v)}`;
   switch (view) {
-    case 'waiting_for_me':
-      args.push(me.userId, me.staffRole);
-      where = `requested_by <> $1 and ((status = 'pending' and $2::public.staff_role = any(required_roles))
-                                     or (status = 'escalated' and $2::public.staff_role = 'super_admin'))`;
+    case 'waiting_for_me': {
+      const uid = arg(me.userId);
+      const role = arg(me.staffRole);
+      conds.push(`requested_by <> ${uid} and ((status = 'pending' and ${role}::public.staff_role = any(required_roles))
+                                     or (status = 'escalated' and ${role}::public.staff_role = 'super_admin'))`);
       break;
+    }
     case 'requested_by_me':
-      args.push(me.userId);
-      where = 'requested_by = $1';
+      conds.push(`requested_by = ${arg(me.userId)}`);
       break;
     default:
-      args.push(view);
-      where = 'status = $1::public.approval_status';
+      conds.push(`status = ${arg(view)}::public.approval_status`);
   }
-  args.push(limit);
-  const res = await q.query(`select ${cols} from public.approval_requests where ${where} order by created_at desc limit $${args.length}`, args);
-  return res.rows.map(map);
+  if (opts.action) conds.push(`action = ${arg(opts.action)}::public.approval_action`);
+  if (opts.after) conds.push(`(created_at, id) < (${arg(opts.after[0])}::timestamptz, ${arg(opts.after[1])}::uuid)`);
+  const res = await q.query(
+    `select ${cols}, created_at::text as cursor_ts from public.approval_requests
+     where ${conds.map((c) => `(${c})`).join(' and ')} order by created_at desc, id desc limit ${arg(limit + 1)}`,
+    args,
+  );
+  return res.rows.map((r) => ({ ...map(r), cursorKey: [r.cursor_ts as string, r.id as string] }));
 }
 
 /** Calls the shared SQL function (supabase/schema/functions/escalate_overdue_approvals.sql), also used by the worker. */

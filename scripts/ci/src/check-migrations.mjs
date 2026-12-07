@@ -16,7 +16,8 @@ const DESTRUCTIVE = [
   [/\brename\s+(column\s+\w+\s+)?to\b/i, 'RENAME'],
   [/\balter\s+column\s+\w+\s+(set\s+data\s+)?type\b/i, 'column type change'],
   [/\balter\s+column\s+\w+\s+set\s+not\s+null\b/i, 'SET NOT NULL on an existing column'],
-  [/\btruncate\b/i, 'TRUNCATE'],
+  // A TRUNCATE statement, not `revoke … truncate` or `before truncate on` triggers, which protect data.
+  [/(^|;)\s*truncate\b/i, 'TRUNCATE'],
 ];
 
 export function destructiveStatements(sql) {

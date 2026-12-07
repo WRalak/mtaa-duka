@@ -14,6 +14,12 @@ export const PERMISSIONS = {
   'audit.view_all': ['super_admin', 'fraud_investigator'],
   /** Decide requests that passed their due time (D-6 escalation). */
   'approvals.decide_escalated': ['super_admin'],
+  /** Create and edit service areas, request activation, deactivate at once (API /v1/admin/service-areas, admin /neighbourhoods, A13 / A27). */
+  'service_areas.manage': ['super_admin', 'ops_manager'],
+  /** Propose app version rules: minimum, latest, store link, message (API /v1/admin/app-releases, admin /releases). */
+  'app_releases.manage': ['super_admin', 'ops_manager'],
+  /** See account deletion and data export requests (AP-9; API /v1/admin/privacy-requests). Pilot assumption under B-11. */
+  'privacy_requests.view': ['super_admin', 'customer_support'],
 } as const satisfies Record<string, readonly StaffRole[]>;
 
 export type Permission = keyof typeof PERMISSIONS;
@@ -41,6 +47,11 @@ export const CHECKER_ROLES: Record<ApprovalAction, readonly StaffRole[]> = {
   'staff.role_change': ['super_admin'],
   'account.restrict': ['super_admin', 'fraud_investigator'],
   'staff.mfa_reset': ['super_admin'],
+  // Pilot assumptions (B-11): a second person activates an area; changes to a live area (fees, hours, boundary) go to
+  // Finance as fee changes do in the A15 matrix; raising a minimum app version (which locks people out) to a second person.
+  'service_area.activate': ['ops_manager', 'super_admin'],
+  'service_area.change': ['finance_manager', 'super_admin'],
+  'app_release.change': ['ops_manager', 'super_admin'],
 };
 
 /** Roles that may decide a request in its current state. */
@@ -53,4 +64,7 @@ export const PAGE_PERMISSIONS: Record<string, Permission> = {
   '/staff': 'staff.manage',
   '/staff/invite': 'staff.manage',
   '/roles': 'staff.manage',
+  '/neighbourhoods': 'service_areas.manage',
+  '/releases': 'app_releases.manage',
+  '/privacy-requests': 'privacy_requests.view',
 };

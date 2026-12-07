@@ -1,15 +1,17 @@
 import { createMtaaniClient } from '@mtaani/api-client';
 import { createSupabaseClient, type MtaaniSupabase } from '@mtaani/supabase-client';
+import { LEGAL_VERSIONS } from '@mtaani/legal/versions';
 import type { ClientApp } from '@mtaani/types';
 import type { Session } from '@mtaani/supabase-client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Screen, StateMessage } from '@mtaani/design-system/native';
 import { clientHeaderFor } from './clientInfo';
+import { ReleaseGate } from './ReleaseGate';
 import { secureSessionStorage } from './secureStorage';
 
-/** Terms/Privacy versions recorded with consent. Final legal text is pending (B-18); bump when it is published. */
-export const TERMS_VERSION = 'pilot-draft-2026-12';
-export const PRIVACY_VERSION = 'pilot-draft-2026-12';
+/** Terms/Privacy versions recorded with consent: the drafts in @mtaani/legal until counsel approves them (B-18). */
+export const TERMS_VERSION = LEGAL_VERSIONS.terms;
+export const PRIVACY_VERSION = LEGAL_VERSIONS.privacy;
 
 export interface Me {
   id: string;
@@ -52,10 +54,16 @@ export function sendCodeError(status?: number): string {
   return status === 429 ? 'Too many codes requested. Wait a few minutes and try again.' : 'We couldn’t send the code. Check the number and try again.';
 }
 
-export interface AuthConfig { supabaseUrl?: string; supabaseAnonKey?: string; apiUrl?: string }
+export interface AuthConfig {
+  supabaseUrl?: string;
+  supabaseAnonKey?: string;
+  apiUrl?: string;
+  /** Name on the update screens: "Mtaani", "Mtaani Duka", "Mtaani Rider". */
+  appName: string;
+}
 
 /** Phone + SMS code sign-in through Supabase Auth (codes sent by Africa's Talking), then registration with the API. */
-export function AuthProvider({ app, config, children }: { app: ClientApp; config: AuthConfig; children: React.ReactNode }) {
+export function AuthProvider({ app, config, holdUpdateWhile, children }: { app: ClientApp; config: AuthConfig; holdUpdateWhile?: boolean; children: React.ReactNode }) {
   if (!config.supabaseUrl || !config.supabaseAnonKey || !config.apiUrl) {
     return (
       <Screen style={{ justifyContent: 'center' }}>
@@ -63,10 +71,15 @@ export function AuthProvider({ app, config, children }: { app: ClientApp; config
       </Screen>
     );
   }
-  return <ConfiguredAuth app={app} url={config.supabaseUrl} anonKey={config.supabaseAnonKey} apiUrl={config.apiUrl}>{children}</ConfiguredAuth>;
+  return (
+    <ConfiguredAuth app={app} appName={config.appName} url={config.supabaseUrl} anonKey={config.supabaseAnonKey} apiUrl={config.apiUrl} holdUpdateWhile={holdUpdateWhile}>
+      {children}
+    </ConfiguredAuth>
+  );
 }
 
-function ConfiguredAuth({ app, url, anonKey, apiUrl, children }: { app: ClientApp; url: string; anonKey: string; apiUrl: string; children: React.ReactNode }) {
+function ConfiguredAuth({ app, appName, url, anonKey, apiUrl, holdUpdateWhile, children }: { app: ClientApp; appName: string; url: string; anonKey: string; apiUrl: string; holdUpdateWhile?: boolean; children: React.ReactNode }) {
+  const [upgradeRequired, setUpgradeRequired] = useState(false);
   const supabase = useMemo(() => createSupabaseClient(url, anonKey, secureSessionStorage), [url, anonKey]);
   const api = useMemo(
     () =>
@@ -74,6 +87,7 @@ function ConfiguredAuth({ app, url, anonKey, apiUrl, children }: { app: ClientAp
         baseUrl: apiUrl,
         getAccessToken: async () => (await supabase.auth.getSession()).data.session?.access_token ?? null,
         clientHeader: clientHeaderFor(app),
+        onUpgradeRequired: () => setUpgradeRequired(true),
       }),
     [supabase, apiUrl, app],
   );
@@ -138,5 +152,11 @@ function ConfiguredAuth({ app, url, anonKey, apiUrl, children }: { app: ClientAp
       await supabase.auth.signOut();
     },
   };
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={value}>
+      <ReleaseGate app={app} appName={appName} apiUrl={apiUrl} forcedByApi={upgradeRequired} holdWhile={holdUpdateWhile}>
+        {children}
+      </ReleaseGate>
+    </Ctx.Provider>
+  );
 }

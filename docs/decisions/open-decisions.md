@@ -9,8 +9,8 @@ B-3 (commission part) → D-2 · B-4 → D-3 · B-12 → D-4/D-5/D-16 · B-11 (p
 
 | ID | Decision | Design shows / context | Recommendation | Blocks |
 |---|---|---|---|---|
-| B-1 | Pilot area and boundary polygon; radius copy (C05 says 3 km, config 2 km) | Kileleshwa (assumed) | Confirm Kileleshwa; supply GeoJSON | C |
-| B-2 | Launch categories and rules; "Eggs & milk", "Dry goods" mapping; pharmacy licence check | 8 categories; electronics off in A13 | Confirm list and names | B, C |
+| B-1 | **Partly decided (P-1, 2026-12-07): city Nairobi; areas are admin-configured polygons.** Still open: which neighbourhood(s) and their boundary polygons (X-4); radius copy (C05 says 3 km, config 2 km) | Kileleshwa in designs (sample only) | Supply the approved GeoJSON per neighbourhood; ops enters it in admin and requests activation | Going live |
+| B-2 | **Partly decided (K-4, K-5):** launch list set. Still open: per-category rules and names ("Eggs & milk", "Dry goods" → which launch category); hardware and electronics (on A13, not in the launch list) stay off; pharmacy waits on L-6 | 8 categories on A13 | Map A13 names to the six; confirm rules | B, C |
 | B-3 | Delivery fee, distance charge (20 or 25/km), free distance, service fee | 130 + 30/extra pickup + 20/km over 2 km; service 30; A16 shows a pending change to 25 | Confirm values | C, D |
 | B-5 | Timeouts: request window and customer options, claim hold, quote validity, shop confirm after payment, payment window; what happens when each expires | 10 min / 3 min / 15 min / 2 min / ~10 min | Confirm, plus expiry outcomes | C, D, E |
 | B-6 | Cancellation & refund policy: cancel after payment? refund-request window after delivery; who pays if no rider after packing; shop liability gross or net of commission | C25 auto-refund after 5 min; S15 implies net | Decide each | E, F |
@@ -20,11 +20,11 @@ B-3 (commission part) → D-2 · B-4 → D-3 · B-12 → D-4/D-5/D-16 · B-11 (p
 | B-10 | Proof rules: pickup code length (3 vs 4), QR, delivery distance threshold, customer without phone, photo requirement | 3-digit pickup; 4-digit delivery; 150 m | 4-digit pickup; accuracy-adjusted threshold | E |
 | B-11 | Confirm the A15 permission matrix as policy, refund limit (KSh 2,000) and approver roles per action (`docs/payments/PAYMENT_ARCHITECTURE.md` §6.10) | A15 | Adopt as drafted | A, F, G, H |
 | B-13 | Rider required documents (logbook/owner letter? good conduct at sign-up or within 30 days?); shop payout-limit tiers (KSh 50,000/day after permit) | R01, R02, S03, S22; A19 marks logbook "policy not decided" | Decide required set | B |
-| B-14 | Retention periods (GPS, KYC images, chats, closed cases) vs deletion requests and financial record retention | — | With DPO/counsel | A, E, F |
+| B-14 | **Partly decided (P-3): deletion with a 30-day grace period, export, kept categories.** Still open: the legal retention period for each kept category (X-1), and periods for GPS, KYC images, chats and closed cases | Proposals in `docs/legal/DATA_RETENTION.md` | Counsel to confirm each period | Final retention schedule |
 | B-15 | Rider selection and routing; batching | One offer at a time, 30 s | Sequential offers, no batching | E |
 | B-16 | Emergency/SOS handling team and hours | R20 | Name owner | F |
 | B-17 | Support channels and hours | Chat/WhatsApp/Call, 7 am–10 pm | In-app thread + phone | F |
-| B-18 | Legal entity / STK payee name, Terms, Privacy Policy | "MTAANI LTD" | Legal to supply | A, D |
+| B-18 | **Partly decided (P-4): product name Mtaani; drafts written.** Still open: registered legal entity name (X-2; the designs' "MTAANI LTD" is not used), STK payee name, counsel approval of Terms and Privacy (X-3) | Drafts in `shared/legal`, served with a draft banner | Owner to confirm the entity; counsel to review the drafts | Publishing legal text; Slice D payee name |
 | B-19 | Re-offer rules after a claim expires | C12 | Exclude expiring shop; max 2 rounds | C |
 | B-20 | Gas refill vs cylinder exchange as variants | C15 | Variants chosen by customer | C |
 | B-21 | Ordering hours; scheduled requests (C40) in pilot? | 6:30 am–9:30 pm | Confirm | C |
@@ -83,5 +83,11 @@ See the decision register §0.3 for the full L-* and S-* list. **L-1 is launch-b
 | N-18 (pilot assumption adopted, register §0.2) | Staff passwords: minimum length; reset-link expiry; sign out other sessions on reset | A23, A25 | 12 characters + leaked-password check; 30 min links; yes |
 | N-19 (pilot assumption adopted, register §0.2) | Authenticator reset by a Super admin: needs a second approver? | A24, A26 | Yes (maker-checker) |
 | N-20 | Which admin pages each staff role can see (beyond Staff/Roles = Super admin) | all admin | Derive from the A15 matrix once confirmed (B-11) |
+| N-21 (**decided 2026-12-07 → M-1**) | Contribution margin for pilot reporting: definition given by the owner; method in `docs/product/contribution-margin.md`. Interpretation confirmed (M-1a–M-1e). Still open: actual M-Pesa charges and SMS tariff/invoices; rider pay (B-7) | A14 | Finance to supply rate sources |
+| N-22 | Shop staff invitation: how long an invitation stays valid; can the owner resend or cancel it | S31, S36 | Not proposed — owner to decide |
+| N-23 | Can one person work at more than one shop at the same time | S36 | Not proposed — owner to decide |
+| N-24 | Maximum number of people per shop | S36 | Not proposed — owner to decide |
+| N-25 | Rejected shop or rider applications: waiting period before applying again (with N-9 appeals) | S34, R30 | Not proposed — owner to decide |
+| N-26 | Rider application review time promise (shops: "under 24 hours" is on approved S03) | R29 | Not proposed — owner to decide |
 
 N-13 (NativeWind) is closed: adopted with the repository structure (ADR 0001).

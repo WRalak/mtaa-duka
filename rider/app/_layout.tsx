@@ -27,6 +27,7 @@ export default function RootLayout() {
                 supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL,
                 supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
                 apiUrl: process.env.EXPO_PUBLIC_API_URL,
+                appName: 'Mtaani Rider',
               }}
             >
               <AuthStack tagline="Ride with Mtaani." signedInRoutes={['(tabs)', 'job/[id]/index', 'support/index']} />

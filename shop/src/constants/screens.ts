@@ -7,5 +7,7 @@ export const routeScreens = {
   "request/[id]/index": "S07–S10",
   "order/[id]/index": "S11–S13",
   "payout/index": "S23–S24",
-  "(auth)": "S01–S03"
+  "(auth)": "S01–S03",
+  "shop/privacy": "S27–S29 (shop equivalent of CP-13)",
+  "legal": "C47 (CP-14, shared)"
 } as const;

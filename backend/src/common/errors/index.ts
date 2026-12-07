@@ -25,6 +25,9 @@ const statusByCode: Record<ErrorCode, number> = {
   NOT_INVITED: 403,
   ALREADY_STAFF: 409,
   UPGRADE_REQUIRED: 426,
+  DELETION_SCHEDULED: 409,
+  NO_DELETION_SCHEDULED: 409,
+  STAFF_ACCOUNT: 403,
 };
 
 /** Plain-language default messages. Clients rely on `code`; messages may be shown to staff. */
@@ -44,6 +47,9 @@ const defaultMessage: Partial<Record<ErrorCode, string>> = {
   ACTIVE_ORDERS: 'You can change your number once your current order is finished.',
   NOT_INVITED: 'This account has no pending staff invitation.',
   ALREADY_STAFF: 'This email already belongs to a staff member.',
+  DELETION_SCHEDULED: 'Your account is already set to be deleted.',
+  NO_DELETION_SCHEDULED: 'Your account isn’t set to be deleted.',
+  STAFF_ACCOUNT: 'Staff accounts are closed by a Super admin, not from the app.',
 };
 
 export class AppError extends Error {

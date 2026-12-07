@@ -12,6 +12,11 @@ permissions:
 
 concurrency: { group: 'ci-${{ github.ref }}', cancel-in-progress: true }
 
+# Compare against the pull request's base branch, or the repository's default branch for pushes; never a
+# hard-coded branch name.
+env:
+  BASE_REF: origin/${{ github.base_ref || github.event.repository.default_branch }}
+
 jobs:
   repository:
     name: Repository rules
@@ -28,7 +33,7 @@ jobs:
       - name: Each deploy/build workflow triggers on its app and every package it uses
         run: node scripts/ci/src/check-workflow-paths.mjs
       - name: Migration rules
-        run: node scripts/ci/src/check-migrations.mjs "$(git merge-base origin/main HEAD)"
+        run: node scripts/ci/src/check-migrations.mjs "$(git merge-base "$BASE_REF" HEAD)"
 
   affected:
     name: Typecheck and test affected workspaces
@@ -37,22 +42,22 @@ jobs:
     services:
       postgres:
         image: postgres:16
-        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: mtaani_test }
+        env: { POSTGRES_HOST_AUTH_METHOD: trust, POSTGRES_DB: mtaani_test } # throwaway CI database: no password
         ports: ['5432:5432']
         options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
       redis:
         image: redis:7
         ports: ['6379:6379']
     env:
-      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/mtaani_test
+      TEST_DATABASE_URL: postgres://postgres@localhost:5432/mtaani_test
       TEST_REDIS_URL: redis://localhost:6379
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: ./.github/actions/setup
-      - name: Workspaces changed since main, and everything that depends on them
-        run: pnpm exec turbo run typecheck test --filter='...[origin/main]' --concurrency=1
+      - name: Workspaces changed since the base branch, and everything that depends on them
+        run: pnpm exec turbo run typecheck test --filter="...[$BASE_REF]" --concurrency=1
 
   api-contract:
     name: API contract

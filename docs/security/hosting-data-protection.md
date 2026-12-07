@@ -36,7 +36,7 @@ Supabase offers both regions on AWS (`eu-central-1` Frankfurt, `ap-southeast-1` 
 | Data protection impact assessment (s. 31) | Large-scale location tracking, identity documents, fraud profiling | DPIA required before launch (outline §9.5) |
 | Automated decision-making | Risk scores — mitigated: humans decide (D-4, D-5) | Confirm the human-review design is sufficient |
 | Breach notification | Obligations to the ODPC and to affected people | Incident runbook timings |
-| Data subject rights | Access, correction, deletion, objection | CP-13 and AP-9 designs; retention exceptions for financial records (B-14) |
+| Data subject rights | Access, correction, deletion, objection | Built in P1: in-app export (JSON) and deletion with a 30-day grace period in all three apps; admin A29; retention exceptions in [DATA_RETENTION.md](../legal/DATA_RETENTION.md), periods awaiting counsel (X-1) |
 
 Related regulatory questions outside data protection (L-1 payments/escrow licensing, L-4 tax) are in `docs/decisions/open-decisions.md`.
 

@@ -8,6 +8,7 @@ import {
   ApprovalDecisionError, decideApproval, escalateOverdue, getApproval, listApprovals, requestApproval as createApproval,
 } from '../src/modules/administration/approvals.service';
 import { createAuthUser, resetTestDatabase, testDatabaseUrl } from '@mtaani/supabase-client/testing';
+import { decodeCursor, toPage } from '../src/common/utils/pagination';
 
 let db: Db;
 const amina = randomUUID(); // finance manager (maker)
@@ -168,6 +169,28 @@ describe('approvals (D-6 maker-checker)', () => {
     expect((await getApproval(db, b.ref))?.status).toBe('escalated');
     // Escalation never approves anything.
     expect((await listApprovals(db, 'approved', me)).length).toBe(0);
+  });
+
+  it('the inbox pages through every request exactly once, newest first, with the action filter in SQL', async () => {
+    const made: string[] = [];
+    for (let i = 0; i < 5; i++) made.push((await createApproval(db, { ...topup, requestedBy: amina, requesterRole: 'finance_manager' })).ref);
+    const me = { userId: daniel, staffRole: 'finance_manager' as const };
+    const seen: string[] = [];
+    let cursor: string | null = null;
+    let pages = 0;
+    do {
+      const rows = await listApprovals(db, 'waiting_for_me', me, { limit: 2, action: 'float.topup', after: decodeCursor(cursor ?? undefined, 2) });
+      const page = toPage(rows, 2, (r) => r.cursorKey);
+      seen.push(...page.items.map((r) => r.ref));
+      cursor = page.nextCursor;
+      pages++;
+    } while (cursor && pages < 10);
+    expect(new Set(seen).size).toBe(seen.length);
+    expect(seen).toEqual(expect.arrayContaining(made));
+    expect(seen.slice(0, 5)).toEqual([...made].reverse());
+    expect(pages).toBe(Math.ceil(seen.length / 2)); // no empty trailing page
+    // Filtering by another action is done by the database, before the limit.
+    expect(await listApprovals(db, 'waiting_for_me', me, { action: 'staff.mfa_reset' })).toEqual([]);
   });
 
   it('every request and decision is in the audit log', async () => {

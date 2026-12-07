@@ -27,6 +27,7 @@ export default function RootLayout() {
                 supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL,
                 supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
                 apiUrl: process.env.EXPO_PUBLIC_API_URL,
+                appName: 'Mtaani Duka',
               }}
             >
               <AuthStack tagline="Sell to your neighbours on your phone." signedInRoutes={['(tabs)', 'request/[id]/index', 'order/[id]/index', 'payout/index']} />

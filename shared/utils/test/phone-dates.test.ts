@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { eatDate, formatPhone, formatTimeEat, formatWhenEat, maskPhone, normaliseKenyanPhone } from '../src';
+import { eatDate, formatDateEat, formatPhone, formatTimeEat, formatWhenEat, maskPhone, normaliseKenyanPhone } from '../src';
 
 describe('Kenyan phone numbers (C03)', () => {
   it.each([
@@ -29,5 +29,11 @@ describe('dates in EAT', () => {
     const now = new Date('2026-11-30T16:00:00Z');
     expect(formatWhenEat(new Date('2026-11-30T15:12:00Z'), now)).toBe('Today, 6:12 pm');
     expect(formatWhenEat(new Date('2026-11-29T18:02:00Z'), now)).toBe('Yesterday, 9:02 pm');
+  });
+});
+
+describe('formatDateEat', () => {
+  it('uses the Nairobi calendar day', () => {
+    expect(formatDateEat(new Date('2027-01-05T22:30:00Z'))).toBe('6 January 2027');
   });
 });

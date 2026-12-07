@@ -65,6 +65,12 @@ export class FakeAuthAdmin implements AuthAdmin {
   }
   async banUser(userId: string) { this.banned.push(userId); }
   async deleteMfaFactors(userId: string) { this.factorsDeletedFor.push(userId); return 1; }
+  deleted: string[] = [];
+  failDelete = false;
+  async deleteUser(userId: string) {
+    if (this.failDelete) throw new Error('auth provider down');
+    this.deleted.push(userId);
+  }
 }
 
 export interface TokenOpts {

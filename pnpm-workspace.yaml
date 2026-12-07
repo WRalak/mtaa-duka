@@ -16,3 +16,11 @@ onlyBuiltDependencies:
 ignoredBuiltDependencies:
   - "@parcel/watcher"
   - "@scarf/scarf"
+
+# Security advisories in dev/test tooling (jest, tsup, socket.io-client used by backend tests). Pinned to the
+# patched line of the same API rather than open-ended ranges; review when the parent packages update.
+overrides:
+  ws@>=8.0.0 <8.23.0: ^8.23.0
+  esbuild@>=0.27.3 <0.28.1: ^0.28.1
+  glob@>=9.0.0 <14.0.6: ^14.0.6
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8

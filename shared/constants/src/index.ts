@@ -33,6 +33,9 @@ export const CLIENT_APP_INFO: Record<ClientApp, { name: string; slug: string; an
   rider: { name: 'Mtaani Rider', slug: 'mtaani-rider', androidPackage: 'ke.mtaani.rider', iosBundleId: 'ke.mtaani.rider', scheme: 'mtaanirider' },
 };
 
+/** Owner decision B-14 (2026-12-07): account deletion waits 30 days and can be cancelled until then. */
+export const ACCOUNT_DELETION_GRACE_DAYS = 30;
+
 /** Business time zone and currency (D-3: whole Kenyan shillings). */
 export const TIME_ZONE = 'Africa/Nairobi';
 export const CURRENCY = 'KES';

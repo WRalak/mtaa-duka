@@ -16,6 +16,7 @@
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^9.1.0",
     "@mtaani/constants": "workspace:*",
+    "@mtaani/legal": "workspace:*",
     "@mtaani/permissions": "workspace:*",
     "@mtaani/types": "workspace:*",
     "@mtaani/utils": "workspace:*",

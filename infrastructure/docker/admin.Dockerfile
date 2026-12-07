@@ -26,6 +26,16 @@ COPY --from=prune /repo/out/full/ .
 RUN pnpm --filter @mtaani/admin build
 
 FROM ${NODE_IMAGE} AS run
+# Hardening: OS security fixes published since the base image was built (the build fails if the package index
+# can't be fetched), and no package managers at runtime (npm, corepack and yarn ship with the base image, are never
+# used by the app and carry their own vulnerable dependencies). The CI container scan fails on fixable HIGH/CRITICAL.
+# OS_UPGRADE=0 exists only for sandboxes without access to the Debian mirrors; CI never sets it.
+ARG OS_UPGRADE=1
+RUN if [ "$OS_UPGRADE" = 1 ]; then \
+      apt-get update --error-on=any && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*; \
+    fi \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-* \
+           /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
 ARG APP_VERSION=0.0.0
 ARG GIT_SHA=unknown
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 APP_VERSION=${APP_VERSION} GIT_SHA=${GIT_SHA} PORT=3000 HOSTNAME=0.0.0.0

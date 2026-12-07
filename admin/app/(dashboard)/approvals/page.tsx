@@ -21,6 +21,7 @@ const actionLabel: Record<string, string> = {
   'hold.place': 'Place a hold', 'hold.release': 'Release a hold', 'hold.outcome': 'Hold outcome', 'payout_destination.verify': 'Verify new payout number',
   'float.topup': 'B2C float top-up', 'case.decision': 'Case decision', 'config.publish': 'Fee or setting change', 'ledger.adjustment': 'Ledger correction',
   'verification.reject': 'Reject verification', 'account.restrict': 'Restrict an account',
+  'service_area.activate': 'Activate a service area', 'service_area.change': 'Change a live service area', 'app_release.change': 'App version rule',
 };
 
 /** A16 Approvals inbox. */

@@ -31,6 +31,17 @@ export const CLIENT_APPS = ['customer', 'shop', 'rider'] as const;
 export type ClientApp = (typeof CLIENT_APPS)[number];
 export type StaffRole = (typeof STAFF_ROLES)[number];
 
+/** Service area lifecycle (B-1, A-8). Only `active` areas take orders. */
+export const SERVICE_AREA_STATUSES = ['draft', 'active', 'inactive'] as const;
+export type ServiceAreaStatus = (typeof SERVICE_AREA_STATUSES)[number];
+
+/** Account deletion lifecycle (B-14). */
+export const DELETION_STATUSES = ['scheduled', 'cancelled', 'processing', 'completed', 'failed'] as const;
+export type DeletionStatus = (typeof DELETION_STATUSES)[number];
+
+export const MOBILE_PLATFORMS = ['android', 'ios'] as const;
+export type MobilePlatform = (typeof MOBILE_PLATFORMS)[number];
+
 export const RISK_LEVELS = ['low', 'medium', 'high', 'critical'] as const;
 export type RiskLevel = (typeof RISK_LEVELS)[number];
 
@@ -50,7 +61,7 @@ export type ApprovalStatus = (typeof APPROVAL_STATUSES)[number];
 export const APPROVAL_ACTIONS = [
   'refund.above_limit', 'hold.place', 'hold.release', 'hold.outcome', 'payout_destination.verify', 'float.topup',
   'case.decision', 'config.publish', 'ledger.adjustment', 'verification.reject', 'staff.role_change', 'account.restrict',
-  'staff.mfa_reset',
+  'staff.mfa_reset', 'service_area.activate', 'service_area.change', 'app_release.change',
 ] as const;
 export type ApprovalAction = (typeof APPROVAL_ACTIONS)[number];
 
@@ -64,5 +75,6 @@ export const ERROR_CODES = [
   'APPROVAL_REQUIRED', 'SELF_APPROVAL_FORBIDDEN', 'ROLE_NOT_ALLOWED', 'APPROVAL_NOT_PENDING',
   'PAYMENTS_DISABLED', 'FEATURE_DISABLED', 'SERVICE_UNAVAILABLE', 'INTERNAL',
   'PHONE_IN_USE', 'PHONE_UNCHANGED', 'ACTIVE_ORDERS', 'NOT_INVITED', 'ALREADY_STAFF', 'UPGRADE_REQUIRED',
+  'DELETION_SCHEDULED', 'NO_DELETION_SCHEDULED', 'STAFF_ACCOUNT',
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
