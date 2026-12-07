@@ -31,7 +31,7 @@ idempotent callbacks, reconciliation, hold and release, settlement.
 ## Running
 
 ```bash
-pnpm db:test:start
+pnpm db:up                                  # Docker; or pnpm db:test:start on Linux without Docker
 export TEST_DATABASE_URL=postgres://postgres@localhost:54329/mtaani_test TEST_REDIS_URL=redis://localhost:63799
 pnpm test                                   # everything
 pnpm turbo run test --filter=@mtaani/api    # one workspace

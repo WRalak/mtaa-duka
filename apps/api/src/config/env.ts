@@ -68,8 +68,12 @@ const Env = z
 
 export type Env = z.infer<typeof Env>;
 
+/** `KEY=` in an env file means "not set", as in the .env.example templates. */
+export const withoutBlanks = (source: NodeJS.ProcessEnv) =>
+  Object.fromEntries(Object.entries(source).filter(([, v]) => v !== undefined && v.trim() !== ''));
+
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
-  const parsed = Env.safeParse(source);
+  const parsed = Env.safeParse(withoutBlanks(source));
   if (!parsed.success) {
     throw new Error(
       `Invalid environment: ${parsed.error.issues.map((i) => `${i.path.join('.') || 'env'}: ${i.message}`).join('; ')}`,

@@ -22,26 +22,46 @@ in **sandbox only** until the escrow/licensing review and Safaricom arrangements
 
 ## Develop
 
-Node 22 and pnpm 10 (`corepack enable`).
+You need **Node 22**, **pnpm 10** (`corepack enable`), **Docker Desktop** and **VS Code**.
+
+### In VS Code
+
+1. Open the repository folder and accept **Install all** for the recommended extensions (`.vscode/extensions.json`).
+2. In the terminal: `pnpm install`.
+3. **Terminal → Run Task… → Mtaani: start everything.** This creates each app's local env file from its
+   `.env.example` (never overwriting), starts Postgres and Redis in Docker, applies the migrations with fake
+   development data, then starts the API, worker and admin, each in its own terminal.
+4. Open:
+   - API docs: <http://localhost:4000/docs> · API health: <http://localhost:4000/health/ready>
+   - Admin: <http://localhost:3000>
+5. Debug with **Run and Debug (F5)**: *Debug API*, *Debug worker*, *Debug admin (server)*, *Debug current Vitest file*
+   or *Debug API + worker + admin*. Breakpoints work in the TypeScript source.
+6. Tests: **Terminal → Run Task… → Mtaani: check** (lint, typecheck, all tests), or the Testing panel
+   (Vitest, Jest for the mobile apps, Playwright for the admin).
+
+Mobile apps: run the task *Mtaani: customer app (Expo)* (or shop / rider) and open it in an Android emulator, or in a
+development build on a phone. On a phone, set `EXPO_PUBLIC_API_URL` in the app's `.env` to your computer's network
+address (e.g. `http://192.168.1.20:4000`); `localhost` on the phone is the phone itself.
+
+**Not yet available locally:** signing in. The Docker database has no Supabase Auth, so the admin login and the
+apps' phone sign-in screens open but can't complete. Signing in locally needs the full Supabase stack
+(`supabase start --workdir infrastructure`) plus test phone numbers or Africa's Talking sandbox keys.
+
+### From a terminal
 
 ```bash
 pnpm install
-pnpm db:test:start          # local Postgres 16 + Redis (or: docker compose -f infrastructure/docker/docker-compose.yml up -d)
+pnpm setup:env              # each app's .env from its .env.example
+pnpm db:up && pnpm db:reset # Postgres 16 + Redis in Docker; migrations + fake development data
+pnpm --filter @mtaani/api dev        # http://localhost:4000/docs
+pnpm --filter @mtaani/worker dev
+pnpm --filter @mtaani/admin-web dev  # http://localhost:3000
 export TEST_DATABASE_URL=postgres://postgres@localhost:54329/mtaani_test TEST_REDIS_URL=redis://localhost:63799
 pnpm lint && pnpm typecheck && pnpm test
 pnpm openapi                # regenerate the API contract and typed client after API changes
 ```
 
-Each app has its own `.env.example`; copy it next to the app (there is no root `.env`). Variables:
-[`docs/development/ENVIRONMENT_VARIABLES.md`](docs/development/ENVIRONMENT_VARIABLES.md).
-
-| Run | Command |
-|---|---|
-| API | `pnpm --filter @mtaani/api dev` (Swagger UI at `http://localhost:4000/docs`) |
-| Worker | `pnpm --filter @mtaani/worker dev` |
-| Admin | `pnpm --filter @mtaani/admin-web dev` |
-| A mobile app | `pnpm --filter @mtaani/customer-mobile start` (or `shop-mobile`, `rider-mobile`) |
-| Full local Supabase | `supabase start --workdir infrastructure` then `supabase db reset --workdir infrastructure` (needs Docker) |
+Variables: [`docs/development/ENVIRONMENT_VARIABLES.md`](docs/development/ENVIRONMENT_VARIABLES.md).
 
 ## Release
 

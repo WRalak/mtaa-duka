@@ -8,7 +8,8 @@ import { runApprovalEscalation } from './jobs/approval-escalation';
 import { createPool } from './lib/db';
 import { JOBS, QUEUES } from './queues';
 
-const env = WorkerEnv.parse(process.env);
+// `KEY=` in an env file means "not set", as in .env.example.
+const env = WorkerEnv.parse(Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !== undefined && v.trim() !== '')));
 const release = `${env.APP_VERSION}+${env.GIT_SHA.slice(0, 12)}`;
 if (env.SENTRY_DSN) {
   Sentry.init({

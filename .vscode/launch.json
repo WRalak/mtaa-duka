@@ -1,0 +1,34 @@
+{
+  // Run and Debug (F5): breakpoints work in TypeScript source. Start the database first (task "database up").
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug API", "type": "node", "request": "launch",
+      "cwd": "${workspaceFolder}/apps/api",
+      "runtimeExecutable": "pnpm", "runtimeArgs": ["exec", "tsx", "--env-file-if-exists=.env", "src/server.ts"],
+      "console": "integratedTerminal", "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+    },
+    {
+      "name": "Debug worker", "type": "node", "request": "launch",
+      "cwd": "${workspaceFolder}/apps/worker",
+      "runtimeExecutable": "pnpm", "runtimeArgs": ["exec", "tsx", "--env-file-if-exists=.env", "src/main.ts"],
+      "console": "integratedTerminal", "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+    },
+    {
+      "name": "Debug admin (server)", "type": "node", "request": "launch",
+      "cwd": "${workspaceFolder}/apps/admin-web",
+      "runtimeExecutable": "pnpm", "runtimeArgs": ["exec", "next", "dev", "--port", "3000"],
+      "console": "integratedTerminal", "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+    },
+    {
+      "name": "Debug current Vitest file", "type": "node", "request": "launch",
+      "cwd": "${fileWorkspaceFolder}", "autoAttachChildProcesses": true,
+      "runtimeExecutable": "pnpm", "runtimeArgs": ["exec", "vitest", "run", "${relativeFile}"],
+      "env": { "TEST_DATABASE_URL": "postgres://postgres@localhost:54329/mtaani_test", "TEST_REDIS_URL": "redis://localhost:63799" },
+      "console": "integratedTerminal", "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+    }
+  ],
+  "compounds": [
+    { "name": "Debug API + worker + admin", "configurations": ["Debug API", "Debug worker", "Debug admin (server)"], "stopAll": true }
+  ]
+}

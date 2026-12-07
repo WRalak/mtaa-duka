@@ -1,0 +1,41 @@
+{
+  // Terminal → Run Task…  ("Mtaani: start everything" runs database, API, worker and admin together).
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Mtaani: install", "type": "shell", "command": "pnpm install", "problemMatcher": [] },
+    { "label": "Mtaani: database up (Docker)", "type": "shell", "command": "pnpm setup:env && pnpm db:up && pnpm db:reset", "problemMatcher": [] },
+    { "label": "Mtaani: database reset", "type": "shell", "command": "pnpm db:reset", "problemMatcher": [] },
+    { "label": "Mtaani: database down", "type": "shell", "command": "pnpm db:down", "problemMatcher": [] },
+    {
+      "label": "Mtaani: API", "type": "shell", "command": "pnpm --filter @mtaani/api dev", "isBackground": true,
+      "presentation": { "group": "servers", "panel": "dedicated" },
+      "problemMatcher": { "pattern": { "regexp": "^x^" }, "background": { "activelyBeginsPattern": "tsx", "activelyEndsPattern": "api listening" } }
+    },
+    {
+      "label": "Mtaani: worker", "type": "shell", "command": "pnpm --filter @mtaani/worker dev", "isBackground": true,
+      "presentation": { "group": "servers", "panel": "dedicated" },
+      "problemMatcher": { "pattern": { "regexp": "^x^" }, "background": { "activelyBeginsPattern": "tsx", "activelyEndsPattern": "worker started" } }
+    },
+    {
+      "label": "Mtaani: admin", "type": "shell", "command": "pnpm --filter @mtaani/admin-web dev", "isBackground": true,
+      "presentation": { "group": "servers", "panel": "dedicated" },
+      "problemMatcher": { "pattern": { "regexp": "^x^" }, "background": { "activelyBeginsPattern": "next dev", "activelyEndsPattern": "Ready" } }
+    },
+    {
+      "label": "Mtaani: start everything",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Mtaani: database up (Docker)", "Mtaani: servers"],
+      "problemMatcher": []
+    },
+    { "label": "Mtaani: servers", "dependsOn": ["Mtaani: API", "Mtaani: worker", "Mtaani: admin"], "problemMatcher": [] },
+    { "label": "Mtaani: customer app (Expo)", "type": "shell", "command": "pnpm --filter @mtaani/customer-mobile start", "isBackground": true, "problemMatcher": [] },
+    { "label": "Mtaani: shop app (Expo)", "type": "shell", "command": "pnpm --filter @mtaani/shop-mobile start", "isBackground": true, "problemMatcher": [] },
+    { "label": "Mtaani: rider app (Expo)", "type": "shell", "command": "pnpm --filter @mtaani/rider-mobile start", "isBackground": true, "problemMatcher": [] },
+    {
+      "label": "Mtaani: check (lint, typecheck, test)", "type": "shell",
+      "command": "pnpm lint && pnpm typecheck && pnpm test",
+      "options": { "env": { "TEST_DATABASE_URL": "postgres://postgres@localhost:54329/mtaani_test", "TEST_REDIS_URL": "redis://localhost:63799" } },
+      "group": { "kind": "test", "isDefault": true }, "problemMatcher": ["$tsc"]
+    }
+  ]
+}

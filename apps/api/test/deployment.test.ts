@@ -77,3 +77,10 @@ describe('API documentation and environment safety', () => {
     expect(() => loadEnv({ APP_ENV: 'production', DATABASE_URL: 'postgres://x@localhost/x', SUPABASE_JWT_SECRET: 'x'.repeat(32) })).toThrow(/localhost/);
   });
 });
+
+it('a variable left blank, as in .env.example, counts as not set', () => {
+  const env = loadEnv({ DATABASE_URL: 'postgres://postgres@localhost:54329/x', SUPABASE_JWT_SECRET: 'x'.repeat(32), AT_API_KEY: '', SENTRY_DSN: ' ', MPESA_CALLBACK_BASE_URL: '' });
+  expect(env.AT_API_KEY).toBeUndefined();
+  expect(env.SENTRY_DSN).toBeUndefined();
+  expect(env.APP_ENV).toBe('development');
+});
