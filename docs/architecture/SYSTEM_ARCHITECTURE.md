@@ -54,12 +54,12 @@ deployed on its own: [DEPLOYMENT_GUIDE.md](../operations/DEPLOYMENT_GUIDE.md) (A
 Order status via Supabase Realtime private broadcast channels fed from the database in the same transaction; rider GPS via Socket.IO with the Redis adapter, sampled to Postgres. See `docs/api/api-requirements.md` §3.8.
 
 ## 11.4 Fonts (D-21)
-Satoshi is required. `packages/design-system/src/tokens/fonts.manifest.ts` is generated from the files in `packages/design-system/fonts/` (`pnpm --filter @mtaani/design-system fonts:sync`). With no files, `fontStatus = 'awaiting-files'` and every app uses the platform system font as a development fallback. Screens never reference fonts directly, so adding the files changes no screen code. Typography is not signed off until then.
+Satoshi is required. `packages/design-system/src/tokens/fonts.manifest.ts` is generated from the files in `packages/design-system/fonts/` (`npm run fonts:sync -w @mtaani/design-system`). With no files, `fontStatus = 'awaiting-files'` and every app uses the platform system font as a development fallback. Screens never reference fonts directly, so adding the files changes no screen code. Typography is not signed off until then.
 
 ## 11.5 Environments
 | Environment | Database | Servers | Payments | Status |
 |---|---|---|---|---|
-| Local | Supabase local (Docker) or `scripts/test-db.sh` / `infrastructure/docker/docker-compose.yml` (Postgres 16 + Redis) | `pnpm dev` | Sandbox | Available |
+| Local | Supabase local (Docker) or `scripts/test-db.sh` / `infrastructure/docker/docker-compose.yml` (Postgres 16 + Redis) | `npm run dev` | Sandbox | Available |
 | CI | Postgres 16 + Redis service containers | — | None | `.github/workflows/ci.yml` and the per-app workflows |
 | Benchmark | Two temporary Supabase projects (Frankfurt, Singapore), fake data | — | None | Approved (D-20); to run from Kenya |
 | Staging | Non-production Supabase project, fake data (H-10) | Render, `api.staging.` / `admin.staging.mtaani.co.ke` | Daraja sandbox | Waits on A-10 (domain/DNS) and accounts |

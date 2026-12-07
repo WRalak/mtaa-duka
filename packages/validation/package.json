@@ -13,12 +13,12 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@mtaani/types": "workspace:*",
-    "@mtaani/shared-utils": "workspace:*",
+    "@mtaani/types": "*",
+    "@mtaani/shared-utils": "*",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@mtaani/config": "workspace:*",
+    "@mtaani/config": "*",
     "@types/node": "^22.0.0",
     "typescript": "5.9.3",
     "vitest": "^5.1.2"

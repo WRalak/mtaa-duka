@@ -36,9 +36,9 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: '${{ inputs.ref || github.sha }}' }
       - uses: ./.github/actions/setup
-      - run: pnpm lint
+      - run: npm run lint
       - name: Typecheck and test the app and every package it uses
-        run: pnpm turbo run typecheck test --filter='${{ inputs.package }}...' --concurrency=1
+        run: npx turbo run typecheck test --filter='${{ inputs.package }}...' --concurrency=1
       - name: Export the JavaScript bundle
         working-directory: ${{ inputs.dir }}
         run: npx expo export --platform ${{ inputs.platform }} --output-dir dist

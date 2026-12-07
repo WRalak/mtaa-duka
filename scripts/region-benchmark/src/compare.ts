@@ -1,4 +1,4 @@
-/** pnpm compare results/frankfurt-….json results/singapore-….json  → markdown table for the region decision record. */
+/** npm run compare results/frankfurt-….json results/singapore-….json  → markdown table for the region decision record. */
 import { readFileSync } from 'node:fs';
 import type { Summary } from './stats';
 

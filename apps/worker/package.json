@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@mtaani/constants": "workspace:*",
+    "@mtaani/constants": "*",
     "@sentry/node": "^11.23.0",
     "bullmq": "^6.7.10",
     "ioredis": "^6.1.0",
@@ -20,8 +20,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@mtaani/config": "workspace:*",
-    "@mtaani/supabase": "workspace:*",
+    "@mtaani/config": "*",
+    "@mtaani/supabase": "*",
     "@types/node": "^22.0.0",
     "tsup": "^8.0.0",
     "tsx": "^4.23.15",

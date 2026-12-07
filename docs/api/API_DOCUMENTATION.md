@@ -6,7 +6,7 @@ business state**. Mobile apps and the admin call it with the user's Supabase acc
 ## The contract
 
 - **Source:** Zod schemas in `packages/validation`, registered with `zod-to-openapi`.
-- **Document:** `apps/api/openapi/openapi.json` (OpenAPI 3.1), checked in. Regenerate with `pnpm openapi`, which also
+- **Document:** `apps/api/openapi/openapi.json` (OpenAPI 3.1), checked in. Regenerate with `npm run openapi`, which also
   regenerates the typed client `packages/api-client` (`openapi-fetch`). CI fails if either is out of date.
 - **Browse:** Swagger UI at `/docs` and the raw document at `/openapi.json` in development and staging
   (`API_DOCS_ENABLED`, off by default in production).

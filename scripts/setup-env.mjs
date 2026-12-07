@@ -1,5 +1,5 @@
 // Creates each app's local env file from its .env.example if it does not exist yet. Never overwrites.
-//   pnpm setup:env
+//   npm run setup:env
 import { copyFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 

@@ -49,11 +49,11 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: '${{ inputs.ref || github.sha }}' }
       - uses: ./.github/actions/setup
-      - run: pnpm eslint ${{ inputs.dir }}
+      - run: npx eslint ${{ inputs.dir }}
       - name: Typecheck and test the app and every package it uses
-        run: pnpm turbo run typecheck test --filter='${{ inputs.package }}...' --concurrency=1
+        run: npx turbo run typecheck test --filter='${{ inputs.package }}...' --concurrency=1
       - name: Production build
-        run: pnpm turbo run build --filter='${{ inputs.package }}'
+        run: npx turbo run build --filter='${{ inputs.package }}'
       - name: No server-only configuration in client bundles
         if: inputs.scan_dirs != ''
         run: node scripts/ci/src/scan-client-bundles.mjs ${{ inputs.scan_dirs }}
@@ -120,7 +120,7 @@ jobs:
         if: inputs.app == 'admin'
         working-directory: apps/admin-web
         env: { ADMIN_BASE_URL: '${{ vars.ADMIN_BASE_URL }}', EXPECT_SHA: '${{ needs.image.outputs.sha }}' }
-        run: npx playwright install --with-deps chromium && pnpm e2e
+        run: npx playwright install --with-deps chromium && npm run e2e
 
   production:
     if: inputs.target == 'production'
@@ -171,7 +171,7 @@ jobs:
         if: inputs.app == 'admin'
         working-directory: apps/admin-web
         env: { ADMIN_BASE_URL: '${{ vars.ADMIN_BASE_URL }}', EXPECT_SHA: '${{ steps.rel.outputs.sha }}' }
-        run: npx playwright install --with-deps chromium && pnpm e2e
+        run: npx playwright install --with-deps chromium && npm run e2e
       - name: Release summary
         run: |
           echo "### ${{ inputs.app }} ${{ steps.rel.outputs.version }} → production" >> "$GITHUB_STEP_SUMMARY"

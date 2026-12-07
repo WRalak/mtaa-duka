@@ -1,7 +1,7 @@
 {
   "name": "mtaani",
   "private": true,
-  "packageManager": "pnpm@10.28.0",
+  "packageManager": "npm@10.9.9",
   "engines": {
     "node": ">=22"
   },
@@ -12,7 +12,7 @@
     "test": "turbo run test --concurrency=1",
     "db:test:start": "bash scripts/test-db.sh start",
     "db:test:stop": "bash scripts/test-db.sh stop",
-    "openapi": "pnpm --filter @mtaani/api openapi && pnpm --filter @mtaani/api-client generate",
+    "openapi": "npm run openapi -w @mtaani/api && npm run generate -w @mtaani/api-client",
     "format": "prettier --write .",
     "db:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
     "db:down": "docker compose -f infrastructure/docker/docker-compose.yml down",
@@ -28,7 +28,13 @@
     "typescript": "5.9.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2",
-    "@mtaani/config": "workspace:*",
+    "@mtaani/config": "*",
     "pg": "^8.23.1"
-  }
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "scripts/region-benchmark",
+    "scripts/ci"
+  ]
 }

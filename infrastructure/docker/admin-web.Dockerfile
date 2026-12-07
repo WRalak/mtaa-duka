@@ -5,24 +5,22 @@
 ARG NODE_IMAGE=mirror.gcr.io/library/node:22-bookworm-slim
 
 FROM ${NODE_IMAGE} AS base
-ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH CI=1 NEXT_TELEMETRY_DISABLED=1
-RUN corepack enable
+ENV CI=1 NEXT_TELEMETRY_DISABLED=1 npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false
 WORKDIR /repo
 
 FROM base AS prune
 COPY . .
 RUN --mount=type=secret,id=extra_ca,required=false \
     NODE_EXTRA_CA_CERTS=$([ -f /run/secrets/extra_ca ] && echo /run/secrets/extra_ca) \
-    pnpm dlx turbo@2.11.13 prune @mtaani/admin-web --docker
+    npx -y turbo@2.11.14 prune @mtaani/admin-web --docker
 
 FROM base AS build
 COPY --from=prune /repo/out/json/ .
-COPY .npmrc ./
 RUN --mount=type=secret,id=extra_ca,required=false \
     NODE_EXTRA_CA_CERTS=$([ -f /run/secrets/extra_ca ] && echo /run/secrets/extra_ca) \
-    pnpm install --frozen-lockfile
+    npm ci
 COPY --from=prune /repo/out/full/ .
-RUN pnpm --filter @mtaani/admin-web build
+RUN npm run build -w @mtaani/admin-web
 
 FROM ${NODE_IMAGE} AS run
 ARG APP_VERSION=0.0.0

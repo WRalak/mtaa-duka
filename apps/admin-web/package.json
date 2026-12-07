@@ -12,13 +12,13 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@mtaani/api-client": "workspace:*",
-    "@mtaani/constants": "workspace:*",
-    "@mtaani/design-system": "workspace:*",
-    "@mtaani/permissions": "workspace:*",
-    "@mtaani/shared-utils": "workspace:*",
-    "@mtaani/types": "workspace:*",
-    "@mtaani/validation": "workspace:*",
+    "@mtaani/api-client": "*",
+    "@mtaani/constants": "*",
+    "@mtaani/design-system": "*",
+    "@mtaani/permissions": "*",
+    "@mtaani/shared-utils": "*",
+    "@mtaani/types": "*",
+    "@mtaani/validation": "*",
     "@sentry/node": "^11.23.0",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "^2.120.0",
@@ -28,7 +28,7 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
-    "@mtaani/config": "workspace:*",
+    "@mtaani/config": "*",
     "@playwright/test": "1.63.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",

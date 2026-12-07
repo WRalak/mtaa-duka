@@ -47,7 +47,7 @@ jobs:
       - name: Migration rules (immutable, numbered, down script, contract steps marked)
         run: node scripts/ci/src/check-migrations.mjs ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
       - name: Schema, RLS and function tests
-        run: pnpm turbo run test --filter=@mtaani/supabase
+        run: npx turbo run test --filter=@mtaani/supabase
 
   deploy:
     needs: check

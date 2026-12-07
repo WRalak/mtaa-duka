@@ -26,7 +26,7 @@ export function testDatabaseUrl(): string {
   const url = process.env.TEST_DATABASE_URL;
   if (!url)
     throw new Error(
-      'TEST_DATABASE_URL is not set. Run `pnpm db:test:start` and export the printed variables.',
+      'TEST_DATABASE_URL is not set. Run `npm run db:test:start` and export the printed variables.',
     );
   return url;
 }

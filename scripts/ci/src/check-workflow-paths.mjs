@@ -1,5 +1,5 @@
 // Each deploy/build workflow must trigger on its app AND every workspace package the app depends on (transitively),
-// so a change in a shared package can never silently skip a deployment. Reads pnpm workspace package.json files.
+// so a change in a shared package can never silently skip a deployment. Reads npm run workspace package.json files.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -54,7 +54,7 @@ export function triggerPaths(workflowYaml) {
 export function missingPaths(root, workflowFile, appDir) {
   const paths = triggerPaths(readFileSync(join(root, '.github', 'workflows', workflowFile), 'utf8'));
   const required = [appDir, ...workspaceDeps(root, appDir)].map((d) => `${d}/**`);
-  required.push('pnpm-lock.yaml', `.github/workflows/${workflowFile}`);
+  required.push('package-lock.json', `.github/workflows/${workflowFile}`);
   return required.filter((r) => !paths.includes(r));
 }
 

@@ -95,7 +95,7 @@ mtaa-duka/
 │  └─ functions/       auth hooks only (custom access-token claims, send-SMS hook)
 ├─ e2e/                Playwright (admin), Maestro flows (mobile)
 ├─ design/  docs/  apps/api/openapi/openapi.json
-├─ turbo.json  pnpm-workspace.yaml
+├─ turbo.json  package.json (npm workspaces)
 ```
 
 Three independent Expo apps, each with its own `app.config.ts`, icon/splash (customer green, Duka amber, Rider ink — per brand board), EAS profiles (`development`, `preview`, `production`), permissions and store listing. Customer: foreground location only, camera (refund photo). Shop: camera (documents), notifications (high importance channel, custom sound). Rider: background location (`ACCESS_BACKGROUND_LOCATION` + foreground service), camera.
@@ -184,4 +184,4 @@ OWASP API Top 10 (BOLA on every `:id` route — ownership checked in service *an
 Unit (Vitest) for `packages/shared-utils` and each API module's `__tests__`; integration (Vitest + Supertest + Supabase local Postgres) for every endpoint; pgTAP for RLS and constraints; required suites: **claim race**, **state machine (all legal/illegal pairs)**, **ledger balancing (property-based)**, **Daraja callback idempotency & mismatch**, **payout eligibility**, **RLS policies per role**. Playwright for admin critical paths (login+TOTP, verification decision, refund approval, case decision with 2nd approver). Maestro for mobile critical paths (customer order→pay in sandbox, shop claim→quote, rider accept→deliver).
 
 ## 1.9 Documentation deliverables
-`docs/setup.md` (pnpm, Supabase CLI local, Redis, env vars), `docs/env.md` (every variable, which app, secret or not), `docs/daraja-sandbox.md`, `docs/eas.md` (three apps × three profiles), `docs/deploy.md`, `docs/metrics.md`, `docs/runbooks/` (failed payouts, callback outage, stuck orders).
+`docs/setup.md` (npm, Supabase CLI local, Redis, env vars), `docs/env.md` (every variable, which app, secret or not), `docs/daraja-sandbox.md`, `docs/eas.md` (three apps × three profiles), `docs/deploy.md`, `docs/metrics.md`, `docs/runbooks/` (failed payouts, callback outage, stuck orders).

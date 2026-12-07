@@ -151,6 +151,8 @@ Records: ADR 0002 (structure) and ADR 0003 (deployment).
 | H-9 | Android first; iOS profiles kept ready | EAS profiles, mobile workflows |
 | H-10 | Staging Supabase project now, fake data only, in the region the benchmark favours | Waits on A-6 / A-11 |
 
+| Q-9 | **npm workspaces instead of pnpm** (owner's choice, 2026-12-07; the brief named pnpm). Turborepo stays. Normal peer-dependency resolution (no `legacy-peer-deps`); images install production dependencies with `npm ci --omit=dev` | Root `package.json` `workspaces`, `package-lock.json`, Dockerfiles, CI |
+
 **Deferred:** mobile error tracking (`@sentry/react-native`) needs a DSN and a native build to verify; it is added
 before the first store release.
 

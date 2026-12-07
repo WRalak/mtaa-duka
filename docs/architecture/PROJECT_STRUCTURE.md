@@ -1,6 +1,6 @@
 # Project structure
 
-A pnpm + Turborepo monorepo for **code organisation, not one deployment**: every app is built, configured, versioned
+An npm workspaces + Turborepo monorepo for **code organisation, not one deployment**: every app is built, configured, versioned
 and deployed on its own ([DEPLOYMENT_GUIDE.md](../operations/DEPLOYMENT_GUIDE.md)). Shared code lives in packages;
 apps never import each other (lint rule). Layout adopted from the owner's brief (ADR 0002, superseding ADR 0001).
 

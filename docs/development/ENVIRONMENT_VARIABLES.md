@@ -76,4 +76,4 @@ rule and bundle scan enforce it).
 
 ## Local tests
 
-`TEST_DATABASE_URL`, `TEST_REDIS_URL` (root `.env.example`; `pnpm db:test:start` provides both).
+`TEST_DATABASE_URL`, `TEST_REDIS_URL` (root `.env.example`; `npm run db:test:start` provides both).

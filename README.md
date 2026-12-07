@@ -22,12 +22,12 @@ in **sandbox only** until the escrow/licensing review and Safaricom arrangements
 
 ## Develop
 
-You need **Node 22**, **pnpm 10** (`corepack enable`), **Docker Desktop** and **VS Code**.
+You need **Node 22**, **npm 10** (comes with Node 22), **Docker Desktop** and **VS Code**.
 
 ### In VS Code
 
 1. Open the repository folder and accept **Install all** for the recommended extensions (`.vscode/extensions.json`).
-2. In the terminal: `pnpm install`.
+2. In the terminal: `npm install`.
 3. **Terminal → Run Task… → Mtaani: start everything.** This creates each app's local env file from its
    `.env.example` (never overwriting), starts Postgres and Redis in Docker, applies the migrations with fake
    development data, then starts the API, worker and admin, each in its own terminal.
@@ -50,15 +50,15 @@ apps' phone sign-in screens open but can't complete. Signing in locally needs th
 ### From a terminal
 
 ```bash
-pnpm install
-pnpm setup:env              # each app's .env from its .env.example
-pnpm db:up && pnpm db:reset # Postgres 16 + Redis in Docker; migrations + fake development data
-pnpm --filter @mtaani/api dev        # http://localhost:4000/docs
-pnpm --filter @mtaani/worker dev
-pnpm --filter @mtaani/admin-web dev  # http://localhost:3000
+npm install
+npm run setup:env              # each app's .env from its .env.example
+npm run db:up && npm run db:reset # Postgres 16 + Redis in Docker; migrations + fake development data
+npm run dev -w @mtaani/api        # http://localhost:4000/docs
+npm run dev -w @mtaani/worker
+npm run dev -w @mtaani/admin-web  # http://localhost:3000
 export TEST_DATABASE_URL=postgres://postgres@localhost:54329/mtaani_test TEST_REDIS_URL=redis://localhost:63799
-pnpm lint && pnpm typecheck && pnpm test
-pnpm openapi                # regenerate the API contract and typed client after API changes
+npm run lint && npm run typecheck && npm run test
+npm run openapi                # regenerate the API contract and typed client after API changes
 ```
 
 Variables: [`docs/development/ENVIRONMENT_VARIABLES.md`](docs/development/ENVIRONMENT_VARIABLES.md).

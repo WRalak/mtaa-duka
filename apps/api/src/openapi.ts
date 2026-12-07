@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 extendZodWithOpenApi(z);
 
-/** Every route registers its contract here; `pnpm openapi` writes openapi/openapi.json and regenerates the client. */
+/** Every route registers its contract here; `npm run openapi` writes openapi/openapi.json and regenerates the client. */
 export const registry = new OpenAPIRegistry();
 
 const bearer = registry.registerComponent('securitySchemes', 'supabaseJwt', {

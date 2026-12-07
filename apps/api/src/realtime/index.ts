@@ -11,9 +11,9 @@ import { verifyAccessToken } from '../common/security/authenticate';
  * Namespaces `/rider` (location in), `/track` (customer order room) and `/ops` (staff live map) are added in slice E.
  * Order status uses Supabase Realtime, not this server.
  */
-export function attachRealtime(server: HttpServer, deps: { env: Env; logger: Logger; redis?: Redis }) {
+export function attachRealtime(server: HttpServer, deps: { env: Env; logger: Logger; redis?: Redis; redisSubscriber?: Redis }) {
   const io = new Server(server, { path: '/realtime', serveClient: false, cors: { origin: deps.env.CORS_ORIGINS ? deps.env.CORS_ORIGINS.split(',') : false } });
-  if (deps.redis) io.adapter(createAdapter(deps.redis, deps.redis.duplicate()));
+  if (deps.redis && deps.redisSubscriber) io.adapter(createAdapter(deps.redis, deps.redisSubscriber));
   io.use(async (socket, next) => {
     const token = (socket.handshake.auth as { token?: string } | undefined)?.token;
     const auth = token ? await verifyAccessToken(deps.env, token) : null;

@@ -13,7 +13,8 @@ const env = loadEnv();
 initMonitoring(env, 'mtaani-api');
 const logger = createLogger(env.LOG_LEVEL);
 const db = createPool(env.DATABASE_URL);
-const redis = env.REDIS_URL ? createRedis(env.REDIS_URL) : undefined;
+const redis = env.REDIS_URL ? createRedis(env.REDIS_URL, logger) : undefined;
+const redisSubscriber = env.REDIS_URL ? createRedis(env.REDIS_URL, logger, { subscriber: true }) : undefined;
 
 const sms = env.AT_USERNAME && env.AT_API_KEY
   ? new AfricasTalkingSms({ username: env.AT_USERNAME, apiKey: env.AT_API_KEY, senderId: env.AT_SENDER_ID })
@@ -24,7 +25,7 @@ if (authAdmin === unconfiguredAuthAdmin) logger.warn('Supabase admin not configu
 
 let draining = false;
 const server = createServer(createApp({ env, db, logger, redis, sms, authAdmin }, { draining: () => draining }));
-const io = attachRealtime(server, { env, logger, redis });
+const io = attachRealtime(server, { env, logger, redis, redisSubscriber });
 server.listen(env.PORT, () => logger.info({ port: env.PORT, release: releaseOf(env), appEnv: env.APP_ENV }, 'api listening'));
 
 /**
@@ -39,7 +40,7 @@ for (const sig of ['SIGINT', 'SIGTERM'] as const) {
     setTimeout(() => process.exit(1), 25_000).unref();
     io.close();
     server.close(() =>
-      void Promise.all([db.end(), redis?.quit(), flushMonitoring()]).finally(() => process.exit(0)),
+      void Promise.all([db.end(), redis?.quit(), redisSubscriber?.quit(), flushMonitoring()]).finally(() => process.exit(0)),
     );
   });
 }

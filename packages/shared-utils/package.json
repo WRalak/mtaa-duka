@@ -13,13 +13,13 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@mtaani/config": "workspace:*",
+    "@mtaani/config": "*",
     "@types/node": "^22.0.0",
     "fast-check": "^4.0.0",
     "typescript": "5.9.3",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@mtaani/constants": "workspace:*"
+    "@mtaani/constants": "*"
   }
 }

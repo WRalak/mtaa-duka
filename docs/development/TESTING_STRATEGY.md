@@ -31,12 +31,12 @@ idempotent callbacks, reconciliation, hold and release, settlement.
 ## Running
 
 ```bash
-pnpm db:up                                  # Docker; or pnpm db:test:start on Linux without Docker
+npm run db:up                                  # Docker; or npm run db:test:start on Linux without Docker
 export TEST_DATABASE_URL=postgres://postgres@localhost:54329/mtaani_test TEST_REDIS_URL=redis://localhost:63799
-pnpm test                                   # everything
-pnpm turbo run test --filter=@mtaani/api    # one workspace
-pnpm --filter @mtaani/customer-mobile test  # Jest for one app
-pnpm --filter @mtaani/admin-web e2e         # Playwright (needs admin + API running; ADMIN_BASE_URL)
+npm run test                                   # everything
+npx turbo run test --filter=@mtaani/api    # one workspace
+npm run test -w @mtaani/customer-mobile  # Jest for one app
+npm run e2e -w @mtaani/admin-web         # Playwright (needs admin + API running; ADMIN_BASE_URL)
 maestro test -e APP_ID=ke.mtaani.customer.staging -e TEST_PHONE=… -e TEST_CODE=… apps/customer-mobile/tests/e2e/sign-in.yaml
 ```
 

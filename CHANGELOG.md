@@ -4,6 +4,16 @@ Repository-level history. Each deployable also has its own version (`apps/*/pack
 (`api@x.y.z`, `admin@x.y.z`, `worker@x.y.z`, `customer@x.y.z`, `shop@x.y.z`, `rider@x.y.z`); nothing has been
 released to production yet (D-13, D-17). Format: newest first; dates are when work landed on the development branch.
 
+## 2026-12-07 — npm and local development
+
+### Changed
+- **npm workspaces replace pnpm** (Q-9): `package-lock.json`, `npm ci` in CI and Docker images, `npm run <script> -w <workspace>`.
+### Added
+- VS Code tasks, debug configurations and recommended extensions; `npm run setup:env`, `db:up`, `db:down`, `db:reset`.
+### Fixed
+- API and worker `dev` scripts now read their `.env`; blank template values count as not set.
+- A Redis outage no longer crashes the API: readiness reports `redis: fail`, the process keeps retrying.
+
 ## 2026-12-07 — Structure and independent deployment (Q-1…Q-8, H-1…H-10)
 
 ### Added

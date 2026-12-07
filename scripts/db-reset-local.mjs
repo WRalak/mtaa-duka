@@ -1,6 +1,6 @@
 // LOCAL ONLY: wipe the local Postgres (docker compose or scripts/test-db.sh), apply every migration and the fake
-// development seed, so `pnpm --filter @mtaani/api dev` has a schema to work with.
-//   pnpm db:reset            (uses DATABASE_URL, default postgres://postgres@localhost:54329/mtaani_test)
+// development seed, so `npm run dev -w @mtaani/api` has a schema to work with.
+//   npm run db:reset            (uses DATABASE_URL, default postgres://postgres@localhost:54329/mtaani_test)
 // Refuses any database that is not on this machine. Staging and production use `supabase db push` only.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -15,7 +15,7 @@ if (!['localhost', '127.0.0.1', '::1'].includes(host)) {
 
 const root = join(import.meta.dirname, '..');
 const supa = join(root, 'infrastructure', 'supabase');
-// Right after `pnpm db:up` Postgres may still be starting: retry for up to 30 seconds.
+// Right after `npm run db:up` Postgres may still be starting: retry for up to 30 seconds.
 let db;
 for (let i = 0; ; i++) {
   db = new pg.Client({ connectionString: url });

@@ -17,8 +17,8 @@
     "fonts:sync": "node scripts/sync-fonts.mjs"
   },
   "dependencies": {
-    "@mtaani/shared-utils": "workspace:*",
-    "@mtaani/types": "workspace:*"
+    "@mtaani/shared-utils": "*",
+    "@mtaani/types": "*"
   },
   "peerDependencies": {
     "nativewind": "*",
@@ -33,7 +33,7 @@
     "react-native-svg": { "optional": true }
   },
   "devDependencies": {
-    "@mtaani/config": "workspace:*",
+    "@mtaani/config": "*",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "nativewind": "4.2.7",

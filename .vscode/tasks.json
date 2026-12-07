@@ -2,22 +2,22 @@
   // Terminal → Run Task…  ("Mtaani: start everything" runs database, API, worker and admin together).
   "version": "2.0.0",
   "tasks": [
-    { "label": "Mtaani: install", "type": "shell", "command": "pnpm install", "problemMatcher": [] },
-    { "label": "Mtaani: database up (Docker)", "type": "shell", "command": "pnpm setup:env && pnpm db:up && pnpm db:reset", "problemMatcher": [] },
-    { "label": "Mtaani: database reset", "type": "shell", "command": "pnpm db:reset", "problemMatcher": [] },
-    { "label": "Mtaani: database down", "type": "shell", "command": "pnpm db:down", "problemMatcher": [] },
+    { "label": "Mtaani: install", "type": "shell", "command": "npm install", "problemMatcher": [] },
+    { "label": "Mtaani: database up (Docker)", "type": "shell", "command": "npm run setup:env && npm run db:up && npm run db:reset", "problemMatcher": [] },
+    { "label": "Mtaani: database reset", "type": "shell", "command": "npm run db:reset", "problemMatcher": [] },
+    { "label": "Mtaani: database down", "type": "shell", "command": "npm run db:down", "problemMatcher": [] },
     {
-      "label": "Mtaani: API", "type": "shell", "command": "pnpm --filter @mtaani/api dev", "isBackground": true,
+      "label": "Mtaani: API", "type": "shell", "command": "npm run dev -w @mtaani/api", "isBackground": true,
       "presentation": { "group": "servers", "panel": "dedicated" },
       "problemMatcher": { "pattern": { "regexp": "^x^" }, "background": { "activelyBeginsPattern": "tsx", "activelyEndsPattern": "api listening" } }
     },
     {
-      "label": "Mtaani: worker", "type": "shell", "command": "pnpm --filter @mtaani/worker dev", "isBackground": true,
+      "label": "Mtaani: worker", "type": "shell", "command": "npm run dev -w @mtaani/worker", "isBackground": true,
       "presentation": { "group": "servers", "panel": "dedicated" },
       "problemMatcher": { "pattern": { "regexp": "^x^" }, "background": { "activelyBeginsPattern": "tsx", "activelyEndsPattern": "worker started" } }
     },
     {
-      "label": "Mtaani: admin", "type": "shell", "command": "pnpm --filter @mtaani/admin-web dev", "isBackground": true,
+      "label": "Mtaani: admin", "type": "shell", "command": "npm run dev -w @mtaani/admin-web", "isBackground": true,
       "presentation": { "group": "servers", "panel": "dedicated" },
       "problemMatcher": { "pattern": { "regexp": "^x^" }, "background": { "activelyBeginsPattern": "next dev", "activelyEndsPattern": "Ready" } }
     },
@@ -28,12 +28,12 @@
       "problemMatcher": []
     },
     { "label": "Mtaani: servers", "dependsOn": ["Mtaani: API", "Mtaani: worker", "Mtaani: admin"], "problemMatcher": [] },
-    { "label": "Mtaani: customer app (Expo)", "type": "shell", "command": "pnpm --filter @mtaani/customer-mobile start", "isBackground": true, "problemMatcher": [] },
-    { "label": "Mtaani: shop app (Expo)", "type": "shell", "command": "pnpm --filter @mtaani/shop-mobile start", "isBackground": true, "problemMatcher": [] },
-    { "label": "Mtaani: rider app (Expo)", "type": "shell", "command": "pnpm --filter @mtaani/rider-mobile start", "isBackground": true, "problemMatcher": [] },
+    { "label": "Mtaani: customer app (Expo)", "type": "shell", "command": "npm run start -w @mtaani/customer-mobile", "isBackground": true, "problemMatcher": [] },
+    { "label": "Mtaani: shop app (Expo)", "type": "shell", "command": "npm run start -w @mtaani/shop-mobile", "isBackground": true, "problemMatcher": [] },
+    { "label": "Mtaani: rider app (Expo)", "type": "shell", "command": "npm run start -w @mtaani/rider-mobile", "isBackground": true, "problemMatcher": [] },
     {
       "label": "Mtaani: check (lint, typecheck, test)", "type": "shell",
-      "command": "pnpm lint && pnpm typecheck && pnpm test",
+      "command": "npm run lint && npm run typecheck && npm run test",
       "options": { "env": { "TEST_DATABASE_URL": "postgres://postgres@localhost:54329/mtaani_test", "TEST_REDIS_URL": "redis://localhost:63799" } },
       "group": { "kind": "test", "isDefault": true }, "problemMatcher": ["$tsc"]
     }

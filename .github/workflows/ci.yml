@@ -22,9 +22,9 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: ./.github/actions/setup
       - name: Lint, including import boundaries between apps and packages
-        run: pnpm lint
+        run: npm run lint
       - name: CI scripts tests
-        run: pnpm --filter @mtaani/ci-scripts test
+        run: npm run test -w @mtaani/ci-scripts
       - name: Each deploy/build workflow triggers on its app and every package it uses
         run: node scripts/ci/src/check-workflow-paths.mjs
       - name: Migration rules
@@ -52,7 +52,7 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: ./.github/actions/setup
       - name: Workspaces changed since main, and everything that depends on them
-        run: pnpm turbo run typecheck test --filter='...[origin/main]' --concurrency=1
+        run: npx turbo run typecheck test --filter='...[origin/main]' --concurrency=1
 
   api-contract:
     name: API contract
@@ -64,7 +64,7 @@ jobs:
       - uses: ./.github/actions/setup
       - name: OpenAPI document and typed client are regenerated
         run: |
-          pnpm openapi
+          npm run openapi
           git diff --exit-code -- apps/api/openapi packages/api-client/src/schema.d.ts
       - name: No breaking change to /v1 since the last production API release
         run: |
