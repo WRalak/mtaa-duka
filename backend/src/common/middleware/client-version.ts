@@ -1,12 +1,8 @@
 import { HEADERS } from '@mtaani/constants';
-import { compareVersions, parseClientHeader, type ClientInfo } from '@mtaani/utils';
+import { parseClientHeader, type ClientInfo } from '@mtaani/utils';
 import type { RequestHandler } from 'express';
-import type { Queryable } from '../../database/db';
+import { releaseStatus, type ReleasePolicyRow } from '../../modules/releases/releases.service';
 import { AppError } from '../errors';
-
-/** Minimum app versions the API still serves, from `config_values` key `clients.min_supported` (maker-checker). */
-export type MinSupported = Partial<Record<ClientInfo['app'], string>>;
-export const MIN_SUPPORTED_KEY = 'clients.min_supported';
 
 declare module 'express-serve-static-core' {
   interface Request {
@@ -14,36 +10,27 @@ declare module 'express-serve-static-core' {
   }
 }
 
-/** Reads the published value, cached briefly so the gate costs one query a minute, not one per request. */
-export function minSupportedReader(db: Queryable, ttlMs = 60_000) {
-  let cached: { at: number; value: MinSupported } | null = null;
-  return async (): Promise<MinSupported> => {
-    if (cached && Date.now() - cached.at < ttlMs) return cached.value;
-    const res = await db.query(
-      `select value from public.config_values where key = $1 and scope_type = 'global' and status = 'published'`,
-      [MIN_SUPPORTED_KEY],
-    );
-    cached = { at: Date.now(), value: (res.rows[0]?.value as MinSupported | undefined) ?? {} };
-    return cached.value;
-  };
-}
-
 /**
- * Mobile version gate. Apps send `X-Client: customer/1.2.0 (34) android`. Below the published minimum the API answers
- * 426 UPGRADE_REQUIRED. **Off until `clients.min_supported` is published** — and it must not be published before the
- * "Update required" screens (CP-17, SP-10, RP-12) are designed and built (D-19). Requests without the header
- * (admin server, tools) pass: the gate protects old app builds, it is not an access control.
+ * Mobile version gate (H-8). Apps send `X-Client: customer/1.2.0 (34) android`. Below the minimum supported version
+ * in `app_release_policies` for that app and platform, the API answers 426 UPGRADE_REQUIRED and the app shows its
+ * update-required screen (CP-17, SP-10, RP-12). Each app and platform is configured on its own; no row = no gate.
+ * Requests without the header (admin server, tools) and public routes pass: the gate protects old app builds, it is
+ * not an access control.
  */
-export function clientVersionGate(read: () => Promise<MinSupported>): RequestHandler {
+export function clientVersionGate(read: () => Promise<Map<string, ReleasePolicyRow>>): RequestHandler {
   return (req, _res, next) => {
     const client = parseClientHeader(req.header(HEADERS.client));
     if (!client) return next();
     req.client = client;
+    if (!client.platform || req.path.startsWith('/public/')) return next();
+    const platform = client.platform;
     read()
-      .then((min) => {
-        const floor = min[client.app];
-        if (floor && compareVersions(client.version, floor) < 0)
-          return next(new AppError('UPGRADE_REQUIRED', undefined, { app: client.app, minimum: floor }));
+      .then((policies) => {
+        const s = releaseStatus(policies.get(`${client.app}/${platform}`), client.app, platform, client.version);
+        if (s.updateRequired)
+          return next(new AppError('UPGRADE_REQUIRED', s.message ?? undefined, {
+            app: client.app, platform, minimum: s.minimumSupportedVersion, storeUrl: s.storeUrl,
+          }));
         next();
       })
       .catch(next);

@@ -24,3 +24,9 @@ export function formatWhenEat(d: Date, now = new Date()): string {
   const prefix = day === today ? 'Today' : day === yesterday ? 'Yesterday' : dayFmt.format(d).replace(',', '');
   return `${prefix}, ${formatTimeEat(d)}`;
 }
+
+const longDayFmt = new Intl.DateTimeFormat('en-GB', { timeZone: EAT_TIME_ZONE, day: 'numeric', month: 'long', year: 'numeric' });
+/** "6 January 2027" in EAT — dates people act on (e.g. when an account will be deleted). */
+export function formatDateEat(d: Date): string {
+  return longDayFmt.format(d);
+}

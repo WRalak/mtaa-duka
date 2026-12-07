@@ -159,7 +159,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -229,7 +229,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -254,7 +254,7 @@ export interface paths {
             parameters: {
                 query?: {
                     view?: "waiting_for_me" | "pending" | "escalated" | "approved" | "rejected" | "requested_by_me";
-                    action?: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset";
+                    action?: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset" | "service_area.activate" | "service_area.change" | "app_release.change";
                     limit?: number;
                     cursor?: string;
                 };
@@ -274,7 +274,7 @@ export interface paths {
                             items: {
                                 ref: string;
                                 /** @enum {string} */
-                                action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset";
+                                action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset" | "service_area.activate" | "service_area.change" | "app_release.change";
                                 /** @enum {string} */
                                 status: "pending" | "approved" | "rejected" | "escalated" | "cancelled";
                                 reason: string;
@@ -302,7 +302,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -321,7 +321,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -340,7 +340,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -387,7 +387,7 @@ export interface paths {
                         "application/json": {
                             ref: string;
                             /** @enum {string} */
-                            action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset";
+                            action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset" | "service_area.activate" | "service_area.change" | "app_release.change";
                             /** @enum {string} */
                             status: "pending" | "approved" | "rejected" | "escalated" | "cancelled";
                             reason: string;
@@ -413,7 +413,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -470,7 +470,7 @@ export interface paths {
                         "application/json": {
                             ref: string;
                             /** @enum {string} */
-                            action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset";
+                            action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset" | "service_area.activate" | "service_area.change" | "app_release.change";
                             /** @enum {string} */
                             status: "pending" | "approved" | "rejected" | "escalated" | "cancelled";
                             reason: string;
@@ -496,7 +496,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -515,7 +515,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -570,7 +570,7 @@ export interface paths {
                         "application/json": {
                             ref: string;
                             /** @enum {string} */
-                            action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset";
+                            action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset" | "service_area.activate" | "service_area.change" | "app_release.change";
                             /** @enum {string} */
                             status: "pending" | "approved" | "rejected" | "escalated" | "cancelled";
                             reason: string;
@@ -596,7 +596,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -615,7 +615,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -697,7 +697,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -819,7 +819,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -838,7 +838,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -943,7 +943,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -1000,7 +1000,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -1059,7 +1059,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -1117,7 +1117,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -1272,7 +1272,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -1430,7 +1430,7 @@ export interface paths {
                             approval: {
                                 ref: string;
                                 /** @enum {string} */
-                                action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset";
+                                action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset" | "service_area.activate" | "service_area.change" | "app_release.change";
                                 /** @enum {string} */
                                 status: "pending" | "approved" | "rejected" | "escalated" | "cancelled";
                                 reason: string;
@@ -1476,7 +1476,7 @@ export interface paths {
                             approval: {
                                 ref: string;
                                 /** @enum {string} */
-                                action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset";
+                                action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset" | "service_area.activate" | "service_area.change" | "app_release.change";
                                 /** @enum {string} */
                                 status: "pending" | "approved" | "rejected" | "escalated" | "cancelled";
                                 reason: string;
@@ -1503,7 +1503,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED";
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -1596,7 +1596,7 @@ export interface paths {
                             approval: {
                                 ref: string;
                                 /** @enum {string} */
-                                action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset";
+                                action: "refund.above_limit" | "hold.place" | "hold.release" | "hold.outcome" | "payout_destination.verify" | "float.topup" | "case.decision" | "config.publish" | "ledger.adjustment" | "verification.reject" | "staff.role_change" | "account.restrict" | "staff.mfa_reset" | "service_area.activate" | "service_area.change" | "app_release.change";
                                 /** @enum {string} */
                                 status: "pending" | "approved" | "rejected" | "escalated" | "cancelled";
                                 reason: string;
@@ -1616,6 +1616,1408 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/app-release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    app: "customer" | "shop" | "rider";
+                    platform: "android" | "ios";
+                    version: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            app: "customer" | "shop" | "rider";
+                            /** @enum {string} */
+                            platform: "android" | "ios";
+                            installedVersion: string;
+                            minimumSupportedVersion: string | null;
+                            latestVersion: string | null;
+                            updateRequired: boolean;
+                            updateAvailable: boolean;
+                            storeUrl: string | null;
+                            message: string | null;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/legal/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: "terms" | "privacy";
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            id: "terms" | "privacy";
+                            title: string;
+                            version: string;
+                            /** @enum {string} */
+                            status: "draft" | "approved";
+                            legalEntityName: string | null;
+                            updatedOn: string;
+                            markdown: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    lat?: number | null;
+                    lng?: number | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            served: boolean;
+                            area: {
+                                id: string;
+                                name: string;
+                                acceptingOrders: boolean;
+                                openNow: boolean | null;
+                                orderingOpens: string | null;
+                                orderingCloses: string | null;
+                                deliveryFeeKsh: number | null;
+                                extraShopFeeKsh: number | null;
+                            } | null;
+                            city: {
+                                name: string;
+                            } | null;
+                            onWaitlist: boolean;
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/coverage/waitlist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        lat: number;
+                        lng: number;
+                        join: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            onWaitlist: boolean;
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/deletion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            status: "none" | "scheduled" | "processing" | "completed" | "failed" | "cancelled";
+                            requestedAt: string | null;
+                            scheduledFor: string | null;
+                            graceDays: number;
+                            retained: {
+                                category: string;
+                                why: string;
+                                period: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        app: "customer" | "shop" | "rider";
+                        /** @enum {string} */
+                        confirm: "DELETE";
+                        reason?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            status: "none" | "scheduled" | "processing" | "completed" | "failed" | "cancelled";
+                            requestedAt: string | null;
+                            scheduledFor: string | null;
+                            graceDays: number;
+                            retained: {
+                                category: string;
+                                why: string;
+                                period: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            status: "none" | "scheduled" | "processing" | "completed" | "failed" | "cancelled";
+                            requestedAt: string | null;
+                            scheduledFor: string | null;
+                            graceDays: number;
+                            retained: {
+                                category: string;
+                                why: string;
+                                period: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    app: "customer" | "shop" | "rider";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Personal data export (JSON attachment) */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+                /** @description Error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/service-areas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            cities: {
+                                id: string;
+                                name: string;
+                                countryCode: string;
+                                /** @enum {string} */
+                                status: "planned" | "pilot" | "live" | "paused";
+                            }[];
+                            items: {
+                                name: string;
+                                boundary: {
+                                    /** @enum {string} */
+                                    type: "Polygon";
+                                    coordinates: [
+                                        number,
+                                        number
+                                    ][][];
+                                } | {
+                                    /** @enum {string} */
+                                    type: "MultiPolygon";
+                                    coordinates: [
+                                        number,
+                                        number
+                                    ][][][];
+                                } | null;
+                                boundaryNote: string | null;
+                                deliveryFeeKsh: number | null;
+                                extraShopFeeKsh: number | null;
+                                distanceChargePerKmKsh: number | null;
+                                distanceChargeFromKm: number | null;
+                                maxShopsPerOrder: number | null;
+                                shopRequestRadiusM: number | null;
+                                orderingOpens: string | null;
+                                orderingCloses: string | null;
+                                acceptingOrders: boolean;
+                                id: string;
+                                cityId: string;
+                                cityName: string;
+                                /** @enum {string} */
+                                status: "draft" | "active" | "inactive";
+                                areaKm2: number | null;
+                                /** @enum {string} */
+                                label: "pilot" | "final";
+                                version: number;
+                                activatedAt: string | null;
+                                activationApprovalRef: string | null;
+                                pendingApprovalRef: string | null;
+                                updatedAt: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "idempotency-key": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        boundary?: {
+                            /** @enum {string} */
+                            type: "Polygon";
+                            coordinates: [
+                                number,
+                                number
+                            ][][];
+                        } | {
+                            /** @enum {string} */
+                            type: "MultiPolygon";
+                            coordinates: [
+                                number,
+                                number
+                            ][][][];
+                        } | null;
+                        boundaryNote?: string | null;
+                        deliveryFeeKsh?: number | null;
+                        extraShopFeeKsh?: number | null;
+                        distanceChargePerKmKsh?: number | null;
+                        distanceChargeFromKm?: number | null;
+                        maxShopsPerOrder?: number | null;
+                        shopRequestRadiusM?: number | null;
+                        orderingOpens?: string | null;
+                        orderingCloses?: string | null;
+                        acceptingOrders?: boolean;
+                        /** Format: uuid */
+                        cityId: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            name: string;
+                            boundary: {
+                                /** @enum {string} */
+                                type: "Polygon";
+                                coordinates: [
+                                    number,
+                                    number
+                                ][][];
+                            } | {
+                                /** @enum {string} */
+                                type: "MultiPolygon";
+                                coordinates: [
+                                    number,
+                                    number
+                                ][][][];
+                            } | null;
+                            boundaryNote: string | null;
+                            deliveryFeeKsh: number | null;
+                            extraShopFeeKsh: number | null;
+                            distanceChargePerKmKsh: number | null;
+                            distanceChargeFromKm: number | null;
+                            maxShopsPerOrder: number | null;
+                            shopRequestRadiusM: number | null;
+                            orderingOpens: string | null;
+                            orderingCloses: string | null;
+                            acceptingOrders: boolean;
+                            id: string;
+                            cityId: string;
+                            cityName: string;
+                            /** @enum {string} */
+                            status: "draft" | "active" | "inactive";
+                            areaKm2: number | null;
+                            /** @enum {string} */
+                            label: "pilot" | "final";
+                            version: number;
+                            activatedAt: string | null;
+                            activationApprovalRef: string | null;
+                            pendingApprovalRef: string | null;
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/service-areas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            name: string;
+                            boundary: {
+                                /** @enum {string} */
+                                type: "Polygon";
+                                coordinates: [
+                                    number,
+                                    number
+                                ][][];
+                            } | {
+                                /** @enum {string} */
+                                type: "MultiPolygon";
+                                coordinates: [
+                                    number,
+                                    number
+                                ][][][];
+                            } | null;
+                            boundaryNote: string | null;
+                            deliveryFeeKsh: number | null;
+                            extraShopFeeKsh: number | null;
+                            distanceChargePerKmKsh: number | null;
+                            distanceChargeFromKm: number | null;
+                            maxShopsPerOrder: number | null;
+                            shopRequestRadiusM: number | null;
+                            orderingOpens: string | null;
+                            orderingCloses: string | null;
+                            acceptingOrders: boolean;
+                            id: string;
+                            cityId: string;
+                            cityName: string;
+                            /** @enum {string} */
+                            status: "draft" | "active" | "inactive";
+                            areaKm2: number | null;
+                            /** @enum {string} */
+                            label: "pilot" | "final";
+                            version: number;
+                            activatedAt: string | null;
+                            activationApprovalRef: string | null;
+                            pendingApprovalRef: string | null;
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header: {
+                    "idempotency-key": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        name?: string;
+                        boundary?: {
+                            /** @enum {string} */
+                            type: "Polygon";
+                            coordinates: [
+                                number,
+                                number
+                            ][][];
+                        } | {
+                            /** @enum {string} */
+                            type: "MultiPolygon";
+                            coordinates: [
+                                number,
+                                number
+                            ][][][];
+                        } | null;
+                        boundaryNote?: string | null;
+                        deliveryFeeKsh?: number | null;
+                        extraShopFeeKsh?: number | null;
+                        distanceChargePerKmKsh?: number | null;
+                        distanceChargeFromKm?: number | null;
+                        maxShopsPerOrder?: number | null;
+                        shopRequestRadiusM?: number | null;
+                        orderingOpens?: string | null;
+                        orderingCloses?: string | null;
+                        acceptingOrders?: boolean;
+                        reason?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            name: string;
+                            boundary: {
+                                /** @enum {string} */
+                                type: "Polygon";
+                                coordinates: [
+                                    number,
+                                    number
+                                ][][];
+                            } | {
+                                /** @enum {string} */
+                                type: "MultiPolygon";
+                                coordinates: [
+                                    number,
+                                    number
+                                ][][][];
+                            } | null;
+                            boundaryNote: string | null;
+                            deliveryFeeKsh: number | null;
+                            extraShopFeeKsh: number | null;
+                            distanceChargePerKmKsh: number | null;
+                            distanceChargeFromKm: number | null;
+                            maxShopsPerOrder: number | null;
+                            shopRequestRadiusM: number | null;
+                            orderingOpens: string | null;
+                            orderingCloses: string | null;
+                            acceptingOrders: boolean;
+                            id: string;
+                            cityId: string;
+                            cityName: string;
+                            /** @enum {string} */
+                            status: "draft" | "active" | "inactive";
+                            areaKm2: number | null;
+                            /** @enum {string} */
+                            label: "pilot" | "final";
+                            version: number;
+                            activatedAt: string | null;
+                            activationApprovalRef: string | null;
+                            pendingApprovalRef: string | null;
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description OK */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            approvalRef: string;
+                            /** @enum {string} */
+                            status: "pending";
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/admin/service-areas/{id}/activation-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "idempotency-key": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            approvalRef: string;
+                            /** @enum {string} */
+                            status: "pending";
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/service-areas/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "idempotency-key": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            name: string;
+                            boundary: {
+                                /** @enum {string} */
+                                type: "Polygon";
+                                coordinates: [
+                                    number,
+                                    number
+                                ][][];
+                            } | {
+                                /** @enum {string} */
+                                type: "MultiPolygon";
+                                coordinates: [
+                                    number,
+                                    number
+                                ][][][];
+                            } | null;
+                            boundaryNote: string | null;
+                            deliveryFeeKsh: number | null;
+                            extraShopFeeKsh: number | null;
+                            distanceChargePerKmKsh: number | null;
+                            distanceChargeFromKm: number | null;
+                            maxShopsPerOrder: number | null;
+                            shopRequestRadiusM: number | null;
+                            orderingOpens: string | null;
+                            orderingCloses: string | null;
+                            acceptingOrders: boolean;
+                            id: string;
+                            cityId: string;
+                            cityName: string;
+                            /** @enum {string} */
+                            status: "draft" | "active" | "inactive";
+                            areaKm2: number | null;
+                            /** @enum {string} */
+                            label: "pilot" | "final";
+                            version: number;
+                            activatedAt: string | null;
+                            activationApprovalRef: string | null;
+                            pendingApprovalRef: string | null;
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/app-releases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** @enum {string} */
+                                app: "customer" | "shop" | "rider";
+                                /** @enum {string} */
+                                platform: "android" | "ios";
+                                minSupportedVersion: string | null;
+                                latestVersion: string | null;
+                                /** Format: uri */
+                                storeUrl: string | null;
+                                message: string | null;
+                                updatedAt: string | null;
+                                approvalRef: string | null;
+                                pendingApprovalRef: string | null;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/app-releases/change-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "idempotency-key": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        app: "customer" | "shop" | "rider";
+                        /** @enum {string} */
+                        platform: "android" | "ios";
+                        minSupportedVersion: string | null;
+                        latestVersion: string | null;
+                        /** Format: uri */
+                        storeUrl: string | null;
+                        message: string | null;
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            approvalRef: string;
+                            /** @enum {string} */
+                            status: "pending";
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/privacy-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** @enum {string} */
+                                kind: "deletion" | "export";
+                                id: string;
+                                userId: string;
+                                /** @enum {string} */
+                                app: "customer" | "shop" | "rider";
+                                status: string;
+                                requestedAt: string;
+                                scheduledFor: string | null;
+                                completedAt: string | null;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "MFA_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "CONFLICT" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_REQUIRED" | "SELF_APPROVAL_FORBIDDEN" | "ROLE_NOT_ALLOWED" | "APPROVAL_NOT_PENDING" | "PAYMENTS_DISABLED" | "FEATURE_DISABLED" | "SERVICE_UNAVAILABLE" | "INTERNAL" | "PHONE_IN_USE" | "PHONE_UNCHANGED" | "ACTIVE_ORDERS" | "NOT_INVITED" | "ALREADY_STAFF" | "UPGRADE_REQUIRED" | "DELETION_SCHEDULED" | "NO_DELETION_SCHEDULED" | "STAFF_ACCOUNT";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;

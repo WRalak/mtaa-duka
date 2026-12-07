@@ -49,6 +49,12 @@ const Env = z
     /** Error tracking (Sentry, EU region). Off when empty. */
     SENTRY_DSN: z.string().url().optional(),
     SENTRY_TRACES_SAMPLE_RATE: z.coerce.number().min(0).max(1).default(0.1),
+    /** Legal texts (B-18). Unset = shown as "pending confirmation" in the draft Terms and Privacy Policy, never guessed. */
+    LEGAL_ENTITY_NAME: optional,
+    SUPPORT_CONTACT: optional,
+    DATA_PROTECTION_CONTACT: optional,
+    /** Minutes between runs of the API's scheduled tasks (account deletions, waitlist SMS). 0 turns them off. */
+    SCHEDULER_INTERVAL_MINUTES: z.coerce.number().int().min(0).max(1440).default(10),
     /** Swagger UI at /docs and the contract at /openapi.json. Defaults to on outside production. */
     API_DOCS_ENABLED: z.enum(['true', 'false']).optional(),
   })

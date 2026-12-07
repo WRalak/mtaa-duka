@@ -116,6 +116,27 @@ registry.registerPath({ method: 'post', path: '/v1/admin/staff/invites', tags: [
 registry.registerPath({ method: 'delete', path: '/v1/admin/staff/invites/{userId}', tags: ['admin · staff (A15, A22)'], security: sec, request: { params: z.object({ userId: z.string() }) }, responses: { 204: { description: 'Revoked' } } });
 registry.registerPath({ method: 'post', path: '/v1/admin/staff/{userId}/mfa-reset', tags: ['admin · staff (A15, A22)'], security: sec, request: { params: z.object({ userId: z.string() }), headers: z.object({ 'idempotency-key': z.string().min(8) }), body: body(S.MfaResetBody) }, responses: { 202: json(z.object({ status: z.literal('approval_required'), approval: S.Approval })) } });
 
+// ---------------------------------------------------------------- P1
+const idem = z.object({ 'idempotency-key': z.string().min(8) });
+const id = z.object({ id: z.string() });
+registry.registerPath({ method: 'get', path: '/v1/public/app-release', tags: ['public'], request: { query: S.ReleaseQuery }, responses: { 200: json(S.ReleaseStatus), 400: err } });
+registry.registerPath({ method: 'get', path: '/v1/public/legal/{id}', tags: ['public'], request: { params: z.object({ id: S.LegalDocumentId }) }, responses: { 200: json(S.LegalDocument), 400: err } });
+registry.registerPath({ method: 'get', path: '/v1/coverage', tags: ['customer · coverage (C05, C06)'], security: sec, request: { query: S.CoverageQuery }, responses: { 200: json(S.CoverageResponse), 403: err } });
+registry.registerPath({ method: 'put', path: '/v1/coverage/waitlist', tags: ['customer · coverage (C05, C06)'], security: sec, request: { body: body(S.WaitlistBody) }, responses: { 200: json(z.object({ onWaitlist: z.boolean() })) } });
+registry.registerPath({ method: 'get', path: '/v1/me/deletion', tags: ['account · deletion and export (CP-13)'], security: sec, responses: { 200: json(S.DeletionStatus) } });
+registry.registerPath({ method: 'post', path: '/v1/me/deletion', tags: ['account · deletion and export (CP-13)'], security: sec, request: { body: body(S.DeletionRequestBody) }, responses: { 201: json(S.DeletionStatus), 400: err, 403: err, 409: err } });
+registry.registerPath({ method: 'delete', path: '/v1/me/deletion', tags: ['account · deletion and export (CP-13)'], security: sec, responses: { 200: json(S.DeletionStatus), 409: err } });
+registry.registerPath({ method: 'get', path: '/v1/me/export', tags: ['account · deletion and export (CP-13)'], security: sec, request: { query: z.object({ app: z.enum(['customer', 'shop', 'rider']) }) }, responses: { 200: { description: 'Personal data export (JSON attachment)', content: { 'application/json': { schema: z.record(z.string(), z.unknown()) } } }, 429: err } });
+registry.registerPath({ method: 'get', path: '/v1/admin/service-areas', tags: ['admin · service areas (A13, AP-8)'], security: sec, responses: { 200: json(S.ServiceAreaList), 403: err } });
+registry.registerPath({ method: 'get', path: '/v1/admin/service-areas/{id}', tags: ['admin · service areas (A13, AP-8)'], security: sec, request: { params: id }, responses: { 200: json(S.ServiceArea), 404: err } });
+registry.registerPath({ method: 'post', path: '/v1/admin/service-areas', tags: ['admin · service areas (A13, AP-8)'], security: sec, request: { headers: idem, body: body(S.ServiceAreaCreateBody) }, responses: { 201: json(S.ServiceArea), 400: err, 409: err } });
+registry.registerPath({ method: 'patch', path: '/v1/admin/service-areas/{id}', tags: ['admin · service areas (A13, AP-8)'], security: sec, request: { params: id, headers: idem, body: body(S.ServiceAreaUpdateBody) }, responses: { 200: json(S.ServiceArea), 202: json(S.ApprovalRequested), 400: err, 409: err } });
+registry.registerPath({ method: 'post', path: '/v1/admin/service-areas/{id}/activation-requests', tags: ['admin · service areas (A13, AP-8)'], security: sec, request: { params: id, headers: idem, body: body(S.ServiceAreaActionBody) }, responses: { 202: json(S.ApprovalRequested), 400: err, 409: err } });
+registry.registerPath({ method: 'post', path: '/v1/admin/service-areas/{id}/deactivate', tags: ['admin · service areas (A13, AP-8)'], security: sec, request: { params: id, headers: idem, body: body(S.ServiceAreaActionBody) }, responses: { 200: json(S.ServiceArea), 409: err } });
+registry.registerPath({ method: 'get', path: '/v1/admin/app-releases', tags: ['admin · app releases'], security: sec, responses: { 200: json(z.object({ items: z.array(S.ReleasePolicy) })), 403: err } });
+registry.registerPath({ method: 'post', path: '/v1/admin/app-releases/change-requests', tags: ['admin · app releases'], security: sec, request: { headers: idem, body: body(S.ReleasePolicyBody) }, responses: { 202: json(S.ApprovalRequested), 400: err, 409: err } });
+registry.registerPath({ method: 'get', path: '/v1/admin/privacy-requests', tags: ['admin · privacy requests (AP-9)'], security: sec, responses: { 200: json(z.object({ items: z.array(S.PrivacyRequest) })), 403: err } });
+
 export function openApiDocument() {
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({
     openapi: '3.1.0',

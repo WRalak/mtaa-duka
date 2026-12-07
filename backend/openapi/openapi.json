@@ -311,7 +311,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -517,7 +520,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -592,7 +598,10 @@
                 "verification.reject",
                 "staff.role_change",
                 "account.restrict",
-                "staff.mfa_reset"
+                "staff.mfa_reset",
+                "service_area.activate",
+                "service_area.change",
+                "app_release.change"
               ]
             },
             "required": false,
@@ -651,7 +660,10 @@
                               "verification.reject",
                               "staff.role_change",
                               "account.restrict",
-                              "staff.mfa_reset"
+                              "staff.mfa_reset",
+                              "service_area.activate",
+                              "service_area.change",
+                              "app_release.change"
                             ]
                           },
                           "status": {
@@ -780,7 +792,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -844,7 +859,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -908,7 +926,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -985,7 +1006,10 @@
                         "verification.reject",
                         "staff.role_change",
                         "account.restrict",
-                        "staff.mfa_reset"
+                        "staff.mfa_reset",
+                        "service_area.activate",
+                        "service_area.change",
+                        "app_release.change"
                       ]
                     },
                     "status": {
@@ -1101,7 +1125,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -1206,7 +1233,10 @@
                         "verification.reject",
                         "staff.role_change",
                         "account.restrict",
-                        "staff.mfa_reset"
+                        "staff.mfa_reset",
+                        "service_area.activate",
+                        "service_area.change",
+                        "app_release.change"
                       ]
                     },
                     "status": {
@@ -1322,7 +1352,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -1386,7 +1419,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -1491,7 +1527,10 @@
                         "verification.reject",
                         "staff.role_change",
                         "account.restrict",
-                        "staff.mfa_reset"
+                        "staff.mfa_reset",
+                        "service_area.activate",
+                        "service_area.change",
+                        "app_release.change"
                       ]
                     },
                     "status": {
@@ -1607,7 +1646,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -1671,7 +1713,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -1947,7 +1992,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -2209,7 +2257,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -2273,7 +2324,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -2441,7 +2495,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -2541,7 +2598,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -2673,7 +2733,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -2769,7 +2832,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -3058,7 +3124,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -3491,7 +3560,10 @@
                                 "verification.reject",
                                 "staff.role_change",
                                 "account.restrict",
-                                "staff.mfa_reset"
+                                "staff.mfa_reset",
+                                "service_area.activate",
+                                "service_area.change",
+                                "app_release.change"
                               ]
                             },
                             "status": {
@@ -3705,7 +3777,10 @@
                                 "verification.reject",
                                 "staff.role_change",
                                 "account.restrict",
-                                "staff.mfa_reset"
+                                "staff.mfa_reset",
+                                "service_area.activate",
+                                "service_area.change",
+                                "app_release.change"
                               ]
                             },
                             "status": {
@@ -3829,7 +3904,10 @@
                             "ACTIVE_ORDERS",
                             "NOT_INVITED",
                             "ALREADY_STAFF",
-                            "UPGRADE_REQUIRED"
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
                           ]
                         },
                         "message": {
@@ -3970,7 +4048,10 @@
                             "verification.reject",
                             "staff.role_change",
                             "account.restrict",
-                            "staff.mfa_reset"
+                            "staff.mfa_reset",
+                            "service_area.activate",
+                            "service_area.change",
+                            "app_release.change"
                           ]
                         },
                         "status": {
@@ -4051,6 +4132,4356 @@
                   "required": [
                     "status",
                     "approval"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/public/app-release": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "customer",
+                "shop",
+                "rider"
+              ]
+            },
+            "required": true,
+            "name": "app",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "android",
+                "ios"
+              ]
+            },
+            "required": true,
+            "name": "platform",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+\\.\\d+\\.\\d+$"
+            },
+            "required": true,
+            "name": "version",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "app": {
+                      "type": "string",
+                      "enum": [
+                        "customer",
+                        "shop",
+                        "rider"
+                      ]
+                    },
+                    "platform": {
+                      "type": "string",
+                      "enum": [
+                        "android",
+                        "ios"
+                      ]
+                    },
+                    "installedVersion": {
+                      "type": "string"
+                    },
+                    "minimumSupportedVersion": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "latestVersion": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "updateRequired": {
+                      "type": "boolean"
+                    },
+                    "updateAvailable": {
+                      "type": "boolean"
+                    },
+                    "storeUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "message": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "app",
+                    "platform",
+                    "installedVersion",
+                    "minimumSupportedVersion",
+                    "latestVersion",
+                    "updateRequired",
+                    "updateAvailable",
+                    "storeUrl",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/public/legal/{id}": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "terms",
+                "privacy"
+              ]
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "enum": [
+                        "terms",
+                        "privacy"
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "draft",
+                        "approved"
+                      ]
+                    },
+                    "legalEntityName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "updatedOn": {
+                      "type": "string"
+                    },
+                    "markdown": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "version",
+                    "status",
+                    "legalEntityName",
+                    "updatedOn",
+                    "markdown"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/coverage": {
+      "get": {
+        "tags": [
+          "customer · coverage (C05, C06)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": -90,
+              "maximum": 90
+            },
+            "required": false,
+            "name": "lat",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": -180,
+              "maximum": 180
+            },
+            "required": false,
+            "name": "lng",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "served": {
+                      "type": "boolean"
+                    },
+                    "area": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "acceptingOrders": {
+                          "type": "boolean"
+                        },
+                        "openNow": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "orderingOpens": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "orderingCloses": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "deliveryFeeKsh": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "extraShopFeeKsh": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "acceptingOrders",
+                        "openNow",
+                        "orderingOpens",
+                        "orderingCloses",
+                        "deliveryFeeKsh",
+                        "extraShopFeeKsh"
+                      ]
+                    },
+                    "city": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "onWaitlist": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "served",
+                    "area",
+                    "city",
+                    "onWaitlist"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/coverage/waitlist": {
+      "put": {
+        "tags": [
+          "customer · coverage (C05, C06)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lat": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "lng": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  "join": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "lat",
+                  "lng",
+                  "join"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "onWaitlist": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "onWaitlist"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/deletion": {
+      "get": {
+        "tags": [
+          "account · deletion and export (CP-13)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "scheduled",
+                        "processing",
+                        "completed",
+                        "failed",
+                        "cancelled"
+                      ]
+                    },
+                    "requestedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "scheduledFor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "graceDays": {
+                      "type": "number"
+                    },
+                    "retained": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "category": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string"
+                          },
+                          "period": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "category",
+                          "why",
+                          "period"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "requestedAt",
+                    "scheduledFor",
+                    "graceDays",
+                    "retained"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "account · deletion and export (CP-13)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "app": {
+                    "type": "string",
+                    "enum": [
+                      "customer",
+                      "shop",
+                      "rider"
+                    ]
+                  },
+                  "confirm": {
+                    "type": "string",
+                    "enum": [
+                      "DELETE"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "app",
+                  "confirm"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "scheduled",
+                        "processing",
+                        "completed",
+                        "failed",
+                        "cancelled"
+                      ]
+                    },
+                    "requestedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "scheduledFor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "graceDays": {
+                      "type": "number"
+                    },
+                    "retained": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "category": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string"
+                          },
+                          "period": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "category",
+                          "why",
+                          "period"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "requestedAt",
+                    "scheduledFor",
+                    "graceDays",
+                    "retained"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "account · deletion and export (CP-13)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "scheduled",
+                        "processing",
+                        "completed",
+                        "failed",
+                        "cancelled"
+                      ]
+                    },
+                    "requestedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "scheduledFor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "graceDays": {
+                      "type": "number"
+                    },
+                    "retained": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "category": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string"
+                          },
+                          "period": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "category",
+                          "why",
+                          "period"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "requestedAt",
+                    "scheduledFor",
+                    "graceDays",
+                    "retained"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/export": {
+      "get": {
+        "tags": [
+          "account · deletion and export (CP-13)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "customer",
+                "shop",
+                "rider"
+              ]
+            },
+            "required": true,
+            "name": "app",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Personal data export (JSON attachment)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/service-areas": {
+      "get": {
+        "tags": [
+          "admin · service areas (A13, AP-8)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "countryCode": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "planned",
+                              "pilot",
+                              "live",
+                              "paused"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "countryCode",
+                          "status"
+                        ]
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 2,
+                            "maxLength": 80
+                          },
+                          "boundary": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "Polygon"
+                                    ]
+                                  },
+                                  "coordinates": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "array",
+                                        "prefixItems": [
+                                          {
+                                            "type": "number",
+                                            "minimum": -180,
+                                            "maximum": 180
+                                          },
+                                          {
+                                            "type": "number",
+                                            "minimum": -90,
+                                            "maximum": 90
+                                          }
+                                        ]
+                                      },
+                                      "minItems": 4
+                                    },
+                                    "minItems": 1
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "coordinates"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "MultiPolygon"
+                                    ]
+                                  },
+                                  "coordinates": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "array",
+                                          "prefixItems": [
+                                            {
+                                              "type": "number",
+                                              "minimum": -180,
+                                              "maximum": 180
+                                            },
+                                            {
+                                              "type": "number",
+                                              "minimum": -90,
+                                              "maximum": 90
+                                            }
+                                          ]
+                                        },
+                                        "minItems": 4
+                                      },
+                                      "minItems": 1
+                                    },
+                                    "minItems": 1
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "coordinates"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "boundaryNote": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 500
+                          },
+                          "deliveryFeeKsh": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "maximum": 100000
+                          },
+                          "extraShopFeeKsh": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "maximum": 100000
+                          },
+                          "distanceChargePerKmKsh": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "maximum": 100000
+                          },
+                          "distanceChargeFromKm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "maximum": 50
+                          },
+                          "maxShopsPerOrder": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 1,
+                            "maximum": 20
+                          },
+                          "shopRequestRadiusM": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 100,
+                            "maximum": 20000
+                          },
+                          "orderingOpens": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                          },
+                          "orderingCloses": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                          },
+                          "acceptingOrders": {
+                            "type": "boolean"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "cityId": {
+                            "type": "string"
+                          },
+                          "cityName": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "draft",
+                              "active",
+                              "inactive"
+                            ]
+                          },
+                          "areaKm2": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "label": {
+                            "type": "string",
+                            "enum": [
+                              "pilot",
+                              "final"
+                            ]
+                          },
+                          "version": {
+                            "type": "number"
+                          },
+                          "activatedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "activationApprovalRef": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "pendingApprovalRef": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "boundary",
+                          "boundaryNote",
+                          "deliveryFeeKsh",
+                          "extraShopFeeKsh",
+                          "distanceChargePerKmKsh",
+                          "distanceChargeFromKm",
+                          "maxShopsPerOrder",
+                          "shopRequestRadiusM",
+                          "orderingOpens",
+                          "orderingCloses",
+                          "acceptingOrders",
+                          "id",
+                          "cityId",
+                          "cityName",
+                          "status",
+                          "areaKm2",
+                          "label",
+                          "version",
+                          "activatedAt",
+                          "activationApprovalRef",
+                          "pendingApprovalRef",
+                          "updatedAt"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "cities",
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin · service areas (A13, AP-8)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 8
+            },
+            "required": true,
+            "name": "idempotency-key",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "boundary": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "Polygon"
+                            ]
+                          },
+                          "coordinates": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "type": "number",
+                                    "minimum": -180,
+                                    "maximum": 180
+                                  },
+                                  {
+                                    "type": "number",
+                                    "minimum": -90,
+                                    "maximum": 90
+                                  }
+                                ]
+                              },
+                              "minItems": 4
+                            },
+                            "minItems": 1
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "coordinates"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "MultiPolygon"
+                            ]
+                          },
+                          "coordinates": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "prefixItems": [
+                                    {
+                                      "type": "number",
+                                      "minimum": -180,
+                                      "maximum": 180
+                                    },
+                                    {
+                                      "type": "number",
+                                      "minimum": -90,
+                                      "maximum": 90
+                                    }
+                                  ]
+                                },
+                                "minItems": 4
+                              },
+                              "minItems": 1
+                            },
+                            "minItems": 1
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "coordinates"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "boundaryNote": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 500
+                  },
+                  "deliveryFeeKsh": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "extraShopFeeKsh": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "distanceChargePerKmKsh": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "distanceChargeFromKm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 50
+                  },
+                  "maxShopsPerOrder": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1,
+                    "maximum": 20
+                  },
+                  "shopRequestRadiusM": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 100,
+                    "maximum": 20000
+                  },
+                  "orderingOpens": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "orderingCloses": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "acceptingOrders": {
+                    "type": "boolean"
+                  },
+                  "cityId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "name",
+                  "cityId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 80
+                    },
+                    "boundary": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "Polygon"
+                              ]
+                            },
+                            "coordinates": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "prefixItems": [
+                                    {
+                                      "type": "number",
+                                      "minimum": -180,
+                                      "maximum": 180
+                                    },
+                                    {
+                                      "type": "number",
+                                      "minimum": -90,
+                                      "maximum": 90
+                                    }
+                                  ]
+                                },
+                                "minItems": 4
+                              },
+                              "minItems": 1
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "MultiPolygon"
+                              ]
+                            },
+                            "coordinates": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "array",
+                                    "prefixItems": [
+                                      {
+                                        "type": "number",
+                                        "minimum": -180,
+                                        "maximum": 180
+                                      },
+                                      {
+                                        "type": "number",
+                                        "minimum": -90,
+                                        "maximum": 90
+                                      }
+                                    ]
+                                  },
+                                  "minItems": 4
+                                },
+                                "minItems": 1
+                              },
+                              "minItems": 1
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "boundaryNote": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 500
+                    },
+                    "deliveryFeeKsh": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    "extraShopFeeKsh": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    "distanceChargePerKmKsh": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    "distanceChargeFromKm": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 50
+                    },
+                    "maxShopsPerOrder": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    "shopRequestRadiusM": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 100,
+                      "maximum": 20000
+                    },
+                    "orderingOpens": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                    },
+                    "orderingCloses": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                    },
+                    "acceptingOrders": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "cityId": {
+                      "type": "string"
+                    },
+                    "cityName": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "draft",
+                        "active",
+                        "inactive"
+                      ]
+                    },
+                    "areaKm2": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "enum": [
+                        "pilot",
+                        "final"
+                      ]
+                    },
+                    "version": {
+                      "type": "number"
+                    },
+                    "activatedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "activationApprovalRef": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "pendingApprovalRef": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "updatedAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "boundary",
+                    "boundaryNote",
+                    "deliveryFeeKsh",
+                    "extraShopFeeKsh",
+                    "distanceChargePerKmKsh",
+                    "distanceChargeFromKm",
+                    "maxShopsPerOrder",
+                    "shopRequestRadiusM",
+                    "orderingOpens",
+                    "orderingCloses",
+                    "acceptingOrders",
+                    "id",
+                    "cityId",
+                    "cityName",
+                    "status",
+                    "areaKm2",
+                    "label",
+                    "version",
+                    "activatedAt",
+                    "activationApprovalRef",
+                    "pendingApprovalRef",
+                    "updatedAt"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/service-areas/{id}": {
+      "get": {
+        "tags": [
+          "admin · service areas (A13, AP-8)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 80
+                    },
+                    "boundary": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "Polygon"
+                              ]
+                            },
+                            "coordinates": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "prefixItems": [
+                                    {
+                                      "type": "number",
+                                      "minimum": -180,
+                                      "maximum": 180
+                                    },
+                                    {
+                                      "type": "number",
+                                      "minimum": -90,
+                                      "maximum": 90
+                                    }
+                                  ]
+                                },
+                                "minItems": 4
+                              },
+                              "minItems": 1
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "MultiPolygon"
+                              ]
+                            },
+                            "coordinates": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "array",
+                                    "prefixItems": [
+                                      {
+                                        "type": "number",
+                                        "minimum": -180,
+                                        "maximum": 180
+                                      },
+                                      {
+                                        "type": "number",
+                                        "minimum": -90,
+                                        "maximum": 90
+                                      }
+                                    ]
+                                  },
+                                  "minItems": 4
+                                },
+                                "minItems": 1
+                              },
+                              "minItems": 1
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "boundaryNote": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 500
+                    },
+                    "deliveryFeeKsh": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    "extraShopFeeKsh": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    "distanceChargePerKmKsh": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    "distanceChargeFromKm": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 50
+                    },
+                    "maxShopsPerOrder": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    "shopRequestRadiusM": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 100,
+                      "maximum": 20000
+                    },
+                    "orderingOpens": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                    },
+                    "orderingCloses": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                    },
+                    "acceptingOrders": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "cityId": {
+                      "type": "string"
+                    },
+                    "cityName": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "draft",
+                        "active",
+                        "inactive"
+                      ]
+                    },
+                    "areaKm2": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "enum": [
+                        "pilot",
+                        "final"
+                      ]
+                    },
+                    "version": {
+                      "type": "number"
+                    },
+                    "activatedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "activationApprovalRef": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "pendingApprovalRef": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "updatedAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "boundary",
+                    "boundaryNote",
+                    "deliveryFeeKsh",
+                    "extraShopFeeKsh",
+                    "distanceChargePerKmKsh",
+                    "distanceChargeFromKm",
+                    "maxShopsPerOrder",
+                    "shopRequestRadiusM",
+                    "orderingOpens",
+                    "orderingCloses",
+                    "acceptingOrders",
+                    "id",
+                    "cityId",
+                    "cityName",
+                    "status",
+                    "areaKm2",
+                    "label",
+                    "version",
+                    "activatedAt",
+                    "activationApprovalRef",
+                    "pendingApprovalRef",
+                    "updatedAt"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "admin · service areas (A13, AP-8)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 8
+            },
+            "required": true,
+            "name": "idempotency-key",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "boundary": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "Polygon"
+                            ]
+                          },
+                          "coordinates": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "type": "number",
+                                    "minimum": -180,
+                                    "maximum": 180
+                                  },
+                                  {
+                                    "type": "number",
+                                    "minimum": -90,
+                                    "maximum": 90
+                                  }
+                                ]
+                              },
+                              "minItems": 4
+                            },
+                            "minItems": 1
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "coordinates"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "MultiPolygon"
+                            ]
+                          },
+                          "coordinates": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "prefixItems": [
+                                    {
+                                      "type": "number",
+                                      "minimum": -180,
+                                      "maximum": 180
+                                    },
+                                    {
+                                      "type": "number",
+                                      "minimum": -90,
+                                      "maximum": 90
+                                    }
+                                  ]
+                                },
+                                "minItems": 4
+                              },
+                              "minItems": 1
+                            },
+                            "minItems": 1
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "coordinates"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "boundaryNote": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 500
+                  },
+                  "deliveryFeeKsh": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "extraShopFeeKsh": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "distanceChargePerKmKsh": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "distanceChargeFromKm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 50
+                  },
+                  "maxShopsPerOrder": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1,
+                    "maximum": 20
+                  },
+                  "shopRequestRadiusM": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 100,
+                    "maximum": 20000
+                  },
+                  "orderingOpens": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "orderingCloses": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "acceptingOrders": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 80
+                    },
+                    "boundary": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "Polygon"
+                              ]
+                            },
+                            "coordinates": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "prefixItems": [
+                                    {
+                                      "type": "number",
+                                      "minimum": -180,
+                                      "maximum": 180
+                                    },
+                                    {
+                                      "type": "number",
+                                      "minimum": -90,
+                                      "maximum": 90
+                                    }
+                                  ]
+                                },
+                                "minItems": 4
+                              },
+                              "minItems": 1
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "MultiPolygon"
+                              ]
+                            },
+                            "coordinates": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "array",
+                                    "prefixItems": [
+                                      {
+                                        "type": "number",
+                                        "minimum": -180,
+                                        "maximum": 180
+                                      },
+                                      {
+                                        "type": "number",
+                                        "minimum": -90,
+                                        "maximum": 90
+                                      }
+                                    ]
+                                  },
+                                  "minItems": 4
+                                },
+                                "minItems": 1
+                              },
+                              "minItems": 1
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "boundaryNote": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 500
+                    },
+                    "deliveryFeeKsh": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    "extraShopFeeKsh": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    "distanceChargePerKmKsh": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    "distanceChargeFromKm": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 50
+                    },
+                    "maxShopsPerOrder": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    "shopRequestRadiusM": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 100,
+                      "maximum": 20000
+                    },
+                    "orderingOpens": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                    },
+                    "orderingCloses": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                    },
+                    "acceptingOrders": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "cityId": {
+                      "type": "string"
+                    },
+                    "cityName": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "draft",
+                        "active",
+                        "inactive"
+                      ]
+                    },
+                    "areaKm2": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "enum": [
+                        "pilot",
+                        "final"
+                      ]
+                    },
+                    "version": {
+                      "type": "number"
+                    },
+                    "activatedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "activationApprovalRef": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "pendingApprovalRef": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "updatedAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "boundary",
+                    "boundaryNote",
+                    "deliveryFeeKsh",
+                    "extraShopFeeKsh",
+                    "distanceChargePerKmKsh",
+                    "distanceChargeFromKm",
+                    "maxShopsPerOrder",
+                    "shopRequestRadiusM",
+                    "orderingOpens",
+                    "orderingCloses",
+                    "acceptingOrders",
+                    "id",
+                    "cityId",
+                    "cityName",
+                    "status",
+                    "areaKm2",
+                    "label",
+                    "version",
+                    "activatedAt",
+                    "activationApprovalRef",
+                    "pendingApprovalRef",
+                    "updatedAt"
+                  ]
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "approvalRef": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pending"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "approvalRef",
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/service-areas/{id}/activation-requests": {
+      "post": {
+        "tags": [
+          "admin · service areas (A13, AP-8)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 8
+            },
+            "required": true,
+            "name": "idempotency-key",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "approvalRef": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pending"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "approvalRef",
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/service-areas/{id}/deactivate": {
+      "post": {
+        "tags": [
+          "admin · service areas (A13, AP-8)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 8
+            },
+            "required": true,
+            "name": "idempotency-key",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 80
+                    },
+                    "boundary": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "Polygon"
+                              ]
+                            },
+                            "coordinates": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "prefixItems": [
+                                    {
+                                      "type": "number",
+                                      "minimum": -180,
+                                      "maximum": 180
+                                    },
+                                    {
+                                      "type": "number",
+                                      "minimum": -90,
+                                      "maximum": 90
+                                    }
+                                  ]
+                                },
+                                "minItems": 4
+                              },
+                              "minItems": 1
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "MultiPolygon"
+                              ]
+                            },
+                            "coordinates": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "array",
+                                    "prefixItems": [
+                                      {
+                                        "type": "number",
+                                        "minimum": -180,
+                                        "maximum": 180
+                                      },
+                                      {
+                                        "type": "number",
+                                        "minimum": -90,
+                                        "maximum": 90
+                                      }
+                                    ]
+                                  },
+                                  "minItems": 4
+                                },
+                                "minItems": 1
+                              },
+                              "minItems": 1
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "boundaryNote": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 500
+                    },
+                    "deliveryFeeKsh": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    "extraShopFeeKsh": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    "distanceChargePerKmKsh": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    "distanceChargeFromKm": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 50
+                    },
+                    "maxShopsPerOrder": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    "shopRequestRadiusM": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 100,
+                      "maximum": 20000
+                    },
+                    "orderingOpens": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                    },
+                    "orderingCloses": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                    },
+                    "acceptingOrders": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "cityId": {
+                      "type": "string"
+                    },
+                    "cityName": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "draft",
+                        "active",
+                        "inactive"
+                      ]
+                    },
+                    "areaKm2": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "enum": [
+                        "pilot",
+                        "final"
+                      ]
+                    },
+                    "version": {
+                      "type": "number"
+                    },
+                    "activatedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "activationApprovalRef": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "pendingApprovalRef": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "updatedAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "boundary",
+                    "boundaryNote",
+                    "deliveryFeeKsh",
+                    "extraShopFeeKsh",
+                    "distanceChargePerKmKsh",
+                    "distanceChargeFromKm",
+                    "maxShopsPerOrder",
+                    "shopRequestRadiusM",
+                    "orderingOpens",
+                    "orderingCloses",
+                    "acceptingOrders",
+                    "id",
+                    "cityId",
+                    "cityName",
+                    "status",
+                    "areaKm2",
+                    "label",
+                    "version",
+                    "activatedAt",
+                    "activationApprovalRef",
+                    "pendingApprovalRef",
+                    "updatedAt"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/app-releases": {
+      "get": {
+        "tags": [
+          "admin · app releases"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "app": {
+                            "type": "string",
+                            "enum": [
+                              "customer",
+                              "shop",
+                              "rider"
+                            ]
+                          },
+                          "platform": {
+                            "type": "string",
+                            "enum": [
+                              "android",
+                              "ios"
+                            ]
+                          },
+                          "minSupportedVersion": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+                          },
+                          "latestVersion": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+                          },
+                          "storeUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "uri"
+                          },
+                          "message": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 300
+                          },
+                          "updatedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "approvalRef": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "pendingApprovalRef": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "app",
+                          "platform",
+                          "minSupportedVersion",
+                          "latestVersion",
+                          "storeUrl",
+                          "message",
+                          "updatedAt",
+                          "approvalRef",
+                          "pendingApprovalRef"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/app-releases/change-requests": {
+      "post": {
+        "tags": [
+          "admin · app releases"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 8
+            },
+            "required": true,
+            "name": "idempotency-key",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "app": {
+                    "type": "string",
+                    "enum": [
+                      "customer",
+                      "shop",
+                      "rider"
+                    ]
+                  },
+                  "platform": {
+                    "type": "string",
+                    "enum": [
+                      "android",
+                      "ios"
+                    ]
+                  },
+                  "minSupportedVersion": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^\\d+\\.\\d+\\.\\d+$"
+                  },
+                  "latestVersion": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^\\d+\\.\\d+\\.\\d+$"
+                  },
+                  "storeUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uri"
+                  },
+                  "message": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 300
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "app",
+                  "platform",
+                  "minSupportedVersion",
+                  "latestVersion",
+                  "storeUrl",
+                  "message",
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "approvalRef": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pending"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "approvalRef",
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/privacy-requests": {
+      "get": {
+        "tags": [
+          "admin · privacy requests (AP-9)"
+        ],
+        "security": [
+          {
+            "supabaseJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "deletion",
+                              "export"
+                            ]
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "userId": {
+                            "type": "string"
+                          },
+                          "app": {
+                            "type": "string",
+                            "enum": [
+                              "customer",
+                              "shop",
+                              "rider"
+                            ]
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "requestedAt": {
+                            "type": "string"
+                          },
+                          "scheduledFor": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "completedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id",
+                          "userId",
+                          "app",
+                          "status",
+                          "requestedAt",
+                          "scheduledFor",
+                          "completedAt"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED",
+                            "UNAUTHENTICATED",
+                            "MFA_REQUIRED",
+                            "FORBIDDEN",
+                            "NOT_FOUND",
+                            "RATE_LIMITED",
+                            "CONFLICT",
+                            "IDEMPOTENCY_KEY_REQUIRED",
+                            "IDEMPOTENCY_KEY_REUSED",
+                            "IDEMPOTENCY_IN_PROGRESS",
+                            "APPROVAL_REQUIRED",
+                            "SELF_APPROVAL_FORBIDDEN",
+                            "ROLE_NOT_ALLOWED",
+                            "APPROVAL_NOT_PENDING",
+                            "PAYMENTS_DISABLED",
+                            "FEATURE_DISABLED",
+                            "SERVICE_UNAVAILABLE",
+                            "INTERNAL",
+                            "PHONE_IN_USE",
+                            "PHONE_UNCHANGED",
+                            "ACTIVE_ORDERS",
+                            "NOT_INVITED",
+                            "ALREADY_STAFF",
+                            "UPGRADE_REQUIRED",
+                            "DELETION_SCHEDULED",
+                            "NO_DELETION_SCHEDULED",
+                            "STAFF_ACCOUNT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
                   ]
                 }
               }

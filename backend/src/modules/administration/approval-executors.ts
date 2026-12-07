@@ -3,6 +3,8 @@ import type { Queryable } from '../../database/db';
 import type { AppDeps } from '../../config/deps';
 import type { ApprovalRow } from './approvals.repository';
 import { executeInvite, executeMfaReset, type InvitePayload } from './staff.service';
+import { executeActivation, executeChange } from '../service-areas/service-areas.service';
+import { executePolicyChange } from '../releases/releases.service';
 
 export type Executor = (tx: Queryable, approval: ApprovalRow, ctx: { deps: AppDeps; decidedBy: string; requestId?: string }) => Promise<void>;
 
@@ -20,4 +22,7 @@ export const executors: Partial<Record<ApprovalAction, Executor>> = {
   'staff.mfa_reset': async (tx, a, { deps, decidedBy }) => {
     await executeMfaReset(tx, deps, String(a.payload.userId), decidedBy, a.ref);
   },
+  'service_area.activate': async (tx, a, { decidedBy }) => executeActivation(tx, a.payload, decidedBy, a.ref),
+  'service_area.change': async (tx, a, { decidedBy }) => executeChange(tx, a.payload, decidedBy, a.ref),
+  'app_release.change': async (tx, a, { decidedBy }) => executePolicyChange(tx, a.payload, decidedBy, a.ref),
 };

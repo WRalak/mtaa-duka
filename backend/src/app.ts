@@ -5,7 +5,8 @@ import helmet from 'helmet';
 import type { AppDeps } from './config/deps';
 import { errorHandler, notFound } from './common/middleware/error-handler';
 import { apiDocs } from './common/middleware/api-docs';
-import { clientVersionGate, minSupportedReader } from './common/middleware/client-version';
+import { clientVersionGate } from './common/middleware/client-version';
+import { policyReader } from './modules/releases/releases.service';
 import { releaseHeader } from './common/middleware/release';
 import { requestContext } from './common/middleware/request-id';
 import { releaseOf } from './config/env';
@@ -29,7 +30,7 @@ export function createApp(deps: AppDeps, opts: { draining?: () => boolean } = {}
   app.use(express.json({ limit: '100kb' }));
   app.use('/health', healthRoutes(db, redis, { version: env.APP_VERSION, sha: env.GIT_SHA, env: env.APP_ENV, draining: opts.draining ?? (() => false) }));
   if (env.apiDocsEnabled) app.use(apiDocs());
-  app.use(API_VERSION_PREFIX, clientVersionGate(minSupportedReader(db)), v1Routes(deps));
+  app.use(API_VERSION_PREFIX, clientVersionGate(policyReader(db)), v1Routes(deps));
   app.use(notFound);
   app.use(errorHandler(logger));
   return app;

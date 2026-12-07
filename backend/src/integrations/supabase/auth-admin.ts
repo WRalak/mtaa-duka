@@ -10,6 +10,11 @@ export interface AuthAdmin {
   banUser(userId: string): Promise<void>;
   /** Removes every MFA factor so the person must enrol a new authenticator (A24). */
   deleteMfaFactors(userId: string): Promise<number>;
+  /**
+   * Closes a deleted account's sign-in (B-14): bans it, then soft-deletes it in Supabase Auth so the id stays valid
+   * for records the law requires us to keep. Already deleted = success (the step is retried safely).
+   */
+  deleteUser(userId: string): Promise<void>;
 }
 
 export function createAuthAdmin(url: string, serviceRoleKey: string): AuthAdmin {
@@ -37,6 +42,12 @@ export function createAuthAdmin(url: string, serviceRoleKey: string): AuthAdmin 
       }
       return data.factors.length;
     },
+    async deleteUser(userId) {
+      const ban = await sb.auth.admin.updateUserById(userId, { ban_duration: '876000h' });
+      if (ban.error && ban.error.status !== 404) throw new AppError('SERVICE_UNAVAILABLE', 'Could not block this account.', { reason: ban.error.message });
+      const { error } = await sb.auth.admin.deleteUser(userId, true);
+      if (error && error.status !== 404) throw new AppError('SERVICE_UNAVAILABLE', 'Could not delete the sign-in account.', { reason: error.message });
+    },
   };
 }
 
@@ -45,4 +56,5 @@ export const unconfiguredAuthAdmin: AuthAdmin = {
   async inviteUserByEmail() { throw new AppError('SERVICE_UNAVAILABLE', 'Supabase admin access is not configured on this environment.'); },
   async banUser() { throw new AppError('SERVICE_UNAVAILABLE', 'Supabase admin access is not configured on this environment.'); },
   async deleteMfaFactors() { throw new AppError('SERVICE_UNAVAILABLE', 'Supabase admin access is not configured on this environment.'); },
+  async deleteUser() { throw new AppError('SERVICE_UNAVAILABLE', 'Supabase admin access is not configured on this environment.'); },
 };

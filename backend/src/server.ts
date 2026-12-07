@@ -8,6 +8,7 @@ import { createRedis } from './database/redis';
 import { AfricasTalkingSms, UnconfiguredSms } from './integrations/sms';
 import { createAuthAdmin, unconfiguredAuthAdmin } from './integrations/supabase/auth-admin';
 import { attachRealtime } from './realtime';
+import { startScheduler } from './scheduler';
 
 const env = loadEnv();
 initMonitoring(env, 'mtaani-api');
@@ -26,6 +27,7 @@ if (authAdmin === unconfiguredAuthAdmin) logger.warn('Supabase admin not configu
 let draining = false;
 const server = createServer(createApp({ env, db, logger, redis, sms, authAdmin }, { draining: () => draining }));
 const io = attachRealtime(server, { env, logger, redis, redisSubscriber });
+const stopScheduler = startScheduler({ env, db, logger, redis, sms, authAdmin }, env.SCHEDULER_INTERVAL_MINUTES);
 server.listen(env.PORT, () => logger.info({ port: env.PORT, release: releaseOf(env), appEnv: env.APP_ENV }, 'api listening'));
 
 /**
@@ -37,6 +39,7 @@ for (const sig of ['SIGINT', 'SIGTERM'] as const) {
     if (draining) return;
     draining = true;
     logger.info({ sig }, 'shutting down');
+    stopScheduler();
     setTimeout(() => process.exit(1), 25_000).unref();
     io.close();
     server.close(() =>
